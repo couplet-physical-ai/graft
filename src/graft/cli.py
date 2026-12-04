@@ -75,7 +75,67 @@ def cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _compile_from_examples_file(args: argparse.Namespace) -> int:
+    """Compile one or multiple labeled specialist definitions from a JSON file."""
+    spec_path = Path(args.examples).resolve()
+    raw = json.loads(spec_path.read_text(encoding="utf-8"))
+    specs = raw["specialists"] if isinstance(raw, dict) and "specialists" in raw else (raw if isinstance(raw, list) else [raw])
+    if not specs:
+        raise ValueError(f"No specialist specs found in {spec_path}")
+
+    repo_scan = scan_repo(args.repo) if args.repo and Path(args.repo).is_dir() else None
+    compiler = FlashLoRARidgeCompiler(backbone=args.backbone, rank=args.rank, device=args.device)
+
+    results = []
+    out_arg = Path(args.out) if args.out else Path("./adapters" if len(specs) > 1 else f"./{specs[0]['name']}.graft.safetensors")
+    if len(specs) > 1:
+        out_arg.mkdir(parents=True, exist_ok=True)
+
+    for sp in specs:
+        name = str(sp["name"])
+        target_out = (out_arg / f"{name}.graft.safetensors") if (len(specs) > 1 or out_arg.is_dir()) else out_arg
+        cr = compiler.compile_from_examples(
+            name=name,
+            classes=sp["classes"],
+            support=sp["support"],
+            out_path=target_out,
+            scan_stats=repo_scan.to_summary_dict() if repo_scan else None,
+        )
+        results.append(cr)
+
+    total_compile_ms = sum(r.compile_ms for r in results)
+    total_bytes = sum(r.file_bytes for r in results)
+    total_sloc = repo_scan.total_sloc if repo_scan else 0
+    ms_per_ksloc = (total_compile_ms / (total_sloc / 1000.0)) if total_sloc > 0 else None
+
+    if args.json:
+        payload = {
+            "specialists": [r.to_dict() for r in results],
+            "count": len(results),
+            "total_compile_ms": round(total_compile_ms, 2),
+            "total_bytes": total_bytes,
+            "total_mb": round(total_bytes / (1024 * 1024), 3),
+            "total_sloc": total_sloc,
+            "ms_per_ksloc": round(ms_per_ksloc, 2) if ms_per_ksloc is not None else None,
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    print(f"{_sage('graft')} {_bold('compile')} {_dim(f'--examples {spec_path.name}')}")
+    print(f"  backbone         {compiler.spec.alias} ({compiler.spec.layer_ratio}, rank={compiler.rank}, backend={compiler.trunk.backend})")
+    if repo_scan:
+        print(f"  codebase         {repo_scan.file_count:,} files · {_bold(f'{total_sloc:,} SLOC')}")
+    for r in results:
+        print(f"  + {r.name:<28} {_sage(f'{r.file_mb:.2f} MB')} · {r.compile_ms:6.1f} ms · {r.num_classes} classes ({r.num_support} examples)")
+    rate = f" ({_sage(f'{ms_per_ksloc:.1f} ms / kSLOC')})" if ms_per_ksloc is not None else ""
+    print(f"  total            {_bold(f'{len(results)} specialists')} · {_bold(f'{total_bytes / (1024*1024):.2f} MB')} · {_bold(f'{total_compile_ms:.1f} ms')}{rate}")
+    return 0
+
+
 def cmd_compile(args: argparse.Namespace) -> int:
+    if args.examples:
+        return _compile_from_examples_file(args)
+
     repo_path = Path(args.repo).resolve()
     out_path = Path(args.out) if args.out else Path(f"./{repo_path.name}.graft.safetensors")
     res = compile_repo(
@@ -310,9 +370,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--json", action="store_true", help="Output JSON")
     p_scan.set_defaults(func=cmd_scan)
 
-    p_comp = sub.add_parser("compile", help="Compile a codebase into a 3.5 MB .safetensors specialist")
+    p_comp = sub.add_parser("compile", help="Compile a codebase or labeled examples JSON into 3.5 MB .safetensors specialist(s)")
     p_comp.add_argument("repo", nargs="?", default=".", help="Path to repository (default: .)")
-    p_comp.add_argument("--out", "-o", default=None, help="Output .safetensors path")
+    p_comp.add_argument("--examples", default=None, help="JSON file with labeled specialist spec(s): {name, classes, support} or {specialists: [...]}")
+    p_comp.add_argument("--out", "-o", default=None, help="Output .safetensors path (or directory for multi-specialist --examples)")
     p_comp.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
     p_comp.add_argument("--rank", type=int, default=None, help="LoRA rank (default: backbone preset)")
     p_comp.add_argument("--max-classes", type=int, default=32, help="Max repo modules to index")

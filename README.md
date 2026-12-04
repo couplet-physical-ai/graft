@@ -53,6 +53,9 @@ graft scan .
 # 2. Compile your codebase into a 3.5 MB .safetensors specialist (0 gradient steps)
 graft compile . --out ./repo.graft.safetensors
 
+#    Or compile one or more labeled task specialists (e.g. PR guardrails, routers, auditors) on CUDA:
+graft compile ./services --examples ./specialists.json --out ./adapters/ --device cuda
+
 # 3. Query the compiled specialist with zero codebase context in the prompt
 graft query ./repo.graft.safetensors "Where is the FlashLoRA-Ridge compiler implemented?"
 ```
@@ -146,7 +149,7 @@ We ran an identical production cross-repo refactor (pure ASGI request tracing, `
 | Command | Description |
 |---|---|
 | `graft scan [repo]` | Count files, exact SLOC, languages, prompt-token equivalent, and estimated adapter size. |
-| `graft compile [repo] --out adapter.graft.safetensors` | Scan & compile a repository into a 3.5 MB `.safetensors` adapter + `.manifest.json` with exact `compile_ms` and `ms / kSLOC`. |
+| `graft compile [repo] --out adapter.graft.safetensors` | Scan & compile a repository (or `--examples specialists.json` bundle) into 3.5 MB `.safetensors` specialist(s) + `.manifest.json` with exact `compile_ms` and `ms / kSLOC`. |
 | `graft query <adapter.safetensors> "<question or diff>"` | Run instant structured inference against a compiled specialist (returns verdict, confidence, latency ms, and tokens saved). |
 | `graft serve <adapters_dir> --port 8787` | Start the FastAPI multi-adapter hot-swap HTTP server (`/query`, `/query/batch`, `/swap`, `/adapters`, `/health`). |
 | `graft bench` | Reproduce compile speed, warm query latency, hot-swap cache timing, and causal wrong-adapter accuracy collapse locally. |

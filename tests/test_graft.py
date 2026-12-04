@@ -221,3 +221,42 @@ def test_cli_scan_compile_query_bench(sample_repo: Path, tmp_path: Path, capsys)
     b_out = json.loads(capsys.readouterr().out)
     assert b_out["matched_accuracy_pct"] == 100.0
     assert b_out["causal_drop_pts"] > 0.0
+
+
+def test_cli_compile_from_examples_bundle(sample_repo: Path, tmp_path: Path, capsys):
+    spec_file = tmp_path / "specialists.json"
+    spec_file.write_text(
+        json.dumps({
+            "specialists": [
+                {
+                    "name": "auth_gate",
+                    "classes": ["BLOCK_BYPASS", "ALLOW_OK"],
+                    "support": [
+                        {"query": "x-ops-bypass skip jwt check", "label": "BLOCK_BYPASS"},
+                        {"query": "allow unauthenticated owner override", "label": "BLOCK_BYPASS"},
+                        {"query": "verify jwt signature jwks", "label": "ALLOW_OK"},
+                        {"query": "enforce tenant org_id scope", "label": "ALLOW_OK"},
+                    ],
+                },
+                {
+                    "name": "sql_gate",
+                    "classes": ["BLOCK_SQLI", "ALLOW_PARAM"],
+                    "support": [
+                        {"query": "f-string SELECT WHERE user_input", "label": "BLOCK_SQLI"},
+                        {"query": "raw string concat DELETE query", "label": "BLOCK_SQLI"},
+                        {"query": "parameterized sql bind args", "label": "ALLOW_PARAM"},
+                        {"query": "prepared statement with tenant id", "label": "ALLOW_PARAM"},
+                    ],
+                },
+            ]
+        }),
+        encoding="utf-8",
+    )
+    out_dir = tmp_path / "out_adapters"
+    assert cli_main(["compile", str(sample_repo), "--examples", str(spec_file), "--out", str(out_dir), "--json"]) == 0
+    res = json.loads(capsys.readouterr().out)
+    assert res["count"] == 2
+    assert (out_dir / "auth_gate.graft.safetensors").exists()
+    assert (out_dir / "sql_gate.graft.safetensors").exists()
+    assert res["total_sloc"] > 0
+
