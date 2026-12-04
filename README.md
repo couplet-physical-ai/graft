@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/graft-lockup-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/graft-lockup-light.svg" />
-    <img alt="graft" src="assets/graft-lockup-dark.svg" width="280" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/couplet-physical-ai/graft/main/assets/graft-lockup-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/couplet-physical-ai/graft/main/assets/graft-lockup-light.svg" />
+    <img alt="graft" src="https://raw.githubusercontent.com/couplet-physical-ai/graft/main/assets/graft-lockup-dark.svg" width="280" />
   </picture>
 </p>
 
@@ -36,12 +36,9 @@ Keep frontier models for the hard 20%. Let 3.5 MB compiled repo brains handle th
 Install locally (runs out-of-the-box on any CPU laptop via pure-NumPy mode, or add `[cuda]` for full PyTorch + CUDA Graph mid-layer execution):
 
 ```bash
-# Install the CLI (lightweight core: numpy + safetensors)
-uv tool install git+https://github.com/couplet-physical-ai/graft.git
-# or from a local clone:
-pip install -e .                  # CPU + CLI
-pip install -e ".[server]"        # + FastAPI multi-adapter hot-swap server
-pip install -e ".[cuda]"          # + PyTorch / Transformers / CUDA mid-layer trunk
+pip install graft-ml               # CPU + CLI (lightweight core: numpy + safetensors)
+pip install "graft-ml[server]"     # + FastAPI multi-adapter hot-swap server
+pip install "graft-ml[cuda]"       # + PyTorch / Transformers / CUDA mid-layer trunk
 ```
 
 Compile any repository into a 3.5 MB specialist and query it in 3 commands:
