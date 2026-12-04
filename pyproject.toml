@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "graft-ml"
+version = "0.1.0"
+description = "Compile any codebase into a 3.5 MB neural specialist in milliseconds. Zero backprop, sub-4ms inference, 91% fewer frontier tokens."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+  { name = "Exowatt AI Lab", email = "ai-lab@exowatt.com" },
+]
+keywords = [
+  "lora",
+  "weights",
+  "specialists",
+  "codebase",
+  "flashlora",
+  "ridge",
+  "inference",
+  "safetensors",
+  "ml",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Compilers",
+]
+dependencies = [
+  "numpy>=1.24",
+  "safetensors>=0.4.3",
+]
+
+[project.optional-dependencies]
+server = [
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+]
+torch = [
+  "torch>=2.3",
+  "transformers>=4.45",
+  "accelerate>=0.33",
+]
+cuda = [
+  "torch>=2.3",
+  "transformers>=4.45",
+  "accelerate>=0.33",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+]
+dev = [
+  "pytest>=8.2",
+  "httpx>=0.27",
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+]
+
+[project.scripts]
+graft = "graft.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/couplet-physical-ai/graft"
+Repository = "https://github.com/couplet-physical-ai/graft"
+Issues = "https://github.com/couplet-physical-ai/graft/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graft"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

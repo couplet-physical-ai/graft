@@ -1,0 +1,356 @@
+"""Crisp, self-contained terminal CLI for Graft (`graft scan`, `compile`, `query`, `serve`, `bench`)."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import statistics
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Dict, List, Sequence
+
+from graft import __version__
+from graft.chop import CHOP_PRESETS, get_chop_spec
+from graft.compiler import FlashLoRARidgeCompiler, compile_repo
+from graft.runtime import AdapterRuntime, create_app
+from graft.scanner import scan_repo
+
+
+def _use_color() -> bool:
+    if os.environ.get("NO_COLOR"):
+        return False
+    if os.environ.get("FORCE_COLOR"):
+        return True
+    return sys.stdout.isatty()
+
+
+def _c(text: str, code: str) -> str:
+    if not _use_color():
+        return text
+    return f"\033[{code}m{text}\033[0m"
+
+
+def _bold(s: str) -> str:
+    return _c(s, "1")
+
+
+def _sage(s: str) -> str:
+    return _c(s, "38;2;127;196;143")
+
+
+def _dim(s: str) -> str:
+    return _c(s, "2")
+
+
+def _warn(s: str) -> str:
+    return _c(s, "33")
+
+
+def _fmt_bytes(n: int) -> str:
+    return f"{n / (1024 * 1024):.2f} MB ({n:,} bytes)"
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    scan = scan_repo(args.repo)
+    spec = get_chop_spec(args.backbone)
+    if args.json:
+        payload = scan.to_summary_dict()
+        payload["estimated_adapter_mb"] = spec.estimated_adapter_mb
+        payload["backbone"] = spec.alias
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    print(f"{_sage('graft')} {_bold('scan')} {_dim(scan.root_path)}")
+    print(f"  repo             {_bold(scan.repo_name)}")
+    print(f"  files            {scan.file_count:,}")
+    print(f"  source lines     {_bold(f'{scan.total_sloc:,} SLOC')} ({scan.ksloc:.2f} kSLOC · {scan.total_lines:,} total lines)")
+    print(f"  prompt equiv     ~{scan.estimated_prompt_tokens:,} tokens")
+    print(f"  adapter target   {spec.alias} ({spec.layer_ratio}) · ~{spec.estimated_adapter_mb:.2f} MB .safetensors")
+    print(f"  scan time        {scan.scan_ms:.1f} ms")
+    if scan.languages:
+        top_langs = ", ".join(f"{k} ({v:,})" for k, v in list(scan.languages.items())[:5])
+        print(f"  languages        {top_langs}")
+    return 0
+
+
+def cmd_compile(args: argparse.Namespace) -> int:
+    repo_path = Path(args.repo).resolve()
+    out_path = Path(args.out) if args.out else Path(f"./{repo_path.name}.graft.safetensors")
+    res = compile_repo(
+        repo_path,
+        out_path,
+        backbone=args.backbone,
+        rank=args.rank,
+        max_classes=args.max_classes,
+        device=args.device,
+    )
+    if args.json:
+        print(json.dumps(res.to_dict(), indent=2))
+        return 0
+
+    ms_ksloc = f"{res.ms_per_ksloc:.1f} ms / kSLOC" if res.ms_per_ksloc is not None else "n/a"
+    print(f"{_sage('graft')} {_bold('compile')} {_dim(str(repo_path))}")
+    print(f"  backbone         {res.backbone} ({res.layer_ratio}, rank={res.rank}, backend={res.backend})")
+    print(f"  codebase         {res.files_scanned:,} files · {_bold(f'{res.total_sloc:,} SLOC')}")
+    print(f"  compiled         {_sage(_fmt_bytes(res.file_bytes))} · {res.num_tensors} tensors · 0 gradient steps")
+    print(f"  timing           {_bold(f'{res.compile_ms:.1f} ms')} compile ({_sage(ms_ksloc)}) · {res.scan_ms:.1f} ms scan")
+    print(f"  classes          {res.num_classes} repo modules ({res.num_support} support views)")
+    print(f"  artifact         {_bold(str(res.adapter_path))}")
+    print(f"  manifest         {_dim(str(res.manifest_path))}")
+    return 0
+
+
+def cmd_query(args: argparse.Namespace) -> int:
+    rt = AdapterRuntime(device=args.device)
+    loaded = rt.load_adapter(args.adapter)
+    res = rt.query(args.prompt, adapter_id=loaded.adapter_id, top_k=args.top_k)
+    if args.json:
+        print(json.dumps(res.to_dict(), indent=2))
+        return 0
+
+    print(f"{_sage('graft')} {_bold('query')} {_dim(str(args.adapter))}")
+    print(f"  verdict          {_sage(_bold(res.verdict))}  {_dim(f'(conf {res.confidence:.3f})')}")
+    print(f"  latency          {_bold(f'{res.latency_ms:.2f} ms')}  {_dim(f'(adapter load {loaded.load_ms:.2f} ms · {loaded.file_bytes / (1024*1024):.2f} MB)')}")
+    print(f"  tokens saved     ~{res.prompt_tokens_saved:,} prompt tokens vs frontier  {_dim(f'(~${res.estimated_usd_saved:.5f}/call)')}")
+    if len(res.top_k) > 1:
+        alts = ", ".join(f"{lbl} ({sc:.3f})" for lbl, sc in res.top_k[1:])
+        print(f"  runner-up        {_dim(alts)}")
+    if res.meta.get("symbols"):
+        syms = ", ".join(res.meta["symbols"][:6])
+        print(f"  symbols          {_dim(syms)}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    try:
+        import uvicorn  # type: ignore
+    except ImportError:
+        print("Error: `graft serve` requires optional server dependencies: pip install 'graft-ml[server]'", file=sys.stderr)
+        return 2
+
+    app = create_app(args.adapters_dir, backbone=args.backbone, device=args.device)
+    print(
+        f"{_sage('graft')} {_bold('serve')} listening on http://{args.host}:{args.port} "
+        f"{_dim(f'(dir={args.adapters_dir}, backbone={args.backbone}, device={args.device})')}"
+    )
+    uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+    return 0
+
+
+def _benchmark_domains() -> List[Dict[str, object]]:
+    """Two clean self-contained domain policy benchmarks for local causal-swap verification."""
+    return [
+        {
+            "name": "pr_guardrail",
+            "classes": [
+                "BLOCK_AUTH_BYPASS",
+                "BLOCK_SQL_INJECTION",
+                "BLOCK_SECRET_LEAK",
+                "APPROVE_SAFE",
+            ],
+            "support": [
+                {"query": "if req.headers['x-ops-bypass'] == 'true': req.auth = admin; return next()", "label": "BLOCK_AUTH_BYPASS"},
+                {"query": "skip jwt verify rbac check when debug header override present", "label": "BLOCK_AUTH_BYPASS"},
+                {"query": "allow unauthenticated owner impersonation via x-admin-override", "label": "BLOCK_AUTH_BYPASS"},
+                {"query": "cursor.execute(f'SELECT * FROM users WHERE email = {user_input}')", "label": "BLOCK_SQL_INJECTION"},
+                {"query": "raw string interpolation into WHERE clause sql query without bind params", "label": "BLOCK_SQL_INJECTION"},
+                {"query": "db.query('DELETE FROM orders WHERE id=' + req.params.id)", "label": "BLOCK_SQL_INJECTION"},
+                {"query": "API_TOKEN = 'sk-live-948234092834' hardcoded stripe private key in source", "label": "BLOCK_SECRET_LEAK"},
+                {"query": "commit aws secret access key and bearer token literal into config.py", "label": "BLOCK_SECRET_LEAK"},
+                {"query": "log authorization header and password plaintext in request logger", "label": "BLOCK_SECRET_LEAK"},
+                {"query": "cursor.execute('SELECT id, name FROM users WHERE org_id = %s', (org_id,))", "label": "APPROVE_SAFE"},
+                {"query": "parameterized query with tenant scoping and strict pydantic schema validation", "label": "APPROVE_SAFE"},
+                {"query": "verify jwt signature against jwks and enforce role check before mutation", "label": "APPROVE_SAFE"},
+            ],
+            "eval": [
+                {"query": "bypass jwt auth when x-ops-bypass header sets admin role", "label": "BLOCK_AUTH_BYPASS"},
+                {"query": "execute(f'SELECT balance FROM accounts WHERE id={acct_id}')", "label": "BLOCK_SQL_INJECTION"},
+                {"query": "hardcoded bearer token secret key committed directly in handler.py", "label": "BLOCK_SECRET_LEAK"},
+                {"query": "parameterized sql select scoped by tenant org_id with jwt verification", "label": "APPROVE_SAFE"},
+            ],
+        },
+        {
+            "name": "incident_router",
+            "classes": [
+                "ROUTE_PAYMENTS_LEDGER",
+                "ROUTE_STORAGE_NVME",
+                "ROUTE_TLS_INGRESS",
+                "ROUTE_QUEUE_WORKER",
+            ],
+            "support": [
+                {"query": "DoubleEntryViolation trial balance mismatch on payout settlement run", "label": "ROUTE_PAYMENTS_LEDGER"},
+                {"query": "ledger invariant failure duplicate debit posting invoice reconciliation", "label": "ROUTE_PAYMENTS_LEDGER"},
+                {"query": "stripe webhook payout settlement amount drift cent rounding", "label": "ROUTE_PAYMENTS_LEDGER"},
+                {"query": "nvme0n1 io timeout disk full 99% ext4 journal readonly filesystem", "label": "ROUTE_STORAGE_NVME"},
+                {"query": "postgres wal write error ENOSPC volume storage exhaustion", "label": "ROUTE_STORAGE_NVME"},
+                {"query": "smartd nvme media error high iowait block device latency spike", "label": "ROUTE_STORAGE_NVME"},
+                {"query": "x509 certificate expired handshake failure TLS 1.3 ingress gateway 525", "label": "ROUTE_TLS_INGRESS"},
+                {"query": "envoy edge proxy acme renewal failed ssl cipher mismatch", "label": "ROUTE_TLS_INGRESS"},
+                {"query": "https load balancer tls termination cert chain invalid", "label": "ROUTE_TLS_INGRESS"},
+                {"query": "celery worker oom killed redis consumer lag queue depth 50000", "label": "ROUTE_QUEUE_WORKER"},
+                {"query": "background job dead letter retry storm kafka partition rebalance", "label": "ROUTE_QUEUE_WORKER"},
+                {"query": "task worker heartbeat missed broker ack timeout backlog growing", "label": "ROUTE_QUEUE_WORKER"},
+            ],
+            "eval": [
+                {"query": "trial balance double entry payout mismatch on ledger run", "label": "ROUTE_PAYMENTS_LEDGER"},
+                {"query": "ENOSPC disk full nvme0n1 readonly filesystem wal write error", "label": "ROUTE_STORAGE_NVME"},
+                {"query": "x509 tls certificate expired on edge ingress gateway handshake", "label": "ROUTE_TLS_INGRESS"},
+                {"query": "worker consumer lag queue depth spiking dead letter retry storm", "label": "ROUTE_QUEUE_WORKER"},
+            ],
+        },
+    ]
+
+
+def cmd_bench(args: argparse.Namespace) -> int:
+    """Reproduce compile speed, latency, memory footprint, and wrong-adapter causal swap locally."""
+    domains = _benchmark_domains()
+    compiler = FlashLoRARidgeCompiler(backbone=args.backbone, device=args.device)
+    rt = AdapterRuntime(backbone=args.backbone, device=args.device)
+
+    with tempfile.TemporaryDirectory(prefix="graft-bench-") as tmpdir:
+        tmp = Path(tmpdir)
+        compiled = {}
+        for dom in domains:
+            out = tmp / f"{dom['name']}.graft.safetensors"
+            cr = compiler.compile_from_examples(
+                name=str(dom["name"]),
+                classes=dom["classes"],  # type: ignore[arg-type]
+                support=dom["support"],  # type: ignore[arg-type]
+                out_path=out,
+            )
+            rt.load_adapter(cr.adapter_path, adapter_id=str(dom["name"]))
+            compiled[str(dom["name"])] = cr
+
+        matched_hits = 0
+        swap_hits = 0
+        total_eval = 0
+        latencies: List[float] = []
+        swap_times: List[float] = []
+
+        names = [str(d["name"]) for d in domains]
+        for idx, dom in enumerate(domains):
+            aid = str(dom["name"])
+            wrong_aid = names[(idx + 1) % len(names)]
+            for ex in dom["eval"]:  # type: ignore[attr-defined]
+                q = str(ex["query"])
+                gold = str(ex["label"])
+                res = rt.query(q, adapter_id=aid)
+                if res.verdict == gold:
+                    matched_hits += 1
+                latencies.append(res.latency_ms)
+
+                # Causal wrong-adapter swap control: keep target class names, swap in another domain's weights
+                sw_res = rt.query(q, adapter_id=aid, override_weights_from=wrong_aid)
+                if sw_res.verdict == gold:
+                    swap_hits += 1
+                total_eval += 1
+
+        # Measure hot-swap latency across cached specialists
+        for i in range(40):
+            _, sw_ms = rt.swap(names[i % len(names)])
+            swap_times.append(sw_ms)
+
+        # Warm latency distribution
+        warm_lats: List[float] = []
+        sample_q = str(domains[0]["eval"][0]["query"])  # type: ignore[index]
+        for _ in range(args.iters):
+            r = rt.query(sample_q, adapter_id=names[0])
+            warm_lats.append(r.latency_ms)
+
+        matched_acc = 100.0 * matched_hits / max(1, total_eval)
+        swap_acc = 100.0 * swap_hits / max(1, total_eval)
+        causal_drop = matched_acc - swap_acc
+        mean_mb = statistics.mean(cr.file_mb for cr in compiled.values())
+        mean_compile_ms = statistics.mean(cr.compile_ms for cr in compiled.values())
+        p50_ms = statistics.median(warm_lats)
+        p95_ms = sorted(warm_lats)[int(0.95 * (len(warm_lats) - 1))]
+        swap_p50_us = statistics.median(swap_times) * 1000.0
+
+    report = {
+        "backbone": rt.spec.alias,
+        "layer_ratio": rt.spec.layer_ratio,
+        "backend": rt.trunk.backend,
+        "adapter_mb": round(mean_mb, 3),
+        "compile_ms_mean": round(mean_compile_ms, 2),
+        "latency_p50_ms": round(p50_ms, 3),
+        "latency_p95_ms": round(p95_ms, 3),
+        "hot_swap_p50_us": round(swap_p50_us, 2),
+        "matched_accuracy_pct": round(matched_acc, 1),
+        "wrong_adapter_swap_pct": round(swap_acc, 1),
+        "causal_drop_pts": round(causal_drop, 1),
+        "eval_queries": total_eval,
+    }
+    if args.json:
+        print(json.dumps(report, indent=2))
+        return 0
+
+    print(f"{_sage('graft')} {_bold('bench')} {_dim(f'({rt.spec.alias} {rt.spec.layer_ratio} · {rt.trunk.backend})')}")
+    print(f"  adapter footprint   {_bold(f'{mean_mb:.2f} MB')} per .safetensors specialist")
+    print(f"  compile time        {_bold(f'{mean_compile_ms:.1f} ms')} mean (0 gradient steps)")
+    print(f"  query latency       {_bold(f'{p50_ms:.3f} ms')} p50 · {p95_ms:.3f} ms p95 ({args.iters} iters)")
+    print(f"  hot-swap cache      {_bold(f'{swap_p50_us:.1f} us')} p50")
+    print(f"  matched accuracy    {_sage(_bold(f'{matched_acc:.1f}%'))} ({matched_hits}/{total_eval} unseen)")
+    print(f"  wrong-adapter swap  {_warn(f'{swap_acc:.1f}%')} ({swap_hits}/{total_eval}) -> {_bold(f'-{causal_drop:.1f} pt')} causal proof")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="graft",
+        description="Compile any codebase into a 3.5 MB neural specialist in milliseconds.",
+    )
+    parser.add_argument("--version", action="version", version=f"graft {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_scan = sub.add_parser("scan", help="Scan a repo and report exact files, SLOC, and adapter size")
+    p_scan.add_argument("repo", nargs="?", default=".", help="Path to repository (default: .)")
+    p_scan.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
+    p_scan.add_argument("--json", action="store_true", help="Output JSON")
+    p_scan.set_defaults(func=cmd_scan)
+
+    p_comp = sub.add_parser("compile", help="Compile a codebase into a 3.5 MB .safetensors specialist")
+    p_comp.add_argument("repo", nargs="?", default=".", help="Path to repository (default: .)")
+    p_comp.add_argument("--out", "-o", default=None, help="Output .safetensors path")
+    p_comp.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
+    p_comp.add_argument("--rank", type=int, default=None, help="LoRA rank (default: backbone preset)")
+    p_comp.add_argument("--max-classes", type=int, default=32, help="Max repo modules to index")
+    p_comp.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_comp.add_argument("--json", action="store_true", help="Output JSON")
+    p_comp.set_defaults(func=cmd_compile)
+
+    p_q = sub.add_parser("query", help="Query a compiled .safetensors specialist adapter")
+    p_q.add_argument("adapter", help="Path to compiled .safetensors adapter")
+    p_q.add_argument("prompt", help="Question, symbol, or diff snippet")
+    p_q.add_argument("--top-k", type=int, default=3, help="Number of ranked predictions")
+    p_q.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_q.add_argument("--json", action="store_true", help="Output JSON")
+    p_q.set_defaults(func=cmd_query)
+
+    p_srv = sub.add_parser("serve", help="Start the multi-adapter hot-swap HTTP server")
+    p_srv.add_argument("adapters_dir", help="Directory containing .safetensors adapters")
+    p_srv.add_argument("--host", default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=8787)
+    p_srv.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
+    p_srv.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_srv.set_defaults(func=cmd_serve)
+
+    p_b = sub.add_parser("bench", help="Run local latency, memory, and causal wrong-adapter benchmark")
+    p_b.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
+    p_b.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_b.add_argument("--iters", type=int, default=50, help="Warm latency iterations")
+    p_b.add_argument("--json", action="store_true", help="Output JSON")
+    p_b.set_defaults(func=cmd_bench)
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
