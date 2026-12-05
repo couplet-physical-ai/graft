@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Dict, List, Sequence
 
 from graft import __version__
-from graft.chop import CHOP_PRESETS, get_chop_spec
-from graft.compiler import FlashLoRARidgeCompiler, compile_repo
+from graft.chop import CHOP_PRESETS, DEFAULT_BACKBONE, get_chop_spec
+from graft.compiler import FlashLoRARidgeCompiler, compile_examples, compile_repo
 from graft.runtime import AdapterRuntime, create_app
 from graft.scanner import scan_repo
 
@@ -84,7 +84,21 @@ def _compile_from_examples_file(args: argparse.Namespace) -> int:
         raise ValueError(f"No specialist specs found in {spec_path}")
 
     repo_scan = scan_repo(args.repo) if args.repo and Path(args.repo).is_dir() else None
-    compiler = FlashLoRARidgeCompiler(backbone=args.backbone, rank=args.rank, device=args.device)
+    use_train = bool(args.train or args.tier == 2 or args.rerank)
+    compiler = (
+        None
+        if use_train
+        else FlashLoRARidgeCompiler(
+            backbone=args.backbone,
+            rank=args.rank,
+            device=args.device,
+            use_whitening=not args.no_whitening,
+            prior_tau=args.prior_tau,
+            store_knn_index=not args.no_knn,
+            knn_max_items=args.knn_max_items,
+            use_lexical=not args.no_lexical,
+        )
+    )
 
     results = []
     out_arg = Path(args.out) if args.out else Path("./adapters" if len(specs) > 1 else f"./{specs[0]['name']}.graft.safetensors")
@@ -94,13 +108,29 @@ def _compile_from_examples_file(args: argparse.Namespace) -> int:
     for sp in specs:
         name = str(sp["name"])
         target_out = (out_arg / f"{name}.graft.safetensors") if (len(specs) > 1 or out_arg.is_dir()) else out_arg
-        cr = compiler.compile_from_examples(
-            name=name,
-            classes=sp["classes"],
-            support=sp["support"],
-            out_path=target_out,
-            scan_stats=repo_scan.to_summary_dict() if repo_scan else None,
-        )
+        if use_train:
+            cr = compile_examples(
+                name=name,
+                classes=sp["classes"],
+                support=sp["support"],
+                out_path=target_out,
+                backbone=args.backbone,
+                rank=args.rank,
+                device=args.device,
+                use_lexical=not args.no_lexical,
+                train=True,
+                train_epochs=args.epochs,
+                train_reranker=bool(args.rerank),
+            )
+        else:
+            assert compiler is not None
+            cr = compiler.compile_from_examples(
+                name=name,
+                classes=sp["classes"],
+                support=sp["support"],
+                out_path=target_out,
+                scan_stats=repo_scan.to_summary_dict() if repo_scan else None,
+            )
         results.append(cr)
 
     total_compile_ms = sum(r.compile_ms for r in results)
@@ -121,8 +151,12 @@ def _compile_from_examples_file(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2))
         return 0
 
+    spec_alias = results[0].backbone
+    spec_ratio = results[0].layer_ratio
+    spec_rank = results[0].rank
+    spec_backend = results[0].backend
     print(f"{_sage('graft')} {_bold('compile')} {_dim(f'--examples {spec_path.name}')}")
-    print(f"  backbone         {compiler.spec.alias} ({compiler.spec.layer_ratio}, rank={compiler.rank}, backend={compiler.trunk.backend})")
+    print(f"  backbone         {spec_alias} ({spec_ratio}, rank={spec_rank}, backend={spec_backend})")
     if repo_scan:
         print(f"  codebase         {repo_scan.file_count:,} files · {_bold(f'{total_sloc:,} SLOC')}")
     for r in results:
@@ -138,33 +172,68 @@ def cmd_compile(args: argparse.Namespace) -> int:
 
     repo_path = Path(args.repo).resolve()
     out_path = Path(args.out) if args.out else Path(f"./{repo_path.name}.graft.safetensors")
+    use_train = bool(args.train or args.tier == 2 or args.rerank)
     res = compile_repo(
         repo_path,
         out_path,
         backbone=args.backbone,
         rank=args.rank,
         max_classes=args.max_classes,
+        group_by=args.group_by,
+        subsystem_depth=args.subsystem_depth,
+        max_views_per_class=args.max_views_per_class,
         device=args.device,
+        use_whitening=not args.no_whitening,
+        prior_tau=args.prior_tau,
+        store_knn_index=not args.no_knn,
+        knn_max_items=args.knn_max_items,
+        use_lexical=not args.no_lexical,
+        train=use_train,
+        train_epochs=args.epochs,
+        train_reranker=bool(args.rerank),
     )
     if args.json:
         print(json.dumps(res.to_dict(), indent=2))
         return 0
 
     ms_ksloc = f"{res.ms_per_ksloc:.1f} ms / kSLOC" if res.ms_per_ksloc is not None else "n/a"
+    mode_tag = (
+        f"LoRA ({args.epochs} ep) + reranker" if args.rerank
+        else (f"LoRA contrastive ({args.epochs} ep)" if use_train else "0 gradient steps · Tier-1 hybrid")
+    )
     print(f"{_sage('graft')} {_bold('compile')} {_dim(str(repo_path))}")
     print(f"  backbone         {res.backbone} ({res.layer_ratio}, rank={res.rank}, backend={res.backend})")
     print(f"  codebase         {res.files_scanned:,} files · {_bold(f'{res.total_sloc:,} SLOC')}")
-    print(f"  compiled         {_sage(_fmt_bytes(res.file_bytes))} · {res.num_tensors} tensors · 0 gradient steps")
+    print(f"  compiled         {_sage(_fmt_bytes(res.file_bytes))} · {res.num_tensors} tensors · {mode_tag}")
     print(f"  timing           {_bold(f'{res.compile_ms:.1f} ms')} compile ({_sage(ms_ksloc)}) · {res.scan_ms:.1f} ms scan")
-    print(f"  classes          {res.num_classes} repo modules ({res.num_support} support views)")
+    print(f"  classes          {res.num_classes} repo modules ({res.num_support:,} support views)")
     print(f"  artifact         {_bold(str(res.adapter_path))}")
     print(f"  manifest         {_dim(str(res.manifest_path))}")
     return 0
 
 
 def cmd_query(args: argparse.Namespace) -> int:
-    rt = AdapterRuntime(device=args.device)
+    use_cg = False if args.no_cuda_graph else (True if args.cuda_graph else None)
+    rt = AdapterRuntime(device=args.device, use_cuda_graph=use_cg)
     loaded = rt.load_adapter(args.adapter)
+    if args.batch:
+        raw_in = Path(args.batch).read_text(encoding="utf-8")
+        if args.batch.endswith(".json"):
+            parsed = json.loads(raw_in)
+            queries = [str(x["query"] if isinstance(x, dict) else x) for x in parsed]
+        else:
+            queries = [ln.strip() for ln in raw_in.splitlines() if ln.strip()]
+        results = rt.query_batch(queries, adapter_ids=[loaded.adapter_id] * len(queries), top_k=args.top_k)
+        if args.json:
+            print(json.dumps([r.to_dict() for r in results], indent=2))
+            return 0
+        for q, r in zip(queries, results):
+            print(f"{r.verdict}\t{r.confidence:.3f}\t{q[:80]}")
+        return 0
+
+    if not args.prompt:
+        print("Error: provide a prompt string or --batch <file>", file=sys.stderr)
+        return 2
     res = rt.query(args.prompt, adapter_id=loaded.adapter_id, top_k=args.top_k)
     if args.json:
         print(json.dumps(res.to_dict(), indent=2))
@@ -366,26 +435,43 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_scan = sub.add_parser("scan", help="Scan a repo and report exact files, SLOC, and adapter size")
     p_scan.add_argument("repo", nargs="?", default=".", help="Path to repository (default: .)")
-    p_scan.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
+    p_scan.add_argument("--backbone", default=DEFAULT_BACKBONE, choices=sorted(CHOP_PRESETS))
     p_scan.add_argument("--json", action="store_true", help="Output JSON")
     p_scan.set_defaults(func=cmd_scan)
 
-    p_comp = sub.add_parser("compile", help="Compile a codebase or labeled examples JSON into 3.5 MB .safetensors specialist(s)")
+    p_comp = sub.add_parser("compile", help="Compile a codebase or labeled examples JSON into a self-contained .safetensors specialist")
     p_comp.add_argument("repo", nargs="?", default=".", help="Path to repository (default: .)")
     p_comp.add_argument("--examples", default=None, help="JSON file with labeled specialist spec(s): {name, classes, support} or {specialists: [...]}")
     p_comp.add_argument("--out", "-o", default=None, help="Output .safetensors path (or directory for multi-specialist --examples)")
-    p_comp.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
-    p_comp.add_argument("--rank", type=int, default=None, help="LoRA rank (default: backbone preset)")
-    p_comp.add_argument("--max-classes", type=int, default=32, help="Max repo modules to index")
-    p_comp.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_comp.add_argument("--backbone", default=DEFAULT_BACKBONE, choices=sorted(CHOP_PRESETS))
+    p_comp.add_argument("--rank", type=int, default=None, help="Adapter rank (default: backbone preset, or 32 for --train)")
+    p_comp.add_argument("--max-classes", type=int, default=64, help="Max repo modules/subsystems to index (default: 64)")
+    p_comp.add_argument("--group-by", default="auto", choices=("auto", "file", "subsystem"), help="Target grouping: auto switches to subsystem grouping for large repos")
+    p_comp.add_argument("--subsystem-depth", type=int, default=2, help="Directory depth for subsystem grouping")
+    p_comp.add_argument("--max-views-per-class", type=int, default=8192, help="Support views indexed per class (default: 8192)")
+    p_comp.add_argument("--no-whitening", action="store_true", help="Disable ZCA whitening (enabled by default)")
+    p_comp.add_argument("--whitening", action="store_true", help="(Deprecated no-op; ZCA whitening is now on by default)")
+    p_comp.add_argument("--prior-tau", type=float, default=0.50, help="Menon class-prior debiasing exponent (default: 0.50, 0 disables)")
+    p_comp.add_argument("--no-knn", action="store_true", help="Disable embedded int8 support kNN index (enabled by default)")
+    p_comp.add_argument("--knn-index", action="store_true", help="(Deprecated no-op; kNN index is now on by default)")
+    p_comp.add_argument("--knn-max-items", type=int, default=80000, help="Max quantized embeddings stored in embedded kNN index (default: 80000)")
+    p_comp.add_argument("--no-lexical", action="store_true", help="Disable embedded code-aware BM25 lexical index (enabled by default)")
+    p_comp.add_argument("--train", action="store_true", help="Tier-2: run LoRA contrastive fine-tuning (requires graft-ml[train])")
+    p_comp.add_argument("--tier", type=int, choices=(1, 2), default=1, help="Specialist tier: 1=zero-backprop hybrid (default), 2=LoRA fine-tune")
+    p_comp.add_argument("--epochs", type=int, default=3, help="LoRA epochs when --train / --tier 2 is enabled (default: 3)")
+    p_comp.add_argument("--rerank", action="store_true", help="With --train: also fine-tune a Qwen3-Reranker-0.6B LoRA cross-encoder")
+    p_comp.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
     p_comp.add_argument("--json", action="store_true", help="Output JSON")
     p_comp.set_defaults(func=cmd_compile)
 
     p_q = sub.add_parser("query", help="Query a compiled .safetensors specialist adapter")
     p_q.add_argument("adapter", help="Path to compiled .safetensors adapter")
-    p_q.add_argument("prompt", help="Question, symbol, or diff snippet")
-    p_q.add_argument("--top-k", type=int, default=3, help="Number of ranked predictions")
-    p_q.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_q.add_argument("prompt", nargs="?", default=None, help="Question, symbol, error message, comment, or diff snippet")
+    p_q.add_argument("--batch", default=None, help="Optional newline-delimited text or JSON file of queries to score in one process")
+    p_q.add_argument("--top-k", type=int, default=5, help="Number of ranked predictions")
+    p_q.add_argument("--cuda-graph", action="store_true", help="Force CUDA Graph replay on CUDA (enabled by default)")
+    p_q.add_argument("--no-cuda-graph", action="store_true", help="Disable CUDA Graph replay on CUDA")
+    p_q.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
     p_q.add_argument("--json", action="store_true", help="Output JSON")
     p_q.set_defaults(func=cmd_query)
 
@@ -393,16 +479,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_srv.add_argument("adapters_dir", help="Directory containing .safetensors adapters")
     p_srv.add_argument("--host", default="127.0.0.1")
     p_srv.add_argument("--port", type=int, default=8787)
-    p_srv.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
-    p_srv.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_srv.add_argument("--backbone", default=DEFAULT_BACKBONE, choices=sorted(CHOP_PRESETS))
+    p_srv.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
     p_srv.set_defaults(func=cmd_serve)
 
     p_b = sub.add_parser("bench", help="Run local latency, memory, and causal wrong-adapter benchmark")
-    p_b.add_argument("--backbone", default="qwen3-0.6b", choices=sorted(CHOP_PRESETS))
-    p_b.add_argument("--device", default="numpy", choices=("numpy", "auto", "cpu", "cuda"))
+    p_b.add_argument("--backbone", default=DEFAULT_BACKBONE, choices=sorted(CHOP_PRESETS))
+    p_b.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
     p_b.add_argument("--iters", type=int, default=50, help="Warm latency iterations")
-    p_b.add_argument("--json", action="store_true", help="Output JSON")
     p_b.set_defaults(func=cmd_bench)
+    p_b.add_argument("--json", action="store_true", help="Output JSON")
 
     return parser
 

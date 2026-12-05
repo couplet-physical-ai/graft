@@ -1,0 +1,3002 @@
+[
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL provides comparison functions for numeric types used in GiST indexing?",
+    "raw": "Which module in PostgreSQL provides comparison functions for numeric types used in GiST indexing?",
+    "indexed_function": "gbt_numeric_gt",
+    "source_file": "contrib/btree_gist/btree_numeric.c",
+    "label_29": "contrib",
+    "label_218": "contrib/btree_gist",
+    "label_file": "contrib/btree_gist/btree_numeric.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the initialization and cleanup of cipher and IV buffers for combo encryption and decryption?",
+    "raw": "Which module in PostgreSQL handles the initialization and cleanup of cipher and IV buffers for combo encryption and decryption?",
+    "indexed_function": "combo_free",
+    "source_file": "contrib/pgcrypto/px.c",
+    "label_29": "contrib",
+    "label_218": "contrib/pgcrypto",
+    "label_file": "contrib/pgcrypto/px.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code implement a function that checks if a ltree value matches a query in a GIST index?",
+    "raw": "Does this code implement a function that checks if a ltree value matches a query in a GIST index?",
+    "indexed_function": "_arrq_cons",
+    "source_file": "contrib/ltree/_ltree_gist.c",
+    "label_29": "contrib",
+    "label_218": "contrib/ltree",
+    "label_file": "contrib/ltree/_ltree_gist.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL is responsible for retrieving statement statistics with version-specific API compatibility?",
+    "raw": "Which module in PostgreSQL is responsible for retrieving statement statistics with version-specific API compatibility?",
+    "indexed_function": "pg_stat_statements_1_12",
+    "source_file": "contrib/pg_stat_statements/pg_stat_statements.c",
+    "label_29": "contrib",
+    "label_218": "contrib/pg_stat_statements",
+    "label_file": "contrib/pg_stat_statements/pg_stat_statements.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module implements the behavior of combining multiple varkeys using a binary union and then truncating the result based on the tree's truncation settings?",
+    "raw": "What module implements the behavior of combining multiple varkeys using a binary union and then truncating the result based on the tree's truncation settings?",
+    "indexed_function": "gbt_var_same",
+    "source_file": "contrib/btree_gist/btree_utils_var.c",
+    "label_29": "contrib",
+    "label_218": "contrib/btree_gist",
+    "label_file": "contrib/btree_gist/btree_utils_var.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL implements comparison operators for inet keys using double-precision values?",
+    "raw": "Which module in PostgreSQL implements comparison operators for inet keys using double-precision values?",
+    "indexed_function": "gbt_inetle",
+    "source_file": "contrib/btree_gist/btree_inet.c",
+    "label_29": "contrib",
+    "label_218": "contrib/btree_gist",
+    "label_file": "contrib/btree_gist/btree_inet.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL implements the allocation of GIST nodes for the hstore data type?",
+    "raw": "What module in PostgreSQL implements the allocation of GIST nodes for the hstore data type?",
+    "indexed_function": "ghstore_in",
+    "source_file": "contrib/hstore/hstore_gist.c",
+    "label_29": "contrib",
+    "label_218": "contrib/hstore",
+    "label_file": "contrib/hstore/hstore_gist.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles time-based comparisons and consistency checks for GIST indexes?",
+    "raw": "What module in PostgreSQL handles time-based comparisons and consistency checks for GIST indexes?",
+    "indexed_function": "gbt_time_consistent",
+    "source_file": "contrib/btree_gist/btree_time.c",
+    "label_29": "contrib",
+    "label_218": "contrib/btree_gist",
+    "label_file": "contrib/btree_gist/btree_time.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module implements the functionality of retrieving the number of pages for a given relation?",
+    "raw": "What module implements the functionality of retrieving the number of pages for a given relation?",
+    "indexed_function": "pg_relpagesbyid_v1_5",
+    "source_file": "contrib/pgstattuple/pgstatindex.c",
+    "label_29": "contrib",
+    "label_218": "contrib/pgstattuple",
+    "label_file": "contrib/pgstattuple/pgstatindex.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles public-key encryption and decryption operations using the `encrypt_internal` and `decrypt_internal` functions?",
+    "raw": "Which module in PostgreSQL handles public-key encryption and decryption operations using the `encrypt_internal` and `decrypt_internal` functions?",
+    "indexed_function": "pgp_pub_encrypt_bytea",
+    "source_file": "contrib/pgcrypto/pgp-pgsql.c",
+    "label_29": "contrib",
+    "label_218": "contrib/pgcrypto",
+    "label_file": "contrib/pgcrypto/pgp-pgsql.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for adding a node to an inner tuple in a gist index?",
+    "raw": "What module in PostgreSQL is responsible for adding a node to an inner tuple in a gist index?",
+    "indexed_function": "spgAddNodeAction",
+    "source_file": "src/backend/access/spgist/spgdoinsert.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/spgist",
+    "label_file": "src/backend/access/spgist/spgdoinsert.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for caching function lookup information for index access methods?",
+    "raw": "What module is responsible for caching function lookup information for index access methods?",
+    "indexed_function": "index_getprocinfo",
+    "source_file": "src/backend/access/index/indexam.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/index",
+    "label_file": "src/backend/access/index/indexam.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for replaying the deletion of a hash index entry during recovery?",
+    "raw": "What module is responsible for replaying the deletion of a hash index entry during recovery?",
+    "indexed_function": "hash_xlog_delete",
+    "source_file": "src/backend/access/hash/hash_xlog.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/hash",
+    "label_file": "src/backend/access/hash/hash_xlog.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing and managing the commit timestamp data structure in PostgreSQL?",
+    "raw": "What module is responsible for initializing and managing the commit timestamp data structure in PostgreSQL?",
+    "indexed_function": "BootStrapCommitTs",
+    "source_file": "src/backend/access/transam/commit_ts.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/transam",
+    "label_file": "src/backend/access/transam/commit_ts.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for splitting a hash bucket into two parts while ensuring proper locking and data transfer between the old and new buckets?",
+    "raw": "What module in PostgreSQL is responsible for splitting a hash bucket into two parts while ensuring proper locking and data transfer between the old and new buckets?",
+    "indexed_function": "_hash_splitbucket",
+    "source_file": "src/backend/access/hash/hashpage.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/hash",
+    "label_file": "src/backend/access/hash/hashpage.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing a queue of LSNs with inflight and completed tracking, and prefetching IOs based on predefined limits?",
+    "raw": "What module in PostgreSQL is responsible for managing a queue of LSNs with inflight and completed tracking, and prefetching IOs based on predefined limits?",
+    "indexed_function": "lrq_completed",
+    "source_file": "src/backend/access/transam/xlogprefetcher.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/transam",
+    "label_file": "src/backend/access/transam/xlogprefetcher.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the prefetching of LSNs and tracking inflight and completed operations in a read queue?",
+    "raw": "What module in PostgreSQL is responsible for managing the prefetching of LSNs and tracking inflight and completed operations in a read queue?",
+    "indexed_function": "lrq_prefetch",
+    "source_file": "src/backend/access/transam/xlogprefetcher.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/transam",
+    "label_file": "src/backend/access/transam/xlogprefetcher.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for constructing an inner tuple with a prefix and node array?",
+    "raw": "What module in PostgreSQL is responsible for constructing an inner tuple with a prefix and node array?",
+    "indexed_function": "spgFormInnerTuple",
+    "source_file": "src/backend/access/spgist/spgutils.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/spgist",
+    "label_file": "src/backend/access/spgist/spgutils.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the creation of GinNullCategory entries from null flags?",
+    "raw": "What module in PostgreSQL handles the creation of GinNullCategory entries from null flags?",
+    "indexed_function": "ginoptions",
+    "source_file": "src/backend/access/gin/ginutil.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/gin",
+    "label_file": "src/backend/access/gin/ginutil.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for waking up the recovery process to handle new WAL data or failover requests?",
+    "raw": "What module is responsible for waking up the recovery process to handle new WAL data or failover requests?",
+    "indexed_function": "WakeupRecovery",
+    "source_file": "src/backend/access/transam/xlogrecovery.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/transam",
+    "label_file": "src/backend/access/transam/xlogrecovery.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for inserting data into a Gin index page after determining that the page has enough space?",
+    "raw": "What module in PostgreSQL is responsible for inserting data into a Gin index page after determining that the page has enough space?",
+    "indexed_function": "entryExecPlaceToPage",
+    "source_file": "src/backend/access/gin/ginentrypage.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/gin",
+    "label_file": "src/backend/access/gin/ginentrypage.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL is responsible for managing tuple descriptor references within resource owners?",
+    "raw": "Which module in PostgreSQL is responsible for managing tuple descriptor references within resource owners?",
+    "indexed_function": "ResourceOwnerRememberTupleDesc",
+    "source_file": "src/backend/access/common/tupdesc.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/common",
+    "label_file": "src/backend/access/common/tupdesc.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing the state structure for a GIN index?",
+    "raw": "What module is responsible for initializing the state structure for a GIN index?",
+    "indexed_function": "initGinState",
+    "source_file": "src/backend/access/gin/ginutil.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/gin",
+    "label_file": "src/backend/access/gin/ginutil.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for installing a new WAL segment file into the specified timeline and segment number, ensuring it is placed in a free slot within the given range?",
+    "raw": "What module is responsible for installing a new WAL segment file into the specified timeline and segment number, ensuring it is placed in a free slot within the given range?",
+    "indexed_function": "InstallXLogFileSegment",
+    "source_file": "src/backend/access/transam/xlog.c",
+    "label_29": "src/backend/access",
+    "label_218": "src/backend/access/transam",
+    "label_file": "src/backend/access/transam/xlog.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for finding a constraint on a specific domain by name?",
+    "raw": "What module in PostgreSQL is responsible for finding a constraint on a specific domain by name?",
+    "indexed_function": "get_domain_constraint_oid",
+    "source_file": "src/backend/catalog/pg_constraint.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/pg_constraint.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does the code handle backslashes and escaped quotes within a string literal during matching?",
+    "raw": "How does the code handle backslashes and escaped quotes within a string literal during matching?",
+    "indexed_function": "match_prosrc_to_literal",
+    "source_file": "src/backend/catalog/pg_proc.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/pg_proc.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling references to function RTE entries in a query plan?",
+    "raw": "What module is responsible for handling references to function RTE entries in a query plan?",
+    "indexed_function": "process_function_rte_ref",
+    "source_file": "src/backend/catalog/dependency.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/dependency.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles checking a user's access privileges to a table based on role and ACL mode?",
+    "raw": "What module in PostgreSQL handles checking a user's access privileges to a table based on role and ACL mode?",
+    "indexed_function": "pg_class_aclcheck",
+    "source_file": "src/backend/catalog/aclchk.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/aclchk.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing an array of object addresses along with associated extra data for each entry?",
+    "raw": "What module in PostgreSQL is responsible for managing an array of object addresses along with associated extra data for each entry?",
+    "indexed_function": "add_exact_object_address_extra",
+    "source_file": "src/backend/catalog/dependency.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/dependency.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the validation and enforcement of privileges when granting or revoking access to language objects?",
+    "raw": "What module in PostgreSQL handles the validation and enforcement of privileges when granting or revoking access to language objects?",
+    "indexed_function": "ExecGrant_Language_check",
+    "source_file": "src/backend/catalog/aclchk.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/aclchk.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles granting privileges on large objects through the execution of this function?",
+    "raw": "What module in PostgreSQL handles granting privileges on large objects through the execution of this function?",
+    "indexed_function": "ExecGrant_Largeobject",
+    "source_file": "src/backend/catalog/aclchk.c",
+    "label_29": "src/backend/catalog",
+    "label_218": "src/backend/catalog",
+    "label_file": "src/backend/catalog/aclchk.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the binary format copying of tuples during a copy operation?",
+    "raw": "What module in PostgreSQL handles the binary format copying of tuples during a copy operation?",
+    "indexed_function": "CopyToBinaryOutFunc",
+    "source_file": "src/backend/commands/copyto.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/copyto.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the interpretation of function volatility and parallelism settings during configuration updates?",
+    "raw": "Which module in PostgreSQL handles the interpretation of function volatility and parallelism settings during configuration updates?",
+    "indexed_function": "interpret_func_parallel",
+    "source_file": "src/backend/commands/functioncmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/functioncmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the assignment and display of the database session's timezone?",
+    "raw": "What module is responsible for handling the assignment and display of the database session's timezone?",
+    "indexed_function": "show_timezone",
+    "source_file": "src/backend/commands/variable.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/variable.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for creating a text search dictionary based on a template and initialization options?",
+    "raw": "What module in PostgreSQL is responsible for creating a text search dictionary based on a template and initialization options?",
+    "indexed_function": "DefineTSDictionary",
+    "source_file": "src/backend/commands/tsearchcmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/tsearchcmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for extracting a type name from a DefElem in PostgreSQL?",
+    "raw": "Which module is responsible for extracting a type name from a DefElem in PostgreSQL?",
+    "indexed_function": "defGetTypeName",
+    "source_file": "src/backend/commands/define.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/define.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for displaying detailed WAL usage statistics including records, FPI, bytes, and buffers full?",
+    "raw": "What module is responsible for displaying detailed WAL usage statistics including records, FPI, bytes, and buffers full?",
+    "indexed_function": "show_memory_counters",
+    "source_file": "src/backend/commands/explain.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/explain.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Can this code be part of the module that enforces constraints on setting the transaction isolation level and deferrability?",
+    "raw": "Can this code be part of the module that enforces constraints on setting the transaction isolation level and deferrability?",
+    "indexed_function": "check_transaction_deferrable",
+    "source_file": "src/backend/commands/variable.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/variable.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the removal of a constraint from a domain in PostgreSQL?",
+    "raw": "What module is responsible for handling the removal of a constraint from a domain in PostgreSQL?",
+    "indexed_function": "AlterDomainDropConstraint",
+    "source_file": "src/backend/commands/typecmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/typecmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for displaying sort keys for different types of sort and merge append nodes in the query planning phase?",
+    "raw": "Which module is responsible for displaying sort keys for different types of sort and merge append nodes in the query planning phase?",
+    "indexed_function": "show_incremental_sort_keys",
+    "source_file": "src/backend/commands/explain.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/explain.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for creating a table from the result of a query in PostgreSQL?",
+    "raw": "What module is responsible for creating a table from the result of a query in PostgreSQL?",
+    "indexed_function": "ExecCreateTableAs",
+    "source_file": "src/backend/commands/createas.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/createas.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling parallel index cleanup and vacuum operations that involve multiple workers?",
+    "raw": "What module is responsible for handling parallel index cleanup and vacuum operations that involve multiple workers?",
+    "indexed_function": "parallel_vacuum_cleanup_all_indexes",
+    "source_file": "src/backend/commands/vacuumparallel.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/vacuumparallel.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for opening and managing relations specified by a publication table list?",
+    "raw": "What module is responsible for opening and managing relations specified by a publication table list?",
+    "indexed_function": "OpenTableList",
+    "source_file": "src/backend/commands/publicationcmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/publicationcmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for looking up the OID of an access method and verifying it corresponds to an index access method?",
+    "raw": "Which module is responsible for looking up the OID of an access method and verifying it corresponds to an index access method?",
+    "indexed_function": "get_index_am_oid",
+    "source_file": "src/backend/commands/amcmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/amcmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for finding suitable input and support functions for a PostgreSQL data type?",
+    "raw": "What module is responsible for finding suitable input and support functions for a PostgreSQL data type?",
+    "indexed_function": "findTypeInputFunction",
+    "source_file": "src/backend/commands/typecmds.c",
+    "label_29": "src/backend/commands",
+    "label_218": "src/backend/commands",
+    "label_file": "src/backend/commands/typecmds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for resetting and re-scanning the hash table and subplans in a set operation node during a rescan?",
+    "raw": "What module is responsible for resetting and re-scanning the hash table and subplans in a set operation node during a rescan?",
+    "indexed_function": "ExecReScanSetOp",
+    "source_file": "src/backend/executor/nodeSetOp.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeSetOp.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for tracking and updating the maximum values of hash table parameters across multiple hash joins?",
+    "raw": "What module in PostgreSQL is responsible for tracking and updating the maximum values of hash table parameters across multiple hash joins?",
+    "indexed_function": "ExecHashAccumInstrumentation",
+    "source_file": "src/backend/executor/nodeHash.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeHash.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for checking if a tuple's transaction ID is visible to the current transaction's snapshot?",
+    "raw": "What module is responsible for checking if a tuple's transaction ID is visible to the current transaction's snapshot?",
+    "indexed_function": "ExecCheckTIDVisible",
+    "source_file": "src/backend/executor/nodeModifyTable.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeModifyTable.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for fetching tuples for aggregation phases and managing the sorting and copying of tuples between phases?",
+    "raw": "What module is responsible for fetching tuples for aggregation phases and managing the sorting and copying of tuples between phases?",
+    "indexed_function": "fetch_input_tuple",
+    "source_file": "src/backend/executor/nodeAgg.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeAgg.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the initialization, execution, and lifecycle management of custom scan nodes through method pointers?",
+    "raw": "What module in PostgreSQL handles the initialization, execution, and lifecycle management of custom scan nodes through method pointers?",
+    "indexed_function": "ExecEndCustomScan",
+    "source_file": "src/backend/executor/nodeCustom.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeCustom.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for fetching the next tuple from a foreign data wrapper, checking local qualifications, and returning it?",
+    "raw": "What module is responsible for fetching the next tuple from a foreign data wrapper, checking local qualifications, and returning it?",
+    "indexed_function": "ExecForeignScan",
+    "source_file": "src/backend/executor/nodeForeignscan.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeForeignscan.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for initializing and managing the tid scan state in PostgreSQL?",
+    "raw": "Which module is responsible for initializing and managing the tid scan state in PostgreSQL?",
+    "indexed_function": "ExecEndTidScan",
+    "source_file": "src/backend/executor/nodeTidscan.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeTidscan.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adjusting the column numbers in an UPDATE statement when dealing with partitioned tables?",
+    "raw": "What module is responsible for adjusting the column numbers in an UPDATE statement when dealing with partitioned tables?",
+    "indexed_function": "adjust_partition_colnos",
+    "source_file": "src/backend/executor/execPartition.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/execPartition.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the initialization and lifecycle of tuples retrieved from a buffer heap?",
+    "raw": "What module in PostgreSQL is responsible for managing the initialization and lifecycle of tuples retrieved from a buffer heap?",
+    "indexed_function": "tts_buffer_heap_init",
+    "source_file": "src/backend/executor/execTuples.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/execTuples.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for checking violations of exclusion constraints when inserting a new tuple into a table?",
+    "raw": "What module is responsible for checking violations of exclusion constraints when inserting a new tuple into a table?",
+    "indexed_function": "check_exclusion_constraint",
+    "source_file": "src/backend/executor/execIndexing.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/execIndexing.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for preparing a hash slot with the grouping key attributes from an input tuple slot?",
+    "raw": "What module in PostgreSQL is responsible for preparing a hash slot with the grouping key attributes from an input tuple slot?",
+    "indexed_function": "prepare_hash_slot",
+    "source_file": "src/backend/executor/nodeAgg.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeAgg.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for tracking memory usage and sort methods during incremental sorting in PostgreSQL?",
+    "raw": "What module is responsible for tracking memory usage and sort methods during incremental sorting in PostgreSQL?",
+    "indexed_function": "preparePresortedCols",
+    "source_file": "src/backend/executor/nodeIncrementalSort.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeIncrementalSort.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing parallel worker context for an index scan?",
+    "raw": "What module is responsible for initializing parallel worker context for an index scan?",
+    "indexed_function": "ExecIndexScanInitializeWorker",
+    "source_file": "src/backend/executor/nodeIndexscan.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeIndexscan.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing the nested loop plan in PostgreSQL?",
+    "raw": "What module is responsible for initializing the nested loop plan in PostgreSQL?",
+    "indexed_function": "ExecInitNestLoop",
+    "source_file": "src/backend/executor/nodeNestloop.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/nodeNestloop.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for finishing the execution of a query and handling post-processing steps like trigger execution and timing instrumentation?",
+    "raw": "What module is responsible for finishing the execution of a query and handling post-processing steps like trigger execution and timing instrumentation?",
+    "indexed_function": "standard_ExecutorFinish",
+    "source_file": "src/backend/executor/execMain.c",
+    "label_29": "src/backend/executor",
+    "label_218": "src/backend/executor",
+    "label_file": "src/backend/executor/execMain.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the compilation and storage of regular expressions within authentication tokens?",
+    "raw": "What module in PostgreSQL handles the compilation and storage of regular expressions within authentication tokens?",
+    "indexed_function": "copy_auth_token",
+    "source_file": "src/backend/libpq/hba.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/hba.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles retrieving SSL-related information such as cipher bits, version, cipher, and peer certificate details?",
+    "raw": "What module in PostgreSQL handles retrieving SSL-related information such as cipher bits, version, cipher, and peer certificate details?",
+    "indexed_function": "be_tls_get_version",
+    "source_file": "src/backend/libpq/be-secure-openssl.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-secure-openssl.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the validation and execution of operations on large object descriptors?",
+    "raw": "Which module in PostgreSQL handles the validation and execution of operations on large object descriptors?",
+    "indexed_function": "lo_write",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles setting the TCP keepalives idle timeout for a port?",
+    "raw": "What module in PostgreSQL handles setting the TCP keepalives idle timeout for a port?",
+    "indexed_function": "pq_setkeepalivesidle",
+    "source_file": "src/backend/libpq/pqcomm.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqcomm.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the creation and manipulation of large-object descriptors?",
+    "raw": "Which module in PostgreSQL handles the creation and manipulation of large-object descriptors?",
+    "indexed_function": "be_lo_create",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the closing of a large object file descriptor and associated resources?",
+    "raw": "What module in PostgreSQL is responsible for managing the closing of a large object file descriptor and associated resources?",
+    "indexed_function": "closeLOfd",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles sending messages with variable-length data and managing the buffer for network communication?",
+    "raw": "What module in PostgreSQL handles sending messages with variable-length data and managing the buffer for network communication?",
+    "indexed_function": "pq_getmsgbyte",
+    "source_file": "src/backend/libpq/pqformat.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqformat.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles certificate verification and logging of verification failures during SSL handshakes?",
+    "raw": "What module in PostgreSQL handles certificate verification and logging of verification failures during SSL handshakes?",
+    "indexed_function": "verify_cb",
+    "source_file": "src/backend/libpq/be-secure-openssl.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-secure-openssl.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for reading a large object (LO) from a database in PostgreSQL?",
+    "raw": "Which module is responsible for reading a large object (LO) from a database in PostgreSQL?",
+    "indexed_function": "be_lo_get",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the retrieval of the current offset for a large object file?",
+    "raw": "What module in PostgreSQL handles the retrieval of the current offset for a large object file?",
+    "indexed_function": "be_lo_tell64",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the conversion of a string to a client-specific encoding and sends it as a message with the appropriate type?",
+    "raw": "What module in PostgreSQL handles the conversion of a string to a client-specific encoding and sends it as a message with the appropriate type?",
+    "indexed_function": "pq_puttextmessage",
+    "source_file": "src/backend/libpq/pqformat.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqformat.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the reading and writing of large objects using bytea data types?",
+    "raw": "What module in PostgreSQL handles the reading and writing of large objects using bytea data types?",
+    "indexed_function": "be_loread",
+    "source_file": "src/backend/libpq/be-fsstubs.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/be-fsstubs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles setting and retrieving the TCP keepalives count for a port?",
+    "raw": "What module in PostgreSQL handles setting and retrieving the TCP keepalives count for a port?",
+    "indexed_function": "pq_setkeepalivescount",
+    "source_file": "src/backend/libpq/pqcomm.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqcomm.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for sending libpq protocol messages to a shared memory message queue?",
+    "raw": "What module in PostgreSQL is responsible for sending libpq protocol messages to a shared memory message queue?",
+    "indexed_function": "mq_putmessage",
+    "source_file": "src/backend/libpq/pqmq.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqmq.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for redirecting frontend/backend protocol messages to a shared-memory message queue?",
+    "raw": "What module in PostgreSQL is responsible for redirecting frontend/backend protocol messages to a shared-memory message queue?",
+    "indexed_function": "pq_redirect_to_shm_mq",
+    "source_file": "src/backend/libpq/pqmq.c",
+    "label_29": "src/backend/libpq",
+    "label_218": "src/backend/libpq",
+    "label_file": "src/backend/libpq/pqmq.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for handling the jumbling of node types and their associated fields during query serialization?",
+    "raw": "What module in PostgreSQL is responsible for handling the jumbling of node types and their associated fields during query serialization?",
+    "indexed_function": "_jumbleNode",
+    "source_file": "src/backend/nodes/queryjumblefuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/queryjumblefuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for creating boolean expression nodes in PostgreSQL?",
+    "raw": "Which module is responsible for creating boolean expression nodes in PostgreSQL?",
+    "indexed_function": "makeBoolExpr",
+    "source_file": "src/backend/nodes/makefuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/makefuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code check if set 'a' has any elements that are not present in set 'b'?",
+    "raw": "Does this code check if set 'a' has any elements that are not present in set 'b'?",
+    "indexed_function": "bms_nonempty_difference",
+    "source_file": "src/backend/nodes/bitmapset.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/bitmapset.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for generating and managing query identifiers in PostgreSQL?",
+    "raw": "What module is responsible for generating and managing query identifiers in PostgreSQL?",
+    "indexed_function": "EnableQueryId",
+    "source_file": "src/backend/nodes/queryjumblefuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/queryjumblefuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the formatting of different node types for output?",
+    "raw": "What module in PostgreSQL handles the formatting of different node types for output?",
+    "indexed_function": "_outInteger",
+    "source_file": "src/backend/nodes/outfuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/outfuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for determining the token type of a node based on its ASCII representation?",
+    "raw": "What module in PostgreSQL is responsible for determining the token type of a node based on its ASCII representation?",
+    "indexed_function": "nodeTokenType",
+    "source_file": "src/backend/nodes/read.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/read.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the retrieval of the location information for different types of expression nodes?",
+    "raw": "What module in PostgreSQL handles the retrieval of the location information for different types of expression nodes?",
+    "indexed_function": "exprLocation",
+    "source_file": "src/backend/nodes/nodeFuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/nodeFuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for setting the opfuncid for expression nodes in PostgreSQL?",
+    "raw": "Which module is responsible for setting the opfuncid for expression nodes in PostgreSQL?",
+    "indexed_function": "set_sa_opfuncid",
+    "source_file": "src/backend/nodes/nodeFuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/nodeFuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for applying a type relabel to a node, modifying it in-place if it's a constant and ensuring type and collation consistency?",
+    "raw": "What module is responsible for applying a type relabel to a node, modifying it in-place if it's a constant and ensuring type and collation consistency?",
+    "indexed_function": "applyRelabelType",
+    "source_file": "src/backend/nodes/nodeFuncs.c",
+    "label_29": "src/backend/nodes",
+    "label_218": "src/backend/nodes",
+    "label_file": "src/backend/nodes/nodeFuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for mapping grouping set elements to indexes in a group clause?",
+    "raw": "What module is responsible for mapping grouping set elements to indexes in a group clause?",
+    "indexed_function": "remap_to_groupclause_idx",
+    "source_file": "src/backend/optimizer/plan/planner.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/plan",
+    "label_file": "src/backend/optimizer/plan/planner.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for pre-evaluating function calls based on strictness and immutability properties?",
+    "raw": "Which module is responsible for pre-evaluating function calls based on strictness and immutability properties?",
+    "indexed_function": "evaluate_function",
+    "source_file": "src/backend/optimizer/util/clauses.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/util",
+    "label_file": "src/backend/optimizer/util/clauses.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for building a SortGroupClause list that defines the sort and grouping properties of a set operation's output columns?",
+    "raw": "What module is responsible for building a SortGroupClause list that defines the sort and grouping properties of a set operation's output columns?",
+    "indexed_function": "generate_setop_grouplist",
+    "source_file": "src/backend/optimizer/prep/prepunion.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/prep",
+    "label_file": "src/backend/optimizer/prep/prepunion.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for estimating the size of a join relation based on the sizes of the outer and inner relations and their join clauses?",
+    "raw": "What module in PostgreSQL is responsible for estimating the size of a join relation based on the sizes of the outer and inner relations and their join clauses?",
+    "indexed_function": "calc_joinrel_size_estimate",
+    "source_file": "src/backend/optimizer/path/costsize.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/costsize.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for determining the number of rows returned by a set-returning function using a support function?",
+    "raw": "What module in PostgreSQL is responsible for determining the number of rows returned by a set-returning function using a support function?",
+    "indexed_function": "get_function_rows",
+    "source_file": "src/backend/optimizer/util/plancat.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/util",
+    "label_file": "src/backend/optimizer/util/plancat.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for generating index scan paths based on the index's capabilities and the provided clauses and scan type?",
+    "raw": "What module is responsible for generating index scan paths based on the index's capabilities and the provided clauses and scan type?",
+    "indexed_function": "build_index_paths",
+    "source_file": "src/backend/optimizer/path/indxpath.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/indxpath.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for setting size estimates and determining parallelism for base relations in a query plan?",
+    "raw": "What module is responsible for setting size estimates and determining parallelism for base relations in a query plan?",
+    "indexed_function": "set_base_rel_sizes",
+    "source_file": "src/backend/optimizer/path/allpaths.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/allpaths.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for creating a join relation that combines two existing relations and adds path information for their join?",
+    "raw": "What module is responsible for creating a join relation that combines two existing relations and adds path information for their join?",
+    "indexed_function": "make_join_rel",
+    "source_file": "src/backend/optimizer/path/joinrels.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/joinrels.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for adding new columns to a PathTarget while ensuring they are not duplicates of existing expressions?",
+    "raw": "What module in PostgreSQL is responsible for adding new columns to a PathTarget while ensuring they are not duplicates of existing expressions?",
+    "indexed_function": "add_new_column_to_pathtarget",
+    "source_file": "src/backend/optimizer/util/tlist.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/util",
+    "label_file": "src/backend/optimizer/util/tlist.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for generating index paths based on join clauses and relids sets in a query plan?",
+    "raw": "What module is responsible for generating index paths based on join clauses and relids sets in a query plan?",
+    "indexed_function": "get_join_index_paths",
+    "source_file": "src/backend/optimizer/path/indxpath.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/indxpath.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for computing the set of parent relation IDs for an appendrel child rel?",
+    "raw": "What module is responsible for computing the set of parent relation IDs for an appendrel child rel?",
+    "indexed_function": "find_childrel_parents",
+    "source_file": "src/backend/optimizer/util/relnode.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/util",
+    "label_file": "src/backend/optimizer/util/relnode.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL is responsible for creating a scan node that executes a table-valued function?",
+    "raw": "Which module in PostgreSQL is responsible for creating a scan node that executes a table-valued function?",
+    "indexed_function": "make_valuesscan",
+    "source_file": "src/backend/optimizer/plan/createplan.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/plan",
+    "label_file": "src/backend/optimizer/plan/createplan.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for tracking dependencies between a query plan and a specific data type?",
+    "raw": "What module is responsible for tracking dependencies between a query plan and a specific data type?",
+    "indexed_function": "record_plan_type_dependency",
+    "source_file": "src/backend/optimizer/plan/setrefs.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/plan",
+    "label_file": "src/backend/optimizer/plan/setrefs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for initializing a SpecialJoinInfo structure with the specified left and right relation IDs?",
+    "raw": "What module in PostgreSQL is responsible for initializing a SpecialJoinInfo structure with the specified left and right relation IDs?",
+    "indexed_function": "init_dummy_sjinfo",
+    "source_file": "src/backend/optimizer/path/joinrels.c",
+    "label_29": "src/backend/optimizer",
+    "label_218": "src/backend/optimizer/path",
+    "label_file": "src/backend/optimizer/path/joinrels.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the finalization of an archive file, including fsyncing and closing the file, and advancing the archive state?",
+    "raw": "What module is responsible for handling the finalization of an archive file, including fsyncing and closing the file, and advancing the archive state?",
+    "indexed_function": "bbsink_server_end_archive",
+    "source_file": "src/backend/backup/basebackup_server.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/backup",
+    "label_file": "src/backend/backup/basebackup_server.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling interrupts during client write operations when the process is about to die?",
+    "raw": "What module is responsible for handling interrupts during client write operations when the process is about to die?",
+    "indexed_function": "ProcessClientWriteInterrupt",
+    "source_file": "src/backend/tcop/postgres.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/tcop",
+    "label_file": "src/backend/tcop/postgres.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for opening a relation and initializing its attribute description in PostgreSQL?",
+    "raw": "Which module is responsible for opening a relation and initializing its attribute description in PostgreSQL?",
+    "indexed_function": "boot_openrel",
+    "source_file": "src/backend/bootstrap/bootstrap.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/bootstrap",
+    "label_file": "src/backend/bootstrap/bootstrap.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for performing parse analysis and rule rewriting on a raw parsetree with parameter type information?",
+    "raw": "What module is responsible for performing parse analysis and rule rewriting on a raw parsetree with parameter type information?",
+    "indexed_function": "pg_analyze_and_rewrite_fixedparams",
+    "source_file": "src/backend/tcop/postgres.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/tcop",
+    "label_file": "src/backend/tcop/postgres.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for generating a shared memory name that includes the data directory path in the Global\\ namespace?",
+    "raw": "What module in PostgreSQL is responsible for generating a shared memory name that includes the data directory path in the Global\\ namespace?",
+    "indexed_function": "GetSharedMemName",
+    "source_file": "src/backend/port/win32_shmem.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/port",
+    "label_file": "src/backend/port/win32_shmem.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for reporting progress updates during a base backup operation that involves transferring WAL files?",
+    "raw": "What module is responsible for reporting progress updates during a base backup operation that involves transferring WAL files?",
+    "indexed_function": "basebackup_progress_done",
+    "source_file": "src/backend/backup/basebackup_progress.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/backup",
+    "label_file": "src/backend/backup/basebackup_progress.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for resetting subexpression match data to indicate no match?",
+    "raw": "What module is responsible for resetting subexpression match data to indicate no match?",
+    "indexed_function": "zapallsubs",
+    "source_file": "src/backend/regex/regexec.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/regex",
+    "label_file": "src/backend/regex/regexec.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for checking and preventing commands in a read-only transaction?",
+    "raw": "What module is responsible for checking and preventing commands in a read-only transaction?",
+    "indexed_function": "PreventCommandIfParallelMode",
+    "source_file": "src/backend/tcop/utility.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/tcop",
+    "label_file": "src/backend/tcop/utility.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adding arcs of complementary colors that are not pseudocolors and not present in the specified state's out-arcs?",
+    "raw": "What module is responsible for adding arcs of complementary colors that are not pseudocolors and not present in the specified state's out-arcs?",
+    "indexed_function": "colorcomplement",
+    "source_file": "src/backend/regex/regc_color.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/regex",
+    "label_file": "src/backend/regex/regc_color.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for creating a partition range bound from a list of partition range data elements and a lower/upper flag?",
+    "raw": "What module is responsible for creating a partition range bound from a list of partition range data elements and a lower/upper flag?",
+    "indexed_function": "get_hash_partition_greatest_modulus",
+    "source_file": "src/backend/partitioning/partbounds.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/partitioning",
+    "label_file": "src/backend/partitioning/partbounds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What is the module responsible for calculating the optimal number of hash functions based on the bitset size and the number of elements?",
+    "raw": "What is the module responsible for calculating the optimal number of hash functions based on the bitset size and the number of elements?",
+    "indexed_function": "my_bloom_power",
+    "source_file": "src/backend/lib/bloomfilter.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/lib",
+    "label_file": "src/backend/lib/bloomfilter.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing a backend process and handling the client's startup packet?",
+    "raw": "What module is responsible for initializing a backend process and handling the client's startup packet?",
+    "indexed_function": "BackendInitialize",
+    "source_file": "src/backend/tcop/backend_startup.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/tcop",
+    "label_file": "src/backend/tcop/backend_startup.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for generating pruning steps based on partition constraints and target type?",
+    "raw": "What module is responsible for generating pruning steps based on partition constraints and target type?",
+    "indexed_function": "gen_partprune_steps",
+    "source_file": "src/backend/partitioning/partprune.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/partitioning",
+    "label_file": "src/backend/partitioning/partprune.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code check for overlap between a new partition and existing partitions based on the partitioning strategy?",
+    "raw": "Does this code check for overlap between a new partition and existing partitions based on the partitioning strategy?",
+    "indexed_function": "check_new_partition_bound",
+    "source_file": "src/backend/partitioning/partbounds.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/partitioning",
+    "label_file": "src/backend/partitioning/partbounds.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for sorting arcs based on their `co` and `to` values and freeing a compacted NFA structure?",
+    "raw": "What module in PostgreSQL is responsible for sorting arcs based on their `co` and `to` values and freeing a compacted NFA structure?",
+    "indexed_function": "freecnfa",
+    "source_file": "src/backend/regex/regc_nfa.c",
+    "label_29": "src/backend/other",
+    "label_218": "src/backend/regex",
+    "label_file": "src/backend/regex/regc_nfa.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for marking a relation's columns as requiring SELECT privilege when a Var references merged JOIN USING columns?",
+    "raw": "What module is responsible for marking a relation's columns as requiring SELECT privilege when a Var references merged JOIN USING columns?",
+    "indexed_function": "markVarForSelectPriv",
+    "source_file": "src/backend/parser/parse_relation.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_relation.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for selecting an alias for a scalar function in a range table entry?",
+    "raw": "What module is responsible for selecting an alias for a scalar function in a range table entry?",
+    "indexed_function": "chooseScalarFunctionAlias",
+    "source_file": "src/backend/parser/parse_relation.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_relation.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for making the target and source relations visible in the namespace during a merge operation when a match is found?",
+    "raw": "What module is responsible for making the target and source relations visible in the namespace during a merge operation when a match is found?",
+    "indexed_function": "setNamespaceForMergeWhen",
+    "source_file": "src/backend/parser/parse_merge.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_merge.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adding a range table entry for a GROUP clause and constructing a ParseNamespaceItem for it?",
+    "raw": "What module is responsible for adding a range table entry for a GROUP clause and constructing a ParseNamespaceItem for it?",
+    "indexed_function": "addRangeTableEntryForGroup",
+    "source_file": "src/backend/parser/parse_relation.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_relation.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the transformation of PL/pgSQL assignment statements involving indirection and target variable type casting?",
+    "raw": "What module in PostgreSQL handles the transformation of PL/pgSQL assignment statements involving indirection and target variable type casting?",
+    "indexed_function": "transformPLAssignStmt",
+    "source_file": "src/backend/parser/analyze.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/analyze.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for expanding a ColumnRef with a '*' into a list of expressions or target list entries based on the context of the query?",
+    "raw": "Which module is responsible for expanding a ColumnRef with a '*' into a list of expressions or target list entries based on the context of the query?",
+    "indexed_function": "ExpandColumnRefStar",
+    "source_file": "src/backend/parser/parse_target.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_target.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles determining the collation of a type based on its OID?",
+    "raw": "What module in PostgreSQL handles determining the collation of a type based on its OID?",
+    "indexed_function": "typeidType",
+    "source_file": "src/backend/parser/parse_type.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_type.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for validating that recursive queries in a CTE are properly structured with a top-level UNION?",
+    "raw": "What module is responsible for validating that recursive queries in a CTE are properly structured with a top-level UNION?",
+    "indexed_function": "checkWellFormedRecursion",
+    "source_file": "src/backend/parser/parse_cte.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_cte.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for coercing an expression to a boolean type and ensuring it does not return a set?",
+    "raw": "What module is responsible for coercing an expression to a boolean type and ensuring it does not return a set?",
+    "indexed_function": "coerce_to_boolean",
+    "source_file": "src/backend/parser/parse_coerce.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_coerce.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for transforming a set-operation tree into a top-level Query with subqueries and set operations?",
+    "raw": "What module is responsible for transforming a set-operation tree into a top-level Query with subqueries and set operations?",
+    "indexed_function": "transformSetOperationStmt",
+    "source_file": "src/backend/parser/analyze.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/analyze.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for handling variable parameter references during query parsing?",
+    "raw": "What module in PostgreSQL is responsible for handling variable parameter references during query parsing?",
+    "indexed_function": "fixed_paramref_hook",
+    "source_file": "src/backend/parser/parse_param.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_param.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the validation and processing of Unicode escape sequences in string literals?",
+    "raw": "What module in PostgreSQL handles the validation and processing of Unicode escape sequences in string literals?",
+    "indexed_function": "check_unicode_value",
+    "source_file": "src/backend/parser/parser.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parser.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for parsing and processing CREATE STATISTICS commands in PostgreSQL?",
+    "raw": "What module is responsible for parsing and processing CREATE STATISTICS commands in PostgreSQL?",
+    "indexed_function": "transformStatsStmt",
+    "source_file": "src/backend/parser/parse_utilcmd.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_utilcmd.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for validating the structure of a SELECT statement within a recursive query?",
+    "raw": "What module in PostgreSQL is responsible for validating the structure of a SELECT statement within a recursive query?",
+    "indexed_function": "checkWellFormedSelectStmt",
+    "source_file": "src/backend/parser/parse_cte.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_cte.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for updating column visibility and lateral state flags in a namespace list during query parsing?",
+    "raw": "Which module is responsible for updating column visibility and lateral state flags in a namespace list during query parsing?",
+    "indexed_function": "setNamespaceLateralState",
+    "source_file": "src/backend/parser/parse_clause.c",
+    "label_29": "src/backend/parser",
+    "label_218": "src/backend/parser",
+    "label_file": "src/backend/parser/parse_clause.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for validating the configuration of a background worker to ensure it meets required shared memory access constraints?",
+    "raw": "What module is responsible for validating the configuration of a background worker to ensure it meets required shared memory access constraints?",
+    "indexed_function": "SanityCheckBackgroundWorker",
+    "source_file": "src/backend/postmaster/bgworker.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/bgworker.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for handling shutdown signals and managing the shutdown modes in PostgreSQL?",
+    "raw": "Which module is responsible for handling shutdown signals and managing the shutdown modes in PostgreSQL?",
+    "indexed_function": "handle_pm_shutdown_request_signal",
+    "source_file": "src/backend/postmaster/postmaster.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/postmaster.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for tracking and counting child processes based on their types?",
+    "raw": "What module in PostgreSQL is responsible for tracking and counting child processes based on their types?",
+    "indexed_function": "dummy_handler",
+    "source_file": "src/backend/postmaster/postmaster.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/postmaster.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for tracking and updating the status of background workers in shared memory when they are unregistered or exit?",
+    "raw": "What module is responsible for tracking and updating the status of background workers in shared memory when they are unregistered or exit?",
+    "indexed_function": "ReportBackgroundWorkerPID",
+    "source_file": "src/backend/postmaster/bgworker.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/bgworker.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adjusting the number of workers based on current active workers and cost-related parameters?",
+    "raw": "What module is responsible for adjusting the number of workers based on current active workers and cost-related parameters?",
+    "indexed_function": "autovac_recalculate_workers_for_balance",
+    "source_file": "src/backend/postmaster/autovacuum.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/autovacuum.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for starting a subprocess that handles logging in PostgreSQL?",
+    "raw": "What module is responsible for starting a subprocess that handles logging in PostgreSQL?",
+    "indexed_function": "SysLogger_Start",
+    "source_file": "src/backend/postmaster/syslogger.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/syslogger.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for locating and returning the address of a background worker function when it is defined in the core PostgreSQL code?",
+    "raw": "What module is responsible for locating and returning the address of a background worker function when it is defined in the core PostgreSQL code?",
+    "indexed_function": "LookupBackgroundWorkerFunction",
+    "source_file": "src/backend/postmaster/bgworker.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/bgworker.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for starting a new background worker process and managing its child process slot?",
+    "raw": "What module is responsible for starting a new background worker process and managing its child process slot?",
+    "indexed_function": "StartBackgroundWorker",
+    "source_file": "src/backend/postmaster/postmaster.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/postmaster.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for sending signals to backend processes based on their type and target mask?",
+    "raw": "What module is responsible for sending signals to backend processes based on their type and target mask?",
+    "indexed_function": "SignalChildren",
+    "source_file": "src/backend/postmaster/postmaster.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/postmaster.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the release of worker information back to a free list after completion of a vacuum task?",
+    "raw": "What module in PostgreSQL is responsible for managing the release of worker information back to a free list after completion of a vacuum task?",
+    "indexed_function": "FreeWorkerInfo",
+    "source_file": "src/backend/postmaster/autovacuum.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/autovacuum.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for archiving a write-ahead log file and handling retries when archiving fails?",
+    "raw": "What module is responsible for archiving a write-ahead log file and handling retries when archiving fails?",
+    "indexed_function": "pgarch_archiveXlog",
+    "source_file": "src/backend/postmaster/pgarch.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/pgarch.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling exit-time cleanup and process signal barriers in the WAL archiver?",
+    "raw": "What module is responsible for handling exit-time cleanup and process signal barriers in the WAL archiver?",
+    "indexed_function": "pgarch_die",
+    "source_file": "src/backend/postmaster/pgarch.c",
+    "label_29": "src/backend/postmaster",
+    "label_218": "src/backend/postmaster",
+    "label_file": "src/backend/postmaster/pgarch.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for serializing a snapshot builder at a specific LSN when it hasn't been serialized before?",
+    "raw": "What module is responsible for serializing a snapshot builder at a specific LSN when it hasn't been serialized before?",
+    "indexed_function": "SnapBuildSerializationPoint",
+    "source_file": "src/backend/replication/logical/snapbuild.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/snapbuild.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the commit of a transaction in a streamed replication scenario?",
+    "raw": "What module is responsible for handling the commit of a transaction in a streamed replication scenario?",
+    "indexed_function": "apply_handle_stream_commit",
+    "source_file": "src/backend/replication/logical/worker.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/worker.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for allocating and freeing arrays of relation IDs in the context of transaction reordering?",
+    "raw": "What module is responsible for allocating and freeing arrays of relation IDs in the context of transaction reordering?",
+    "indexed_function": "ReorderBufferFreeRelids",
+    "source_file": "src/backend/replication/logical/reorderbuffer.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/reorderbuffer.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the synchronization state changes and coordination between the logical replication worker and the apply worker?",
+    "raw": "What module is responsible for handling the synchronization state changes and coordination between the logical replication worker and the apply worker?",
+    "indexed_function": "invalidate_syncing_table_states",
+    "source_file": "src/backend/replication/logical/tablesync.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/tablesync.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for retrieving the current state of a WAL receiver?",
+    "raw": "What module in PostgreSQL is responsible for retrieving the current state of a WAL receiver?",
+    "indexed_function": "pg_stat_get_wal_receiver",
+    "source_file": "src/backend/replication/walreceiver.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication",
+    "label_file": "src/backend/replication/walreceiver.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for sending the PREPARE message in a logical replication context?",
+    "raw": "What module is responsible for sending the PREPARE message in a logical replication context?",
+    "indexed_function": "logicalrep_write_prepare_common",
+    "source_file": "src/backend/replication/logical/proto.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/proto.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling logical decoding of standby-specific records during recovery?",
+    "raw": "What module is responsible for handling logical decoding of standby-specific records during recovery?",
+    "indexed_function": "standby_decode",
+    "source_file": "src/backend/replication/logical/decode.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/decode.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the reading and processing of DELETE operations from a logical replication stream?",
+    "raw": "What module in PostgreSQL handles the reading and processing of DELETE operations from a logical replication stream?",
+    "indexed_function": "logicalrep_read_delete",
+    "source_file": "src/backend/replication/logical/proto.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/proto.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the serialization and deserialization of stream prepare and origin messages in logical replication?",
+    "raw": "What module is responsible for handling the serialization and deserialization of stream prepare and origin messages in logical replication?",
+    "indexed_function": "logicalrep_write_origin",
+    "source_file": "src/backend/replication/logical/proto.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/proto.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for dropping local replication slots that are no longer needed after comparing them with a list of remote slots?",
+    "raw": "Which module is responsible for dropping local replication slots that are no longer needed after comparing them with a list of remote slots?",
+    "indexed_function": "drop_local_obsolete_slots",
+    "source_file": "src/backend/replication/logical/slotsync.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/slotsync.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the state and synchronization of the walreceiver process?",
+    "raw": "What module in PostgreSQL is responsible for managing the state and synchronization of the walreceiver process?",
+    "indexed_function": "WalRcvRunning",
+    "source_file": "src/backend/replication/walreceiverfuncs.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication",
+    "label_file": "src/backend/replication/walreceiverfuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for resolving cmin and cmax values for a tuple during logical decoding when combo CIDs are not reliable?",
+    "raw": "What module in PostgreSQL is responsible for resolving cmin and cmax values for a tuple during logical decoding when combo CIDs are not reliable?",
+    "indexed_function": "ResolveCminCmaxDuringDecoding",
+    "source_file": "src/backend/replication/logical/reorderbuffer.c",
+    "label_29": "src/backend/replication",
+    "label_218": "src/backend/replication/logical",
+    "label_file": "src/backend/replication/logical/reorderbuffer.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for adding an inverted qualification to a query's WHERE clause while handling sublinks and ensuring correct aggregation level checks?",
+    "raw": "What module in PostgreSQL is responsible for adding an inverted qualification to a query's WHERE clause while handling sublinks and ensuring correct aggregation level checks?",
+    "indexed_function": "AddInvertedQual",
+    "source_file": "src/backend/rewrite/rewriteManip.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteManip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does the system handle the expansion of virtual generated columns in queries that involve rule-based rewriting?",
+    "raw": "How does the system handle the expansion of virtual generated columns in queries that involve rule-based rewriting?",
+    "indexed_function": "get_generated_columns",
+    "source_file": "src/backend/rewrite/rewriteHandler.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteHandler.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for modifying the firing conditions of existing rules in PostgreSQL?",
+    "raw": "What module is responsible for modifying the firing conditions of existing rules in PostgreSQL?",
+    "indexed_function": "EnableDisableRule",
+    "source_file": "src/backend/rewrite/rewriteDefine.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteDefine.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for adjusting sublevel counts during query tree traversal?",
+    "raw": "What module in PostgreSQL is responsible for adjusting sublevel counts during query tree traversal?",
+    "indexed_function": "IncrementVarSublevelsUp",
+    "source_file": "src/backend/rewrite/rewriteManip.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteManip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for validating that a target list from a rule is compatible with the tuple description of the result?",
+    "raw": "What module in PostgreSQL is responsible for validating that a target list from a rule is compatible with the tuple description of the result?",
+    "indexed_function": "checkRuleResultList",
+    "source_file": "src/backend/rewrite/rewriteDefine.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteDefine.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles rewriting a query to substitute a view's base relation as the target relation when the target is a view?",
+    "raw": "What module in PostgreSQL handles rewriting a query to substitute a view's base relation as the target relation when the target is a view?",
+    "indexed_function": "rewriteTargetView",
+    "source_file": "src/backend/rewrite/rewriteHandler.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteHandler.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for checking if an expression contains a window function at the current query level?",
+    "raw": "Which module is responsible for checking if an expression contains a window function at the current query level?",
+    "indexed_function": "contain_windowfuncs",
+    "source_file": "src/backend/rewrite/rewriteManip.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteManip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for applying row-level security policies to a query's relation table entry?",
+    "raw": "What module is responsible for applying row-level security policies to a query's relation table entry?",
+    "indexed_function": "get_row_security_policies",
+    "source_file": "src/backend/rewrite/rowsecurity.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rowsecurity.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL is responsible for adjusting Var nodes to reflect a specified varreturningtype in an expression tree?",
+    "raw": "Which module in PostgreSQL is responsible for adjusting Var nodes to reflect a specified varreturningtype in an expression tree?",
+    "indexed_function": "IncrementVarSublevelsUp_rtable",
+    "source_file": "src/backend/rewrite/rewriteManip.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteManip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for removing a rewrite rule by its OID?",
+    "raw": "Which module is responsible for removing a rewrite rule by its OID?",
+    "indexed_function": "RemoveRewriteRuleById",
+    "source_file": "src/backend/rewrite/rewriteRemove.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteRemove.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for setting the checkAsUser field in all RTEPermissionInfos and recursively processing subqueries and common table expressions?",
+    "raw": "What module in PostgreSQL is responsible for setting the checkAsUser field in all RTEPermissionInfos and recursively processing subqueries and common table expressions?",
+    "indexed_function": "setRuleCheckAsUser_Query",
+    "source_file": "src/backend/rewrite/rewriteDefine.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteDefine.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for applying RIR rules to each rangetable entry in a query?",
+    "raw": "What module is responsible for applying RIR rules to each rangetable entry in a query?",
+    "indexed_function": "fireRIRrules",
+    "source_file": "src/backend/rewrite/rewriteHandler.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteHandler.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the conversion of a matched target list entry into a correctly formatted new target list entry when multiple assignments are detected to the same attribute?",
+    "raw": "What module in PostgreSQL handles the conversion of a matched target list entry into a correctly formatted new target list entry when multiple assignments are detected to the same attribute?",
+    "indexed_function": "process_matched_tle",
+    "source_file": "src/backend/rewrite/rewriteHandler.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteHandler.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adjusting relation IDs in a query tree when the row table index changes?",
+    "raw": "What module is responsible for adjusting relation IDs in a query tree when the row table index changes?",
+    "indexed_function": "offset_relid_set",
+    "source_file": "src/backend/rewrite/rewriteManip.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteManip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles mapping column numbers for view column permissions based on the target list?",
+    "raw": "What module in PostgreSQL handles mapping column numbers for view column permissions based on the target list?",
+    "indexed_function": "adjust_view_column_set",
+    "source_file": "src/backend/rewrite/rewriteHandler.c",
+    "label_29": "src/backend/rewrite",
+    "label_218": "src/backend/rewrite",
+    "label_file": "src/backend/rewrite/rewriteHandler.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for selecting and initializing a Snowball stemmer based on the specified language and encoding?",
+    "raw": "Which module is responsible for selecting and initializing a Snowball stemmer based on the specified language and encoding?",
+    "indexed_function": "locate_stem_module",
+    "source_file": "src/backend/snowball/dict_snowball.c",
+    "label_29": "src/backend/snowball",
+    "label_218": "src/backend/snowball",
+    "label_file": "src/backend/snowball/dict_snowball.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the processing of Snowball language parameters and lexeme normalization?",
+    "raw": "What module in PostgreSQL handles the processing of Snowball language parameters and lexeme normalization?",
+    "indexed_function": "dsnowball_lexize",
+    "source_file": "src/backend/snowball/dict_snowball.c",
+    "label_29": "src/backend/snowball",
+    "label_218": "src/backend/snowball",
+    "label_file": "src/backend/snowball/dict_snowball.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for extracting and processing constant expressions from a query's operand nodes?",
+    "raw": "What module in PostgreSQL is responsible for extracting and processing constant expressions from a query's operand nodes?",
+    "indexed_function": "compute_expr_stats",
+    "source_file": "src/backend/statistics/extended_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/extended_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What is the module responsible for building a list of most common values (MCV) from a set of sampled rows, using sorting, grouping, and a threshold based on the statistics target?",
+    "raw": "What is the module responsible for building a list of most common values (MCV) from a set of sampled rows, using sorting, grouping, and a threshold based on the statistics target?",
+    "indexed_function": "statext_mcv_build",
+    "source_file": "src/backend/statistics/mcv.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/mcv.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does the code handle the updating of attribute statistics when multiple parameters are provided?",
+    "raw": "How does the code handle the updating of attribute statistics when multiple parameters are provided?",
+    "indexed_function": "pg_restore_attribute_stats",
+    "source_file": "src/backend/statistics/attribute_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/attribute_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does this code calculate the selectivity for an OR clause involving MCV items and overlapping clauses?",
+    "raw": "How does this code calculate the selectivity for an OR clause involving MCV items and overlapping clauses?",
+    "indexed_function": "mcv_clause_selectivity_or",
+    "source_file": "src/backend/statistics/mcv.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/mcv.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for generating all possible k-permutations of n elements in PostgreSQL?",
+    "raw": "What module is responsible for generating all possible k-permutations of n elements in PostgreSQL?",
+    "indexed_function": "generate_dependencies",
+    "source_file": "src/backend/statistics/dependencies.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/dependencies.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for building and serializing expression statistics data for use in vacuum analysis?",
+    "raw": "What module in PostgreSQL is responsible for building and serializing expression statistics data for use in vacuum analysis?",
+    "indexed_function": "build_expr_data",
+    "source_file": "src/backend/statistics/extended_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/extended_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles validation of arguments for statistical functions, ensuring required arguments are not null and arrays are one-dimensional with no nulls?",
+    "raw": "What module in PostgreSQL handles validation of arguments for statistical functions, ensuring required arguments are not null and arrays are one-dimensional with no nulls?",
+    "indexed_function": "stats_check_arg_array",
+    "source_file": "src/backend/statistics/stat_utils.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/stat_utils.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code extract expression and constant parts from an operator clause for use in statistical analysis?",
+    "raw": "Does this code extract expression and constant parts from an operator clause for use in statistical analysis?",
+    "indexed_function": "examine_opclause_args",
+    "source_file": "src/backend/statistics/extended_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/extended_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for generating combinations of K elements in lexicographic order?",
+    "raw": "What module in PostgreSQL is responsible for generating combinations of K elements in lexicographic order?",
+    "indexed_function": "generator_next",
+    "source_file": "src/backend/statistics/mvdistinct.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/mvdistinct.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for managing statistics slots and updating them based on the provided stakind and array validation?",
+    "raw": "What module is responsible for managing statistics slots and updating them based on the provided stakind and array validation?",
+    "indexed_function": "set_stats_slot",
+    "source_file": "src/backend/statistics/attribute_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/attribute_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the binary input and output routines for the pg_mcv_list data type?",
+    "raw": "What module is responsible for handling the binary input and output routines for the pg_mcv_list data type?",
+    "indexed_function": "pg_mcv_list_recv",
+    "source_file": "src/backend/statistics/mcv.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/mcv.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for analyzing a column's expression to determine if it can be statistically analyzed?",
+    "raw": "What module is responsible for analyzing a column's expression to determine if it can be statistically analyzed?",
+    "indexed_function": "examine_attribute",
+    "source_file": "src/backend/statistics/extended_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/extended_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for building statistics data using evaluated expressions and tuple data?",
+    "raw": "What module in PostgreSQL is responsible for building statistics data using evaluated expressions and tuple data?",
+    "indexed_function": "make_build_data",
+    "source_file": "src/backend/statistics/extended_stats.c",
+    "label_29": "src/backend/statistics",
+    "label_218": "src/backend/statistics",
+    "label_file": "src/backend/statistics/extended_stats.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for extending a relation to a specified number of blocks when working with buffered relations?",
+    "raw": "What module in PostgreSQL is responsible for extending a relation to a specified number of blocks when working with buffered relations?",
+    "indexed_function": "ExtendBufferedRelTo",
+    "source_file": "src/backend/storage/buffer/bufmgr.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/buffer",
+    "label_file": "src/backend/storage/buffer/bufmgr.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for ensuring that a file removal operation is durable across system crashes?",
+    "raw": "What module is responsible for ensuring that a file removal operation is durable across system crashes?",
+    "indexed_function": "durable_unlink",
+    "source_file": "src/backend/storage/file/fd.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/file",
+    "label_file": "src/backend/storage/file/fd.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for tracking and managing transaction IDs of currently running transactions in PostgreSQL?",
+    "raw": "What module is responsible for tracking and managing transaction IDs of currently running transactions in PostgreSQL?",
+    "indexed_function": "GetRunningTransactionData",
+    "source_file": "src/backend/storage/ipc/procarray.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/ipc",
+    "label_file": "src/backend/storage/ipc/procarray.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for detecting and handling conflicts during startup when a backend is holding a buffer pin that delays the startup process?",
+    "raw": "What module is responsible for detecting and handling conflicts during startup when a backend is holding a buffer pin that delays the startup process?",
+    "indexed_function": "SendRecoveryConflictWithBufferPin",
+    "source_file": "src/backend/storage/ipc/standby.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/ipc",
+    "label_file": "src/backend/storage/ipc/standby.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing buffer lookups and insertions using a hash table based on buffer tags?",
+    "raw": "What module in PostgreSQL is responsible for managing buffer lookups and insertions using a hash table based on buffer tags?",
+    "indexed_function": "BufTableLookup",
+    "source_file": "src/backend/storage/buffer/buf_table.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/buffer",
+    "label_file": "src/backend/storage/buffer/buf_table.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for clearing a transaction's state from the process array after a successful two-phase commit?",
+    "raw": "What module is responsible for clearing a transaction's state from the process array after a successful two-phase commit?",
+    "indexed_function": "ProcArrayClearTransaction",
+    "source_file": "src/backend/storage/ipc/procarray.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/ipc",
+    "label_file": "src/backend/storage/ipc/procarray.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the buffer count and pin limit for a ring-based access strategy?",
+    "raw": "What module in PostgreSQL is responsible for managing the buffer count and pin limit for a ring-based access strategy?",
+    "indexed_function": "GetAccessStrategyBufferCount",
+    "source_file": "src/backend/storage/buffer/freelist.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/buffer",
+    "label_file": "src/backend/storage/buffer/freelist.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for extending a file by adding new blocks, including zeroing out the new space?",
+    "raw": "What module is responsible for extending a file by adding new blocks, including zeroing out the new space?",
+    "indexed_function": "smgrextend",
+    "source_file": "src/backend/storage/smgr/smgr.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/smgr",
+    "label_file": "src/backend/storage/smgr/smgr.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for evicting all shared buffers associated with a given relation when the buffers are unpinned?",
+    "raw": "What module in PostgreSQL is responsible for evicting all shared buffers associated with a given relation when the buffers are unpinned?",
+    "indexed_function": "EvictRelUnpinnedBuffers",
+    "source_file": "src/backend/storage/buffer/bufmgr.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/buffer",
+    "label_file": "src/backend/storage/buffer/bufmgr.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing buffer access strategies during stream-based read operations?",
+    "raw": "What module in PostgreSQL is responsible for managing buffer access strategies during stream-based read operations?",
+    "indexed_function": "read_stream_next_block",
+    "source_file": "src/backend/storage/aio/read_stream.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/aio",
+    "label_file": "src/backend/storage/aio/read_stream.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for adjusting kqueue events when a wait event is added?",
+    "raw": "What module is responsible for adjusting kqueue events when a wait event is added?",
+    "indexed_function": "WaitEventAdjustKqueueAddLatch",
+    "source_file": "src/backend/storage/ipc/waiteventset.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/ipc",
+    "label_file": "src/backend/storage/ipc/waiteventset.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for managing the submission of staged I/O operations when batch mode is exited?",
+    "raw": "What module is responsible for managing the submission of staged I/O operations when batch mode is exited?",
+    "indexed_function": "pgaio_exit_batchmode",
+    "source_file": "src/backend/storage/aio/aio.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/aio",
+    "label_file": "src/backend/storage/aio/aio.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the retry logic for file operations when system resources are unavailable?",
+    "raw": "Which module in PostgreSQL handles the retry logic for file operations when system resources are unavailable?",
+    "indexed_function": "FileStartReadV",
+    "source_file": "src/backend/storage/file/fd.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/file",
+    "label_file": "src/backend/storage/file/fd.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for managing the tracking of old serializable committed XIDs in PostgreSQL?",
+    "raw": "What module is responsible for managing the tracking of old serializable committed XIDs in PostgreSQL?",
+    "indexed_function": "SerialInit",
+    "source_file": "src/backend/storage/lmgr/predicate.c",
+    "label_29": "src/backend/storage",
+    "label_218": "src/backend/storage/lmgr",
+    "label_file": "src/backend/storage/lmgr/predicate.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for generating JSONB output with headline features in a text search context?",
+    "raw": "Which module is responsible for generating JSONB output with headline features in a text search context?",
+    "indexed_function": "ts_headline_jsonb",
+    "source_file": "src/backend/tsearch/wparser.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for finding and returning a matching lexeme based on the current position and substitution information in a thesaurus?",
+    "raw": "What module is responsible for finding and returning a matching lexeme based on the current position and substitution information in a thesaurus?",
+    "indexed_function": "checkMatch",
+    "source_file": "src/backend/tsearch/dict_thesaurus.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/dict_thesaurus.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the validation of characters for URL compliance?",
+    "raw": "Which module in PostgreSQL handles the validation of characters for URL compliance?",
+    "indexed_function": "p_isasclet",
+    "source_file": "src/backend/tsearch/wparser_def.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser_def.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing memory allocations with zeroing and chunk-based allocation for dictionary operations?",
+    "raw": "What module in PostgreSQL is responsible for managing memory allocations with zeroing and chunk-based allocation for dictionary operations?",
+    "indexed_function": "compact_palloc0",
+    "source_file": "src/backend/tsearch/spell.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/spell.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for handling the parsing state transitions and character length calculations during string processing?",
+    "raw": "What module in PostgreSQL is responsible for handling the parsing state transitions and character length calculations during string processing?",
+    "indexed_function": "TParserGet",
+    "source_file": "src/backend/tsearch/wparser_def.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser_def.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for initializing and managing the token parsing process for text search functions?",
+    "raw": "What module in PostgreSQL is responsible for initializing and managing the token parsing process for text search functions?",
+    "indexed_function": "prsd_nexttoken",
+    "source_file": "src/backend/tsearch/wparser_def.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser_def.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the initialization and processing of token type information for a given parser?",
+    "raw": "What module in PostgreSQL handles the initialization and processing of token type information for a given parser?",
+    "indexed_function": "ts_token_type_byname",
+    "source_file": "src/backend/tsearch/wparser.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for handling the expansion of lexemes using a thesaurus dictionary?",
+    "raw": "What module in PostgreSQL is responsible for handling the expansion of lexemes using a thesaurus dictionary?",
+    "indexed_function": "thesaurus_lexize",
+    "source_file": "src/backend/tsearch/dict_thesaurus.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/dict_thesaurus.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does the code manage dynamic allocation and sorting of stop words for efficient binary search in a stop list?",
+    "raw": "How does the code manage dynamic allocation and sorting of stop words for efficient binary search in a stop list?",
+    "indexed_function": "searchstoplist",
+    "source_file": "src/backend/tsearch/ts_utils.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/ts_utils.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for initializing the data structure and managing the lexeme processing pipeline for a text search configuration?",
+    "raw": "What module is responsible for initializing the data structure and managing the lexeme processing pipeline for a text search configuration?",
+    "indexed_function": "LexizeInit",
+    "source_file": "src/backend/tsearch/ts_parse.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/ts_parse.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the parsing and construction of a tsquery from a text input, including the handling of morphological analysis and operator insertion based on word positions and flags?",
+    "raw": "What module in PostgreSQL handles the parsing and construction of a tsquery from a text input, including the handling of morphological analysis and operator insertion based on word positions and flags?",
+    "indexed_function": "to_tsquery_byid",
+    "source_file": "src/backend/tsearch/to_tsany.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/to_tsany.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for initializing and loading dictionary and affix files for spell checking?",
+    "raw": "What module in PostgreSQL is responsible for initializing and loading dictionary and affix files for spell checking?",
+    "indexed_function": "dispell_init",
+    "source_file": "src/backend/tsearch/dict_ispell.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/dict_ispell.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module implements the functionality of parsing text input and constructing a tsvector based on a specified configuration?",
+    "raw": "What module implements the functionality of parsing text input and constructing a tsvector based on a specified configuration?",
+    "indexed_function": "to_tsvector",
+    "source_file": "src/backend/tsearch/to_tsany.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/to_tsany.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the processing of function calls that retrieve and return tuple data from a list of parsed elements?",
+    "raw": "What module in PostgreSQL handles the processing of function calls that retrieve and return tuple data from a list of parsed elements?",
+    "indexed_function": "ts_parse_byid",
+    "source_file": "src/backend/tsearch/wparser.c",
+    "label_29": "src/backend/tsearch",
+    "label_218": "src/backend/tsearch",
+    "label_file": "src/backend/tsearch/wparser.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the reallocation and reorganization of hash table segments during directory resizing?",
+    "raw": "What module in PostgreSQL handles the reallocation and reorganization of hash table segments during directory resizing?",
+    "indexed_function": "dir_realloc",
+    "source_file": "src/backend/utils/hash/dynahash.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/hash",
+    "label_file": "src/backend/utils/hash/dynahash.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code check if there is at least one active or registered snapshot in the system?",
+    "raw": "Does this code check if there is at least one active or registered snapshot in the system?",
+    "indexed_function": "ThereAreNoPriorRegisteredSnapshots",
+    "source_file": "src/backend/utils/time/snapmgr.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/time",
+    "label_file": "src/backend/utils/time/snapmgr.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code determine whether a variable is on the left or right hand side of a join based on its relation IDs?",
+    "raw": "Does this code determine whether a variable is on the left or right hand side of a join based on its relation IDs?",
+    "indexed_function": "ReleaseDummy",
+    "source_file": "src/backend/utils/adt/selfuncs.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/selfuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL implements the comparison of JSONB values using the `compareJsonbContainers` function?",
+    "raw": "Which module in PostgreSQL implements the comparison of JSONB values using the `compareJsonbContainers` function?",
+    "indexed_function": "jsonb_ge",
+    "source_file": "src/backend/utils/adt/jsonb_op.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/jsonb_op.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module implements the logic for determining if two multiranges overlap?",
+    "raw": "Which module implements the logic for determining if two multiranges overlap?",
+    "indexed_function": "range_overlaps_multirange",
+    "source_file": "src/backend/utils/adt/multirangetypes.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/multirangetypes.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for tracking and reporting database connection statistics and session-related metrics?",
+    "raw": "Which module is responsible for tracking and reporting database connection statistics and session-related metrics?",
+    "indexed_function": "pgstat_report_disconnect",
+    "source_file": "src/backend/utils/activity/pgstat_database.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/activity",
+    "label_file": "src/backend/utils/activity/pgstat_database.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the conversion of a NameData structure to a BpChar type, including truncation and trailing space removal?",
+    "raw": "What module in PostgreSQL handles the conversion of a NameData structure to a BpChar type, including truncation and trailing space removal?",
+    "indexed_function": "name_bpchar",
+    "source_file": "src/backend/utils/adt/varchar.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/varchar.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for retrieving the available options of an enum-based configuration parameter?",
+    "raw": "What module in PostgreSQL is responsible for retrieving the available options of an enum-based configuration parameter?",
+    "indexed_function": "config_enum_get_options",
+    "source_file": "src/backend/utils/misc/guc.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/misc",
+    "label_file": "src/backend/utils/misc/guc.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the population of record tuples from JSON data?",
+    "raw": "What module in PostgreSQL handles the population of record tuples from JSON data?",
+    "indexed_function": "json_to_recordset",
+    "source_file": "src/backend/utils/adt/jsonfuncs.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/jsonfuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for providing the functionality to return the current log file path in PostgreSQL?",
+    "raw": "Which module is responsible for providing the functionality to return the current log file path in PostgreSQL?",
+    "indexed_function": "any_value_transfn",
+    "source_file": "src/backend/utils/adt/misc.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/misc.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing hash table corruption checks and ensuring bucket splits are deferred during active scans?",
+    "raw": "What module in PostgreSQL is responsible for managing hash table corruption checks and ensuring bucket splits are deferred during active scans?",
+    "indexed_function": "next_pow2_long",
+    "source_file": "src/backend/utils/hash/dynahash.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/hash",
+    "label_file": "src/backend/utils/hash/dynahash.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for handling the assignment and caching of the default text search configuration in PostgreSQL?",
+    "raw": "What module is responsible for handling the assignment and caching of the default text search configuration in PostgreSQL?",
+    "indexed_function": "assign_default_text_search_config",
+    "source_file": "src/backend/utils/cache/ts_cache.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/cache",
+    "label_file": "src/backend/utils/cache/ts_cache.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the calculation of element count probabilities from a histogram?",
+    "raw": "What module in PostgreSQL handles the calculation of element count probabilities from a histogram?",
+    "indexed_function": "calc_hist",
+    "source_file": "src/backend/utils/adt/array_selfuncs.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/adt",
+    "label_file": "src/backend/utils/adt/array_selfuncs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Does this code determine if two operators from the same opfamily are compatible in terms of their equivalence relations?",
+    "raw": "Does this code determine if two operators from the same opfamily are compatible in terms of their equivalence relations?",
+    "indexed_function": "equality_ops_are_compatible",
+    "source_file": "src/backend/utils/cache/lsyscache.c",
+    "label_29": "src/backend/utils",
+    "label_218": "src/backend/utils/cache",
+    "label_file": "src/backend/utils/cache/lsyscache.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for reading a text file line by line and returning an array of lines?",
+    "raw": "What module in PostgreSQL is responsible for reading a text file line by line and returning an array of lines?",
+    "indexed_function": "readfile",
+    "source_file": "src/bin/pg_ctl/pg_ctl.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_ctl",
+    "label_file": "src/bin/pg_ctl/pg_ctl.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles interpreting a table name with a search path and appending its qualified name along with columns to a buffer?",
+    "raw": "What module in PostgreSQL handles interpreting a table name with a search path and appending its qualified name along with columns to a buffer?",
+    "indexed_function": "appendQualifiedRelation",
+    "source_file": "src/bin/scripts/common.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/scripts",
+    "label_file": "src/bin/scripts/common.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the password setting functionality when a user is actively in a branch?",
+    "raw": "What module in PostgreSQL handles the password setting functionality when a user is actively in a branch?",
+    "indexed_function": "exec_command_password",
+    "source_file": "src/bin/psql/command.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/psql",
+    "label_file": "src/bin/psql/command.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles error reporting and file I/O operations when compressing or decompressing data using the gzip library?",
+    "raw": "What module in PostgreSQL handles error reporting and file I/O operations when compressing or decompressing data using the gzip library?",
+    "indexed_function": "Gzip_gets",
+    "source_file": "src/bin/pg_dump/compress_gzip.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_dump",
+    "label_file": "src/bin/pg_dump/compress_gzip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for managing a hash table that stores file entries with metadata about their source and target states?",
+    "raw": "What module is responsible for managing a hash table that stores file entries with metadata about their source and target states?",
+    "indexed_function": "insert_filehash_entry",
+    "source_file": "src/bin/pg_rewind/filemap.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_rewind",
+    "label_file": "src/bin/pg_rewind/filemap.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles retrieving the kind of a relation from a query result and measuring the current time for lazy initialization?",
+    "raw": "What module in PostgreSQL handles retrieving the kind of a relation from a query result and measuring the current time for lazy initialization?",
+    "indexed_function": "pg_time_now_lazy",
+    "source_file": "src/bin/pgbench/pgbench.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pgbench",
+    "label_file": "src/bin/pgbench/pgbench.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for dropping old tables as part of a benchmarking setup?",
+    "raw": "What module in PostgreSQL is responsible for dropping old tables as part of a benchmarking setup?",
+    "indexed_function": "initDropTables",
+    "source_file": "src/bin/pgbench/pgbench.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pgbench",
+    "label_file": "src/bin/pgbench/pgbench.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for determining the archive format based on the presence of a \"toc.dat\" file or its compressed variants in a directory?",
+    "raw": "What module in PostgreSQL is responsible for determining the archive format based on the presence of a \"toc.dat\" file or its compressed variants in a directory?",
+    "indexed_function": "_discoverArchiveFormat",
+    "source_file": "src/bin/pg_dump/pg_backup_archiver.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_dump",
+    "label_file": "src/bin/pg_dump/pg_backup_archiver.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the conversion of int64 values between network byte order and native byte order?",
+    "raw": "Which module in PostgreSQL handles the conversion of int64 values between network byte order and native byte order?",
+    "indexed_function": "fe_recvint64",
+    "source_file": "src/bin/pg_basebackup/streamutil.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_basebackup",
+    "label_file": "src/bin/pg_basebackup/streamutil.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles listing publications with an optional regular expression filter?",
+    "raw": "What module in PostgreSQL handles listing publications with an optional regular expression filter?",
+    "indexed_function": "listPublications",
+    "source_file": "src/bin/psql/describe.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/psql",
+    "label_file": "src/bin/psql/describe.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the transfer of database file mappings during a cluster swap operation?",
+    "raw": "Which module in PostgreSQL handles the transfer of database file mappings during a cluster swap operation?",
+    "indexed_function": "transfer_single_new_db",
+    "source_file": "src/bin/pg_upgrade/relfilenumber.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_upgrade",
+    "label_file": "src/bin/pg_upgrade/relfilenumber.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for selecting and removing the next work item from a heap based on lock conflicts and priority?",
+    "raw": "Which module is responsible for selecting and removing the next work item from a heap based on lock conflicts and priority?",
+    "indexed_function": "pop_next_work_item",
+    "source_file": "src/bin/pg_dump/pg_backup_archiver.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/pg_dump",
+    "label_file": "src/bin/pg_dump/pg_backup_archiver.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for identifying the system's timezone based on the behavior of the localtime function?",
+    "raw": "What module in PostgreSQL is responsible for identifying the system's timezone based on the behavior of the localtime function?",
+    "indexed_function": "identify_system_timezone",
+    "source_file": "src/bin/initdb/findtimezone.c",
+    "label_29": "src/bin",
+    "label_218": "src/bin/initdb",
+    "label_file": "src/bin/initdb/findtimezone.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for setting the limit block for a relation fork and managing block reference table entries?",
+    "raw": "What module in PostgreSQL is responsible for setting the limit block for a relation fork and managing block reference table entries?",
+    "indexed_function": "BlockRefTableSetLimitBlock",
+    "source_file": "src/common/blkreftable.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/blkreftable.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for synchronizing a file system using the syncfs system call?",
+    "raw": "What module in PostgreSQL is responsible for synchronizing a file system using the syncfs system call?",
+    "indexed_function": "do_syncfs",
+    "source_file": "src/common/file_utils.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/file_utils.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the determination of whether a character is cased based on its Unicode properties?",
+    "raw": "Which module in PostgreSQL handles the determination of whether a character is cased based on its Unicode properties?",
+    "indexed_function": "pg_u_prop_cased",
+    "source_file": "src/common/unicode_category.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/unicode_category.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the generation of random numbers using a 128-bit XORSHIFT algorithm for different numeric ranges?",
+    "raw": "Which module in PostgreSQL handles the generation of random numbers using a 128-bit XORSHIFT algorithm for different numeric ranges?",
+    "indexed_function": "pg_prng_int32",
+    "source_file": "src/common/pg_prng.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/pg_prng.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which PostgreSQL module implements character classification based on Unicode properties and category masks?",
+    "raw": "Which PostgreSQL module implements character classification based on Unicode properties and category masks?",
+    "indexed_function": "pg_u_isblank",
+    "source_file": "src/common/unicode_category.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/unicode_category.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the memory ownership of tokens in a JSON lexical context?",
+    "raw": "What module in PostgreSQL is responsible for managing the memory ownership of tokens in a JSON lexical context?",
+    "indexed_function": "setJsonLexContextOwnsTokens",
+    "source_file": "src/common/jsonapi.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/jsonapi.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the determination of character properties like alphabetic, lowercase, and uppercase based on Unicode categorization?",
+    "raw": "Which module in PostgreSQL handles the determination of character properties like alphabetic, lowercase, and uppercase based on Unicode categorization?",
+    "indexed_function": "pg_u_prop_lowercase",
+    "source_file": "src/common/unicode_category.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/unicode_category.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the determination of whether a character is a punctuation mark based on its Unicode category and optional POSIX rules?",
+    "raw": "Which module in PostgreSQL handles the determination of whether a character is a punctuation mark based on its Unicode category and optional POSIX rules?",
+    "indexed_function": "pg_u_ispunct",
+    "source_file": "src/common/unicode_category.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/unicode_category.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL is responsible for initializing and managing hash contexts for different cryptographic hash algorithms?",
+    "raw": "Which module in PostgreSQL is responsible for initializing and managing hash contexts for different cryptographic hash algorithms?",
+    "indexed_function": "pg_cryptohash_init",
+    "source_file": "src/common/cryptohash.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/cryptohash.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the management of filename and null state within a JSON parsing context?",
+    "raw": "What module in PostgreSQL handles the management of filename and null state within a JSON parsing context?",
+    "indexed_function": "get_fname",
+    "source_file": "src/common/jsonapi.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/jsonapi.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles case conversion of UTF-8 strings with options for full case mapping?",
+    "raw": "What module in PostgreSQL handles case conversion of UTF-8 strings with options for full case mapping?",
+    "indexed_function": "unicode_strupper",
+    "source_file": "src/common/unicode_case.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/unicode_case.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles converting a child process exit status into a human-readable error message?",
+    "raw": "What module in PostgreSQL handles converting a child process exit status into a human-readable error message?",
+    "indexed_function": "wait_result_to_str",
+    "source_file": "src/common/wait_error.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/wait_error.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the approximation of logarithms for powers of 5 and 10 used in floating-point number formatting?",
+    "raw": "Which module in PostgreSQL handles the approximation of logarithms for powers of 5 and 10 used in floating-point number formatting?",
+    "indexed_function": "copy_special_str",
+    "source_file": "src/common/ryu_common.h",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/ryu_common.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the calculation of the highest power of 5 that divides a given integer?",
+    "raw": "What module in PostgreSQL handles the calculation of the highest power of 5 that divides a given integer?",
+    "indexed_function": "pow5Factor",
+    "source_file": "src/common/f2s.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/f2s.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for determining the length of a multibyte character in the EUC_JP encoding?",
+    "raw": "Which module is responsible for determining the length of a multibyte character in the EUC_JP encoding?",
+    "indexed_function": "pg_eucjp_mblen",
+    "source_file": "src/common/wchar.c",
+    "label_29": "src/common",
+    "label_218": "src/common",
+    "label_file": "src/common/wchar.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the cleanup and memory release for a table content structure with headers, cells, and footers?",
+    "raw": "What module in PostgreSQL handles the cleanup and memory release for a table content structure with headers, cells, and footers?",
+    "indexed_function": "printTableCleanup",
+    "source_file": "src/fe_utils/print.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/print.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for retrieving a file from archival storage and verifying its size after restoration?",
+    "raw": "What module in PostgreSQL is responsible for retrieving a file from archival storage and verifying its size after restoration?",
+    "indexed_function": "RestoreArchivedFile",
+    "source_file": "src/fe_utils/archive.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/archive.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the escaping of special characters for LaTeX output?",
+    "raw": "What module in PostgreSQL handles the escaping of special characters for LaTeX output?",
+    "indexed_function": "latex_escaped_print",
+    "source_file": "src/fe_utils/print.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/print.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for managing the cleanup and memory deallocation of an astreamer instance that writes to a file?",
+    "raw": "Which module is responsible for managing the cleanup and memory deallocation of an astreamer instance that writes to a file?",
+    "indexed_function": "astreamer_plain_writer_free",
+    "source_file": "src/fe_utils/astreamer_file.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/astreamer_file.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the escaping of special characters for HTML output?",
+    "raw": "What module in PostgreSQL handles the escaping of special characters for HTML output?",
+    "indexed_function": "html_escaped_print",
+    "source_file": "src/fe_utils/print.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/print.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles decompression using the LZ4 algorithm?",
+    "raw": "What module in PostgreSQL handles decompression using the LZ4 algorithm?",
+    "indexed_function": "astreamer_lz4_decompressor_content",
+    "source_file": "src/fe_utils/astreamer_lz4.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/astreamer_lz4.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the conversion of shell-style patterns into SQL query clauses for object name matching?",
+    "raw": "What module in PostgreSQL handles the conversion of shell-style patterns into SQL query clauses for object name matching?",
+    "indexed_function": "processSQLNamePattern",
+    "source_file": "src/fe_utils/string_utils.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/string_utils.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the escaping of special characters for LaTeX output in table formatting?",
+    "raw": "What module in PostgreSQL handles the escaping of special characters for LaTeX output in table formatting?",
+    "indexed_function": "print_latex_text",
+    "source_file": "src/fe_utils/print.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/print.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for managing the termination and completion handling of parallel slots in a distributed query execution context?",
+    "raw": "What module is responsible for managing the termination and completion handling of parallel slots in a distributed query execution context?",
+    "indexed_function": "ParallelSlotsWaitCompletion",
+    "source_file": "src/fe_utils/parallel_slot.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/parallel_slot.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for creating a compressed output stream that can write data either to a specified file or a provided FILE pointer?",
+    "raw": "What module in PostgreSQL is responsible for creating a compressed output stream that can write data either to a specified file or a provided FILE pointer?",
+    "indexed_function": "astreamer_gzip_writer_new",
+    "source_file": "src/fe_utils/astreamer_gzip.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/astreamer_gzip.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the addition and modification of footers in table output structures?",
+    "raw": "What module in PostgreSQL is responsible for managing the addition and modification of footers in table output structures?",
+    "indexed_function": "printTableAddFooter",
+    "source_file": "src/fe_utils/print.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/print.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "How does the code determine the display width of a wide character string in a specific encoding?",
+    "raw": "How does the code determine the display width of a wide character string in a specific encoding?",
+    "indexed_function": "pg_wcswidth",
+    "source_file": "src/fe_utils/mbprint.c",
+    "label_29": "src/fe_utils",
+    "label_218": "src/fe_utils",
+    "label_file": "src/fe_utils/mbprint.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for casting a node to a specific type and validating its tag during assertion checks?",
+    "raw": "What module in PostgreSQL is responsible for casting a node to a specific type and validating its tag during assertion checks?",
+    "indexed_function": "castNodeImpl",
+    "source_file": "src/include/nodes/nodes.h",
+    "label_29": "src/include",
+    "label_218": "src/include/nodes",
+    "label_file": "src/include/nodes/nodes.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL implements bitwise rotation and population counting for 32-bit integers?",
+    "raw": "What module in PostgreSQL implements bitwise rotation and population counting for 32-bit integers?",
+    "indexed_function": "pg_rotate_left32",
+    "source_file": "src/include/port/pg_bitutils.h",
+    "label_29": "src/include",
+    "label_218": "src/include/port",
+    "label_file": "src/include/port/pg_bitutils.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What is the purpose of the `EOH_init_header` function in the context of managing expanded objects in PostgreSQL?",
+    "raw": "What is the purpose of the `EOH_init_header` function in the context of managing expanded objects in PostgreSQL?",
+    "indexed_function": "EOHPGetRWDatum",
+    "source_file": "src/include/utils/expandeddatum.h",
+    "label_29": "src/include",
+    "label_218": "src/include/utils",
+    "label_file": "src/include/utils/expandeddatum.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the conversion of datum to a fixed-length pass-by-reference network address type?",
+    "raw": "Which module in PostgreSQL handles the conversion of datum to a fixed-length pass-by-reference network address type?",
+    "indexed_function": "MacaddrPGetDatum",
+    "source_file": "src/include/utils/inet.h",
+    "label_29": "src/include",
+    "label_218": "src/include/utils",
+    "label_file": "src/include/utils/inet.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL implements the functionality of looping through a list starting from a specified cell using a convenience macro?",
+    "raw": "What module in PostgreSQL implements the functionality of looping through a list starting from a specified cell using a convenience macro?",
+    "indexed_function": "for_each_cell_setup",
+    "source_file": "src/include/nodes/pg_list.h",
+    "label_29": "src/include",
+    "label_218": "src/include/nodes",
+    "label_file": "src/include/nodes/pg_list.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles vector operations that compare elements for equality and set bits in the result based on those comparisons?",
+    "raw": "What module in PostgreSQL handles vector operations that compare elements for equality and set bits in the result based on those comparisons?",
+    "indexed_function": "vector32_or",
+    "source_file": "src/include/port/simd.h",
+    "label_29": "src/include",
+    "label_218": "src/include/port",
+    "label_file": "src/include/port/simd.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for allocating and managing nodes in a radix tree structure?",
+    "raw": "What module in PostgreSQL is responsible for allocating and managing nodes in a radix tree structure?",
+    "indexed_function": "RT_ALLOC_LEAF",
+    "source_file": "src/include/lib/radixtree.h",
+    "label_29": "src/include",
+    "label_218": "src/include/lib",
+    "label_file": "src/include/lib/radixtree.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles overflow detection for arithmetic operations on size_t values?",
+    "raw": "What module in PostgreSQL handles overflow detection for arithmetic operations on size_t values?",
+    "indexed_function": "pg_sub_size_overflow",
+    "source_file": "src/include/common/int.h",
+    "label_29": "src/include",
+    "label_218": "src/include/common",
+    "label_file": "src/include/common/int.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the setting and clearing of flags related to free lines and page fullness in page headers?",
+    "raw": "Which module in PostgreSQL handles the setting and clearing of flags related to free lines and page fullness in page headers?",
+    "indexed_function": "PageClearFull",
+    "source_file": "src/include/storage/bufpage.h",
+    "label_29": "src/include",
+    "label_218": "src/include/storage",
+    "label_file": "src/include/storage/bufpage.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing partitioned locks for shared buffer mappings based on a hash code?",
+    "raw": "What module in PostgreSQL is responsible for managing partitioned locks for shared buffer mappings based on a hash code?",
+    "indexed_function": "BufMappingPartitionLock",
+    "source_file": "src/include/storage/buf_internals.h",
+    "label_29": "src/include",
+    "label_218": "src/include/storage",
+    "label_file": "src/include/storage/buf_internals.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the identification of pivot and posting tuples in B-tree index structures?",
+    "raw": "Which module in PostgreSQL handles the identification of pivot and posting tuples in B-tree index structures?",
+    "indexed_function": "BTreeTupleIsPivot",
+    "source_file": "src/include/access/nbtree.h",
+    "label_29": "src/include",
+    "label_218": "src/include/access",
+    "label_file": "src/include/access/nbtree.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the operations of checking and navigating nodes in a doubly linked list?",
+    "raw": "Which module in PostgreSQL handles the operations of checking and navigating nodes in a doubly linked list?",
+    "indexed_function": "dclist_has_prev",
+    "source_file": "src/include/lib/ilist.h",
+    "label_29": "src/include",
+    "label_218": "src/include/lib",
+    "label_file": "src/include/lib/ilist.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL implements comparison functions for different integer types?",
+    "raw": "Which module in PostgreSQL implements comparison functions for different integer types?",
+    "indexed_function": "pg_cmp_s64",
+    "source_file": "src/include/common/int.h",
+    "label_29": "src/include",
+    "label_218": "src/include/common",
+    "label_file": "src/include/common/int.h"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which PostgreSQL module handles the resetting of the SQLCA structure and the setting/getting of variables during client-side SQL execution?",
+    "raw": "Which PostgreSQL module handles the resetting of the SQLCA structure and the setting/getting of variables during client-side SQL execution?",
+    "indexed_function": "ECPG_informix_reset_sqlca",
+    "source_file": "src/interfaces/ecpg/compatlib/informix.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/ecpg",
+    "label_file": "src/interfaces/ecpg/compatlib/informix.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for managing the lifecycle of a cancel connection, including resetting and finalizing it?",
+    "raw": "What module in PostgreSQL is responsible for managing the lifecycle of a cancel connection, including resetting and finalizing it?",
+    "indexed_function": "PQcancelFinish",
+    "source_file": "src/interfaces/libpq/fe-cancel.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-cancel.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles transaction management for a connection when a transaction command is received?",
+    "raw": "What module in PostgreSQL handles transaction management for a connection when a transaction command is received?",
+    "indexed_function": "ECPGtrans",
+    "source_file": "src/interfaces/ecpg/ecpglib/misc.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/ecpg",
+    "label_file": "src/interfaces/ecpg/ecpglib/misc.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for handling timer events and deciding whether to immediately trigger socket actions or defer them?",
+    "raw": "What module in PostgreSQL is responsible for handling timer events and deciding whether to immediately trigger socket actions or defer them?",
+    "indexed_function": "drain_timer_events",
+    "source_file": "src/interfaces/libpq-oauth/oauth-curl.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq-oauth",
+    "label_file": "src/interfaces/libpq-oauth/oauth-curl.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the opening and closing of large objects via the provided function calls?",
+    "raw": "Which module in PostgreSQL handles the opening and closing of large objects via the provided function calls?",
+    "indexed_function": "lo_close",
+    "source_file": "src/interfaces/libpq/fe-lobj.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-lobj.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles setting and managing the notice processor for a connection?",
+    "raw": "Which module in PostgreSQL handles setting and managing the notice processor for a connection?",
+    "indexed_function": "PQsetNoticeProcessor",
+    "source_file": "src/interfaces/libpq/fe-connect.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-connect.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for parsing a connection URI and applying SSL settings based on the presence of a root certificate?",
+    "raw": "What module in PostgreSQL is responsible for parsing a connection URI and applying SSL settings based on the presence of a root certificate?",
+    "indexed_function": "conninfo_uri_parse",
+    "source_file": "src/interfaces/libpq/fe-connect.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-connect.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for adding preprocessor defines and include paths during the compilation process?",
+    "raw": "What module in PostgreSQL is responsible for adding preprocessor defines and include paths during the compilation process?",
+    "indexed_function": "add_include_path",
+    "source_file": "src/interfaces/ecpg/preproc/ecpg.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/ecpg",
+    "label_file": "src/interfaces/ecpg/preproc/ecpg.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for retrieving the value of a connection option based on its keyword?",
+    "raw": "What module in PostgreSQL is responsible for retrieving the value of a connection option based on its keyword?",
+    "indexed_function": "conninfo_getval",
+    "source_file": "src/interfaces/libpq/fe-connect.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-connect.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for ensuring that data is written to a secure connection without failing due to socket-level errors?",
+    "raw": "What module is responsible for ensuring that data is written to a secure connection without failing due to socket-level errors?",
+    "indexed_function": "pqsecure_bytes_pending",
+    "source_file": "src/interfaces/libpq/fe-secure.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-secure.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for appending a connection failure message to the error message buffer based on the connection target address?",
+    "raw": "What module is responsible for appending a connection failure message to the error message buffer based on the connection target address?",
+    "indexed_function": "emitHostIdentityInfo",
+    "source_file": "src/interfaces/libpq/fe-connect.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-connect.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for parsing and handling dollar-quoted strings and variable placeholders in SQL statements?",
+    "raw": "What module in PostgreSQL is responsible for parsing and handling dollar-quoted strings and variable placeholders in SQL statements?",
+    "indexed_function": "next_insert",
+    "source_file": "src/interfaces/ecpg/ecpglib/execute.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/ecpg",
+    "label_file": "src/interfaces/ecpg/ecpglib/execute.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles sending a flush request to the server to ensure data is sent promptly, considering both immediate and pipeline modes?",
+    "raw": "What module in PostgreSQL handles sending a flush request to the server to ensure data is sent promptly, considering both immediate and pipeline modes?",
+    "indexed_function": "PQsendFlushRequest",
+    "source_file": "src/interfaces/libpq/fe-exec.c",
+    "label_29": "src/interfaces",
+    "label_218": "src/interfaces/libpq",
+    "label_file": "src/interfaces/libpq/fe-exec.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which PostgreSQL module handles text concatenation and string comparison functions?",
+    "raw": "Which PostgreSQL module handles text concatenation and string comparison functions?",
+    "indexed_function": "concat_text",
+    "source_file": "src/tutorial/funcs.c",
+    "label_29": "src/other",
+    "label_218": "src/tutorial",
+    "label_file": "src/tutorial/funcs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the creation of a new point object by copying the coordinates from two existing point objects?",
+    "raw": "What module in PostgreSQL handles the creation of a new point object by copying the coordinates from two existing point objects?",
+    "indexed_function": "add_one_float8",
+    "source_file": "src/tutorial/funcs.c",
+    "label_29": "src/other",
+    "label_218": "src/tutorial",
+    "label_file": "src/tutorial/funcs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the logic for checking if a salary exceeds a given limit in a composite type?",
+    "raw": "Which module in PostgreSQL handles the logic for checking if a salary exceeds a given limit in a composite type?",
+    "indexed_function": "c_overpaid",
+    "source_file": "src/tutorial/funcs.c",
+    "label_29": "src/other",
+    "label_218": "src/tutorial",
+    "label_file": "src/tutorial/funcs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which PostgreSQL module is responsible for handling the copying and concatenation of text data by reference?",
+    "raw": "Which PostgreSQL module is responsible for handling the copying and concatenation of text data by reference?",
+    "indexed_function": "copytext",
+    "source_file": "src/tutorial/funcs.c",
+    "label_29": "src/other",
+    "label_218": "src/tutorial",
+    "label_file": "src/tutorial/funcs.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL handles the recursive construction of Python lists from multi-dimensional array data?",
+    "raw": "What module in PostgreSQL handles the recursive construction of Python lists from multi-dimensional array data?",
+    "indexed_function": "PLyList_FromArray_recurse",
+    "source_file": "src/pl/plpython/plpy_typeio.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plpython",
+    "label_file": "src/pl/plpython/plpy_typeio.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for evaluating a record field parameter in PL/pgSQL?",
+    "raw": "What module is responsible for evaluating a record field parameter in PL/pgSQL?",
+    "indexed_function": "plpgsql_param_eval_recfield",
+    "source_file": "src/pl/plpgsql/src/pl_exec.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plpgsql",
+    "label_file": "src/pl/plpgsql/src/pl_exec.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module is responsible for handling the assignment of values to variables based on their data type in a PL/pgSQL function?",
+    "raw": "Which module is responsible for handling the assignment of values to variables based on their data type in a PL/pgSQL function?",
+    "indexed_function": "exec_set_found",
+    "source_file": "src/pl/plpgsql/src/pl_exec.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plpgsql",
+    "label_file": "src/pl/plpgsql/src/pl_exec.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "Which module in PostgreSQL handles the quoting of strings for SQL output in Python functions?",
+    "raw": "Which module in PostgreSQL handles the quoting of strings for SQL output in Python functions?",
+    "indexed_function": "PLy_quote_nullable",
+    "source_file": "src/pl/plpython/plpy_plpymodule.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plpython",
+    "label_file": "src/pl/plpython/plpy_plpymodule.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module is responsible for recursively creating array references from a multi-dimensional array structure in PostgreSQL?",
+    "raw": "What module is responsible for recursively creating array references from a multi-dimensional array structure in PostgreSQL?",
+    "indexed_function": "split_array",
+    "source_file": "src/pl/plperl/plperl.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plperl",
+    "label_file": "src/pl/plperl/plperl.c"
+  },
+  {
+    "kind": "nl_realistic",
+    "query": "What module in PostgreSQL is responsible for traversing and processing PL/pgSQL statement and expression trees during execution?",
+    "raw": "What module in PostgreSQL is responsible for traversing and processing PL/pgSQL statement and expression trees during execution?",
+    "indexed_function": "plpgsql_statement_tree_walker_impl",
+    "source_file": "src/pl/plpgsql/src/pl_funcs.c",
+    "label_29": "src/pl",
+    "label_218": "src/pl/plpgsql",
+    "label_file": "src/pl/plpgsql/src/pl_funcs.c"
+  }
+]

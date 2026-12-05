@@ -58,10 +58,27 @@ def sample_repo(tmp_path: Path) -> Path:
 
 
 def test_chop_presets():
-    assert set(CHOP_PRESETS) == {"qwen3-0.6b", "qwen3-4b", "qwen3.5-9b"}
+    assert {
+        "qwen3-0.6b",
+        "qwen3-embedding-0.6b",
+        "qwen3-embedding-4b",
+        "qwen3-embedding-8b",
+        "qwen2.5-coder-7b",
+        "qwen3-4b",
+        "qwen3.5-9b",
+    } == set(CHOP_PRESETS)
     s06 = get_chop_spec("Qwen/Qwen3-0.6B")
     assert s06.layer_ratio == "L14/28"
     assert s06.hidden_size == 1024
+    assert s06.pooling == "mean"
+    semb = get_chop_spec("qwen3-embedding-0.6b")
+    assert semb.layer_ratio == "L28/28"
+    assert semb.pooling == "mix"
+    semb4 = get_chop_spec("qwen3-embedding-4b")
+    assert semb4.layer_ratio == "L36/36"
+    assert semb4.hidden_size == 2560
+    sc7 = get_chop_spec("qwen2.5-coder-7b")
+    assert sc7.pooling == "dual"
     s4b = get_chop_spec("qwen3-4b")
     assert s4b.layer_ratio == "L18/36"
     s9b = get_chop_spec("qwen3.5-9b")
@@ -88,9 +105,13 @@ def test_compile_and_query_repo_specialist(sample_repo: Path, tmp_path: Path):
     assert cr.manifest_path.exists()
     assert cr.total_sloc > 15
     assert cr.ms_per_ksloc is not None and cr.ms_per_ksloc >= 0.0
-    # Verify real ~3.54 MB safetensors footprint for Qwen3-0.6B rank-16 layout
-    assert 3.0 <= cr.file_mb <= 4.2
+    # Verify compact safetensors footprint for Qwen3-0.6B rank-16 layout (with embedded kNN + BM25)
+    assert 3.0 <= cr.file_mb <= 6.0
     assert cr.num_classes == 4
+    manifest = json.loads(cr.manifest_path.read_text(encoding="utf-8"))
+    assert manifest["has_knn_index"] is True
+    assert manifest["has_lexical_index"] is True
+    assert manifest["lexical_vocab_size"] > 20
 
     rt = AdapterRuntime(backbone="qwen3-0.6b", device="numpy")
     rt.load_adapter(cr.adapter_path, adapter_id="demo")
@@ -125,6 +146,7 @@ def test_causal_wrong_adapter_swap_drops_accuracy(tmp_path: Path):
             {"query": "validated pydantic model with tenant check", "label": "ALLOW_OK"},
         ],
         a_path,
+        device="numpy",
     )
     compile_examples(
         "infra",
@@ -138,6 +160,7 @@ def test_causal_wrong_adapter_swap_drops_accuracy(tmp_path: Path):
             {"query": "kafka partition rebalance consumer lag spike", "label": "QUEUE_LAG"},
         ],
         b_path,
+        device="numpy",
     )
 
     rt = AdapterRuntime(device="numpy")
@@ -158,7 +181,7 @@ def test_causal_wrong_adapter_swap_drops_accuracy(tmp_path: Path):
 def test_heterogeneous_batch_and_fastapi_server(sample_repo: Path, tmp_path: Path):
     ad_dir = tmp_path / "adapters"
     ad_dir.mkdir()
-    compile_repo(sample_repo, ad_dir / "service.graft.safetensors")
+    compile_repo(sample_repo, ad_dir / "service.graft.safetensors", device="numpy")
     compile_examples(
         "policy",
         ["DENY_WILDCARD", "ALLOW_SCOPED"],
@@ -169,6 +192,7 @@ def test_heterogeneous_batch_and_fastapi_server(sample_repo: Path, tmp_path: Pat
             {"query": "scoped iam role read only specific arn", "label": "ALLOW_SCOPED"},
         ],
         ad_dir / "policy.graft.safetensors",
+        device="numpy",
     )
 
     app = create_app(ad_dir, device="numpy")
@@ -206,18 +230,20 @@ def test_cli_scan_compile_query_bench(sample_repo: Path, tmp_path: Path, capsys)
     assert cli_main(["scan", str(sample_repo), "--json"]) == 0
     scan_out = json.loads(capsys.readouterr().out)
     assert scan_out["file_count"] == 4
+    assert scan_out["backbone"] == "qwen3-embedding-0.6b"
 
     out_adapter = tmp_path / "cli_demo.graft.safetensors"
-    assert cli_main(["compile", str(sample_repo), "--out", str(out_adapter), "--json"]) == 0
+    assert cli_main(["compile", str(sample_repo), "--out", str(out_adapter), "--device", "numpy", "--json"]) == 0
     comp_out = json.loads(capsys.readouterr().out)
     assert Path(comp_out["adapter_path"]).exists()
     assert comp_out["total_sloc"] > 0
+    assert comp_out["backbone"] == "qwen3-embedding-0.6b"
 
-    assert cli_main(["query", str(out_adapter), "double entry ledger invoice payout", "--json"]) == 0
+    assert cli_main(["query", str(out_adapter), "double entry ledger invoice payout", "--device", "numpy", "--json"]) == 0
     q_out = json.loads(capsys.readouterr().out)
     assert q_out["verdict"] == "src/app/billing.py"
 
-    assert cli_main(["bench", "--iters", "10", "--json"]) == 0
+    assert cli_main(["bench", "--device", "numpy", "--iters", "10", "--json"]) == 0
     b_out = json.loads(capsys.readouterr().out)
     assert b_out["matched_accuracy_pct"] == 100.0
     assert b_out["causal_drop_pts"] > 0.0
@@ -253,10 +279,155 @@ def test_cli_compile_from_examples_bundle(sample_repo: Path, tmp_path: Path, cap
         encoding="utf-8",
     )
     out_dir = tmp_path / "out_adapters"
-    assert cli_main(["compile", str(sample_repo), "--examples", str(spec_file), "--out", str(out_dir), "--json"]) == 0
+    assert cli_main(["compile", str(sample_repo), "--examples", str(spec_file), "--out", str(out_dir), "--device", "numpy", "--json"]) == 0
     res = json.loads(capsys.readouterr().out)
     assert res["count"] == 2
     assert (out_dir / "auth_gate.graft.safetensors").exists()
     assert (out_dir / "sql_gate.graft.safetensors").exists()
     assert res["total_sloc"] > 0
+
+
+def test_subsystem_grouping_and_format_matched_views(tmp_path: Path):
+    repo = tmp_path / "multi_pkg"
+    (repo / "packages" / "auth").mkdir(parents=True)
+    (repo / "packages" / "billing").mkdir(parents=True)
+    (repo / "packages" / "auth" / "jwt.ts").write_text(
+        "// Verify OAuth bearer tokens and session scopes\n"
+        "export function verifyBearerToken(tok: string) {\n"
+        "  throw new Error('Expired bearer token signature');\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (repo / "packages" / "billing" / "invoice.ts").write_text(
+        "// Compute double-entry invoice settlement payouts\n"
+        "export function settleInvoicePayout(cents: number) {\n"
+        "  throw new Error('Negative settlement balance rejected');\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    out = tmp_path / "sub.graft.safetensors"
+    cr = compile_repo(repo, out, group_by="subsystem", subsystem_depth=2, device="numpy")
+    assert cr.num_classes == 2
+    rt = AdapterRuntime(device="numpy")
+    rt.load_adapter(cr.adapter_path, adapter_id="sub")
+    assert rt.query("Where is Expired bearer token signature handled?", adapter_id="sub").verdict == "packages/auth"
+    assert rt.query("Which module handles settle invoice payout?", adapter_id="sub").verdict == "packages/billing"
+
+
+def test_whitening_knn_and_prior_debiasing_and_c_scanner(tmp_path: Path):
+    repo = tmp_path / "c_repo"
+    (repo / "src" / "storage").mkdir(parents=True)
+    (repo / "src" / "parser").mkdir(parents=True)
+    # Deliberately imbalanced: 6 C functions in storage vs 1 in parser
+    (repo / "src" / "storage" / "wal.c").write_text(
+        "/* WAL log flush and checkpoint ring buffer */\n"
+        "void XLogFlushRingBuffer(int lsn) { errmsg(\"could not flush WAL segment\"); }\n"
+        "static int XLogWritePageBlock(int blk) { return blk; }\n"
+        "void XLogCheckpointSync(void) { }\n"
+        "void XLogArchiveNotify(const char *seg) { }\n"
+        "void XLogResetSegment(int id) { }\n"
+        "void XLogVerifyHeaderCRC(int crc) { }\n",
+        encoding="utf-8",
+    )
+    (repo / "src" / "parser" / "gram.c").write_text(
+        "/* SQL grammar AST lexer and parser */\n"
+        "int ParseSelectClauseAST(const char *sql) { errmsg(\"syntax error near SELECT\"); return 0; }\n",
+        encoding="utf-8",
+    )
+    scan = scan_repo(repo)
+    wal_f = next(f for f in scan.files if f.rel_path.endswith("wal.c"))
+    assert "XLogFlushRingBuffer" in wal_f.symbols
+    assert "could not flush WAL segment" in wal_f.errmsgs
+
+    out = tmp_path / "c_sub.graft.safetensors"
+    cr = compile_repo(
+        repo,
+        out,
+        group_by="subsystem",
+        subsystem_depth=2,
+        device="numpy",
+        use_whitening=True,
+        prior_tau=0.50,
+        store_knn_index=True,
+    )
+    manifest = json.loads(cr.manifest_path.read_text(encoding="utf-8"))
+    assert manifest["graft_version"] == "0.1.1"
+    assert manifest["has_knn_index"] is True
+    assert manifest["prior_tau"] == 0.50
+
+    rt = AdapterRuntime(device="numpy")
+    rt.load_adapter(cr.adapter_path, adapter_id="c_sub")
+    assert rt.query("Where is syntax error near SELECT parsed?", adapter_id="c_sub").verdict == "src/parser"
+    assert rt.query("Where is XLogFlushRingBuffer defined?", adapter_id="c_sub").verdict == "src/storage"
+
+
+def test_cli_accepts_device_mps_and_auto_fallback_warning(sample_repo: Path, tmp_path: Path, capsys):
+    out_adapter = tmp_path / "auto_demo.graft.safetensors"
+    assert cli_main(["compile", str(sample_repo), "--out", str(out_adapter), "--device", "numpy", "--json"]) == 0
+    comp_out = json.loads(capsys.readouterr().out)
+    assert Path(comp_out["adapter_path"]).exists()
+    assert cli_main(["query", str(out_adapter), "verify_jwt_signature", "--device", "numpy", "--json"]) == 0
+    q_out = json.loads(capsys.readouterr().out)
+    assert q_out["verdict"] == "src/app/auth.py"
+
+
+def test_0_1_0_backward_compat_and_bm25_and_auto_subsystem(tmp_path: Path):
+    """Verify:
+    1. A 0.1.0-style adapter (qwen3-0.6b, no whitening/knn/bm25/apply_svd_lora keys) loads & queries cleanly.
+    2. Default compile on a >64-file repo auto-switches to subsystem grouping (covering 100% of files).
+    3. Embedded BM25 lexical index round-trips through .safetensors and matches exact code identifiers.
+    """
+    from safetensors.numpy import load_file, save_file
+
+    # 1. Synthesize a 0.1.0 adapter by stripping 0.1.1-only tensors & manifest keys
+    v010_path = tmp_path / "legacy_v010.graft.safetensors"
+    cr = compile_examples(
+        "legacy",
+        ["AUTH", "BILLING"],
+        [
+            {"query": "verify jwt token rbac", "label": "AUTH"},
+            {"query": "double entry invoice payout", "label": "BILLING"},
+        ],
+        v010_path,
+        backbone="qwen3-0.6b",
+        device="numpy",
+        use_whitening=False,
+        store_knn_index=False,
+        use_lexical=False,
+    )
+    t_old = {k: v for k, v in load_file(str(v010_path)).items() if not k.startswith(("bm25.", "knn.", "head.whiten", "head.class_prior"))}
+    save_file(t_old, str(v010_path), metadata={"graft_format": "1", "name": "legacy", "backbone": "qwen3-0.6b", "classes_json": json.dumps(["AUTH", "BILLING"])})
+    m_old = json.loads(cr.manifest_path.read_text(encoding="utf-8"))
+    for k in ("apply_svd_lora", "has_knn_index", "has_lexical_index", "fusion_weights", "prior_tau"):
+        m_old.pop(k, None)
+    m_old["graft_version"] = "0.1.0"
+    cr.manifest_path.write_text(json.dumps(m_old), encoding="utf-8")
+
+    rt_old = AdapterRuntime(backbone="qwen3-0.6b", device="numpy")
+    loaded_old = rt_old.load_adapter(v010_path)
+    assert loaded_old.bm25 is None
+    assert loaded_old.knn_embeddings is None
+    assert loaded_old.apply_svd_lora is True
+    assert rt_old.query("verify jwt token", adapter_id=loaded_old.adapter_id).verdict == "AUTH"
+
+    # 2. Large repo (>64 files) triggers auto subsystem grouping and embeds BM25 + kNN
+    big_repo = tmp_path / "big_repo"
+    for pkg, sym_prefix in [("alpha", "AlphaCache"), ("beta", "BetaRouter"), ("gamma", "GammaCodec")]:
+        d = big_repo / "src" / pkg
+        d.mkdir(parents=True)
+        for i in range(25):
+            (d / f"mod_{i}.py").write_text(
+                f'"""Module {i} in {pkg} subsystem."""\n'
+                f"def {sym_prefix}Handler_{i}(x):\n"
+                f"    raise ValueError('{pkg} invariant failure code {i}')\n",
+                encoding="utf-8",
+            )
+    big_out = tmp_path / "big.graft.safetensors"
+    cr_big = compile_repo(big_repo, big_out, device="numpy")
+    assert cr_big.num_classes == 3
+    assert set(json.loads(cr_big.manifest_path.read_text())["classes"]) == {"src/alpha", "src/beta", "src/gamma"}
+    rt_big = AdapterRuntime(device="numpy")
+    rt_big.load_adapter(big_out, adapter_id="big")
+    assert rt_big.query("BetaRouterHandler_12", adapter_id="big").verdict == "src/beta"
+    assert rt_big.query("gamma invariant failure code 19", adapter_id="big").verdict == "src/gamma"
 

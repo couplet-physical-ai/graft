@@ -1,0 +1,181 @@
+{
+  "version": "0.1.1",
+  "datasets": {
+    "postgres": {
+      "repo": "postgres/postgres",
+      "tag": "REL_18_6",
+      "dev_queries": 600,
+      "test29_queries": 300,
+      "test218_queries": 300,
+      "realistic_nl_queries": 300,
+      "zero_leakage_verified": true
+    },
+    "cpython": {
+      "repo": "python/cpython",
+      "tag": "v3.13.3",
+      "test45_queries": 300,
+      "zero_leakage_verified": true
+    }
+  },
+  "cli_v0_1_1_results": {
+    "hardware_gpu": "1x NVIDIA L40S 48GB (bf16, CUDA Graph enabled by default)",
+    "hardware_cpu": "16-core ARM64 CPU (float32)",
+    "pg_dev_default_repo": {
+      "command": "graft compile <redacted_postgres> -o pg_default.graft.safetensors",
+      "compile_wall_s": 93.47,
+      "artifact_mb": 82.72,
+      "classes": 39,
+      "views": 71629,
+      "top1_pct": 66.33,
+      "top5_pct": 87.83,
+      "mrr": 0.7575,
+      "by_kind": {
+        "function": {"top1_pct": 73.0, "top5_pct": 89.0},
+        "errmsg": {"top1_pct": 73.0, "top5_pct": 92.0},
+        "comment": {"top1_pct": 53.0, "top5_pct": 82.5}
+      }
+    },
+    "pg_test29_default_repo": {
+      "command": "graft compile <redacted_postgres> -o pg_default.graft.safetensors",
+      "top1_pct": 66.33,
+      "top5_pct": 88.0,
+      "mrr": 0.7581,
+      "by_kind": {
+        "function": {"top1_pct": 74.0, "top5_pct": 90.0},
+        "errmsg": {"top1_pct": 66.0, "top5_pct": 91.0},
+        "comment": {"top1_pct": 59.0, "top5_pct": 83.0}
+      }
+    },
+    "pg_dev_examples_t1": {
+      "command": "graft compile --examples pg_train29_examples.json -o pg_ex_t1.graft.safetensors",
+      "artifact_mb": 86.48,
+      "classes": 29,
+      "views": 78735,
+      "top1_pct": 68.0,
+      "top5_pct": 88.33,
+      "mrr": 0.7699,
+      "by_kind": {
+        "function": {"top1_pct": 77.0, "top5_pct": 93.5},
+        "errmsg": {"top1_pct": 72.0, "top5_pct": 91.5},
+        "comment": {"top1_pct": 55.0, "top5_pct": 80.0}
+      }
+    },
+    "pg_test29_examples_t1": {
+      "command": "graft compile --examples pg_train29_examples.json -o pg_ex_t1.graft.safetensors",
+      "top1_pct": 70.67,
+      "top5_pct": 87.67,
+      "mrr": 0.7816,
+      "by_kind": {
+        "function": {"top1_pct": 81.0, "top5_pct": 91.0},
+        "errmsg": {"top1_pct": 68.0, "top5_pct": 91.0},
+        "comment": {"top1_pct": 63.0, "top5_pct": 81.0}
+      }
+    },
+    "pg_dev_train_repo": {
+      "command": "graft compile <redacted_postgres> --train -o pg_default_t2.graft.safetensors",
+      "compile_wall_s": 438.73,
+      "artifact_mb": 88.31,
+      "peak_vram_mb": 11879.7,
+      "top1_pct": 68.83,
+      "top5_pct": 91.83,
+      "mrr": 0.7843,
+      "by_kind": {
+        "function": {"top1_pct": 76.0, "top5_pct": 94.0},
+        "errmsg": {"top1_pct": 76.5, "top5_pct": 96.5},
+        "comment": {"top1_pct": 54.0, "top5_pct": 85.0}
+      }
+    },
+    "pg_test29_train_repo": {
+      "command": "graft compile <redacted_postgres> --train -o pg_default_t2.graft.safetensors",
+      "top1_pct": 68.0,
+      "top5_pct": 89.33,
+      "mrr": 0.7709,
+      "by_kind": {
+        "function": {"top1_pct": 79.0, "top5_pct": 88.0},
+        "errmsg": {"top1_pct": 67.0, "top5_pct": 95.0},
+        "comment": {"top1_pct": 58.0, "top5_pct": 85.0}
+      }
+    },
+    "pg_test29_examples_train": {
+      "command": "graft compile --examples pg_train29_examples_with_file.json --train",
+      "compile_wall_s": 482.32,
+      "top1_pct": 67.33,
+      "top5_pct": 91.67,
+      "mrr": 0.7717,
+      "by_kind": {
+        "function": {"top1_pct": 79.0, "top5_pct": 91.0},
+        "errmsg": {"top1_pct": 64.0, "top5_pct": 95.0},
+        "comment": {"top1_pct": 59.0, "top5_pct": 89.0}
+      }
+    },
+    "pg_test29_train_rerank_repo": {
+      "command": "graft compile <redacted_postgres> --train --rerank",
+      "compile_wall_s": 799.01,
+      "artifact_mb": 126.87,
+      "dev_top1_pct": 65.83,
+      "dev_top5_pct": 91.67,
+      "top1_pct": 65.67,
+      "top5_pct": 89.0,
+      "mrr": 0.7511
+    },
+    "cpython_test45_examples_t1": {
+      "command": "graft compile --examples cpy_train45_examples.json",
+      "compile_wall_s": 95.88,
+      "artifact_mb": 59.55,
+      "top1_pct": 66.0,
+      "top5_pct": 83.67,
+      "mrr": 0.7349,
+      "by_kind": {
+        "function": {"top1_pct": 67.0, "top5_pct": 86.0},
+        "errmsg": {"top1_pct": 60.0, "top5_pct": 78.0},
+        "comment": {"top1_pct": 71.0, "top5_pct": 87.0}
+      }
+    },
+    "cpython_test45_default_repo_auto64": {
+      "command": "graft compile <redacted_cpython>",
+      "compile_wall_s": 73.16,
+      "artifact_mb": 62.88,
+      "classes": 64,
+      "top1_pct": 46.67,
+      "top5_pct": 67.67,
+      "mrr": 0.559,
+      "note": "Auto directory layout covers 31/45 benchmark coarse labels directly; rest map across subtrees."
+    },
+    "latency_l40s_b1_ms": {
+      "cuda_graph_p50": 13.35,
+      "cuda_graph_p95": 13.58,
+      "eager_p50": 40.58,
+      "eager_p95": 45.79,
+      "speedup": 3.04
+    },
+    "cpu_bench_arm64_16core": {
+      "small_8file_compile_wall_s": 36.55,
+      "small_8file_compile_ms": 17037.2,
+      "small_8file_mb": 3.66,
+      "medium_65file_41k_sloc_wall_s": 226.06,
+      "medium_65file_mb": 8.43,
+      "query_b1_p50_ms": 498.06,
+      "query_b1_p95_ms": 592.24
+    }
+  },
+  "research_round1_results": {
+    "stock_0_1_0_cli_test29": {"top1_pct": 4.6, "top5_pct": 21.0},
+    "baseline_qwen3_06b_l14_test29": {"top1_pct": 27.33, "top5_pct": 55.67, "mrr": 0.402},
+    "tier1_frozen_hybrid_06b_test29": {"top1_pct": 70.0, "top5_pct": 89.0, "mrr": 0.784},
+    "tier2a_lora_06b_ens_test29": {"top1_pct": 76.0, "top5_pct": 89.67, "mrr": 0.8229},
+    "tier2b_lora_06b_plus_ce06b_test29": {"top1_pct": 77.67, "top5_pct": 92.0, "mrr": 0.8407},
+    "tier3_7lora_super_ens_test29": {"top1_pct": 78.33, "top5_pct": 91.33, "mrr": 0.8466},
+    "tier4_super_ens_plus_ce06b_4b_test29": {
+      "top1_pct": 78.0,
+      "top5_pct": 95.0,
+      "mrr": 0.8513,
+      "by_kind": {
+        "function": {"top1_pct": 89.0, "top5_pct": 98.0},
+        "errmsg": {"top1_pct": 72.0, "top5_pct": 97.0},
+        "comment": {"top1_pct": 73.0, "top5_pct": 90.0}
+      }
+    },
+    "tier4_realistic_nl_300": {"top1_pct": 80.33, "top5_pct": 96.67, "mrr": 0.8732},
+    "escalation_90pct_accuracy_coverage": 0.78
+  }
+}

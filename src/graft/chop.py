@@ -37,6 +37,7 @@ class ChopSpec:
     default_rank: int = 16
     estimated_vram_mb: float = 716.8
     estimated_adapter_mb: float = 3.54
+    pooling: str = "mean"
 
     @property
     def layer_ratio(self) -> str:
@@ -55,6 +56,59 @@ CHOP_PRESETS: Dict[str, ChopSpec] = {
         default_rank=16,
         estimated_vram_mb=716.8,
         estimated_adapter_mb=3.54,
+        pooling="mean",
+    ),
+    "qwen3-embedding-0.6b": ChopSpec(
+        alias="qwen3-embedding-0.6b",
+        model_id="Qwen/Qwen3-Embedding-0.6B",
+        chop_layer=28,
+        total_layers=28,
+        hidden_size=1024,
+        intermediate_size=3072,
+        adapter_layers=tuple(range(20, 28)),
+        default_rank=16,
+        estimated_vram_mb=1140.0,
+        estimated_adapter_mb=14.0,
+        pooling="mix",
+    ),
+    "qwen3-embedding-4b": ChopSpec(
+        alias="qwen3-embedding-4b",
+        model_id="Qwen/Qwen3-Embedding-4B",
+        chop_layer=36,
+        total_layers=36,
+        hidden_size=2560,
+        intermediate_size=9728,
+        adapter_layers=tuple(range(28, 36)),
+        default_rank=16,
+        estimated_vram_mb=7800.0,
+        estimated_adapter_mb=7.68,
+        pooling="mix",
+    ),
+    "qwen3-embedding-8b": ChopSpec(
+        alias="qwen3-embedding-8b",
+        model_id="Qwen/Qwen3-Embedding-8B",
+        chop_layer=36,
+        total_layers=36,
+        hidden_size=4096,
+        intermediate_size=12288,
+        adapter_layers=tuple(range(28, 36)),
+        default_rank=16,
+        estimated_vram_mb=15600.0,
+        estimated_adapter_mb=12.40,
+        pooling="last",
+    ),
+    "qwen2.5-coder-7b": ChopSpec(
+        alias="qwen2.5-coder-7b",
+        model_id="Qwen/Qwen2.5-Coder-7B-Instruct",
+        chop_layer=28,
+        total_layers=28,
+        hidden_size=3584,
+        intermediate_size=18944,
+        adapter_layers=tuple(range(20, 28)),
+        default_rank=16,
+        estimated_vram_mb=14800.0,
+        estimated_adapter_mb=11.20,
+        pooling="dual",
     ),
     "qwen3-4b": ChopSpec(
         alias="qwen3-4b",
@@ -67,6 +121,7 @@ CHOP_PRESETS: Dict[str, ChopSpec] = {
         default_rank=8,
         estimated_vram_mb=4680.0,
         estimated_adapter_mb=3.84,
+        pooling="mean",
     ),
     "qwen3.5-9b": ChopSpec(
         alias="qwen3.5-9b",
@@ -79,11 +134,15 @@ CHOP_PRESETS: Dict[str, ChopSpec] = {
         default_rank=8,
         estimated_vram_mb=10400.0,
         estimated_adapter_mb=4.12,
+        pooling="mean",
     ),
 }
 
 
-def get_chop_spec(backbone: str = "qwen3-0.6b") -> ChopSpec:
+DEFAULT_BACKBONE = "qwen3-embedding-0.6b"
+
+
+def get_chop_spec(backbone: str = DEFAULT_BACKBONE) -> ChopSpec:
     """Resolve a backbone alias or full HuggingFace ID to its ChopSpec."""
     key = backbone.strip().lower()
     if key in CHOP_PRESETS:
@@ -185,27 +244,47 @@ class NumpyHashTrunk:
 
 
 def load_chopped_trunk(
-    backbone: str = "qwen3-0.6b",
+    backbone: str = DEFAULT_BACKBONE,
     device: str = "auto",
+    use_cuda_graph: Optional[bool] = None,
 ):
-    """Load a physically chopped PyTorch trunk if torch+transformers+CUDA are requested/available,
-    otherwise return `NumpyHashTrunk` for instant CPU execution.
+    """Load a physically chopped PyTorch trunk when torch+transformers are installed and a real
+    accelerator/device is requested; fall back to `NumpyHashTrunk` only when `device="numpy"` or
+    when `torch`/`transformers` are unavailable (loudly labelled via stderr warning on `auto`).
+    Supports `cuda`, `mps` (Apple Silicon), `cpu`, `auto`, and `numpy`.
+
+    When `use_cuda_graph is None` (default), CUDA Graphs are enabled automatically on CUDA devices.
     """
     spec = get_chop_spec(backbone)
-    want_cpu_numpy = device == "numpy" or device == "cpu-fast"
+    want_cpu_numpy = device in ("numpy", "cpu-fast")
     if want_cpu_numpy:
         return NumpyHashTrunk(spec)
 
     if device == "auto":
         try:
             import torch  # type: ignore
+            import transformers  # noqa: F401  # type: ignore
 
-            if not torch.cuda.is_available():
-                return NumpyHashTrunk(spec)
+            if torch.cuda.is_available():
+                resolved = "cuda"
+            elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+                resolved = "mps"
+            else:
+                resolved = "cpu"
+            cg = (resolved == "cuda") if use_cuda_graph is None else bool(use_cuda_graph)
+            return TorchChoppedTrunk(spec=spec, device=resolved, use_cuda_graph=cg)
         except ImportError:
+            import sys
+
+            print(
+                "[graft] WARNING: torch/transformers not installed — falling back to NumpyHashTrunk "
+                "(lexical hash stand-in). Install `graft-ml[torch]` for real neural representations.",
+                file=sys.stderr,
+            )
             return NumpyHashTrunk(spec)
 
-    return TorchChoppedTrunk(spec=spec, device=device)
+    cg = (device == "cuda") if use_cuda_graph is None else bool(use_cuda_graph)
+    return TorchChoppedTrunk(spec=spec, device=device, use_cuda_graph=cg)
 
 
 class TorchChoppedTrunk:
@@ -214,15 +293,21 @@ class TorchChoppedTrunk:
     Matches our published NVIDIA L4 / H100 `FlashLoRA-Ridge` engine:
       - Keeps `embed_tokens`, `rotary_emb`, `layers[:chop_layer]`, and `norm`.
       - Physically deletes upper layers `layers[chop_layer:]` and `lm_head`.
-      - Applies per-layer residual LoRA `(H @ A) @ B` at `spec.adapter_layers`.
-      - Pools `0.55 * last_hidden + 0.45 * mean_hidden` for sharp lexical + semantic recall.
+      - Supports `cuda`, Apple Silicon `mps`, and `cpu`, plus optional `torch.cuda.CUDAGraph`
+        capture for sub-5 ms single-query latency on CUDA GPUs.
+      - Supports `mean`, `last`, `mix` (`0.55*last + 0.45*mean`), and `dual` (`concat(last, mean)`).
     """
 
-    def __init__(self, spec: ChopSpec | str = "qwen3-0.6b", device: str = "auto"):
+    def __init__(
+        self,
+        spec: ChopSpec | str = "qwen3-0.6b",
+        device: str = "auto",
+        use_cuda_graph: bool = False,
+    ):
         try:
             import torch  # type: ignore
             import torch.nn as nn  # type: ignore
-            from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
+            from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer  # type: ignore
         except ImportError as exc:
             raise RuntimeError(
                 "TorchChoppedTrunk requires optional torch extras: `pip install 'graft-ml[torch]'`"
@@ -230,27 +315,48 @@ class TorchChoppedTrunk:
 
         self._torch = torch
         self.spec = get_chop_spec(spec) if isinstance(spec, str) else spec
-        resolved_device = (
-            "cuda" if (device == "auto" and torch.cuda.is_available()) else ("cpu" if device == "auto" else device)
-        )
+        if device == "auto":
+            if torch.cuda.is_available():
+                resolved_device = "cuda"
+            elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+                resolved_device = "mps"
+            else:
+                resolved_device = "cpu"
+        else:
+            resolved_device = device
         self.device = torch.device(resolved_device)
-        self.dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
-        self.backend = f"torch-{self.device.type}"
+        if self.device.type == "cuda":
+            self.dtype = torch.float16 if use_cuda_graph else torch.bfloat16
+        elif self.device.type == "mps":
+            self.dtype = torch.float16
+        else:
+            self.dtype = torch.float32
+        self.backend = f"torch-{self.device.type}" + ("-cudagraph" if (use_cuda_graph and self.device.type == "cuda") else "")
+        self.use_cuda_graph = bool(use_cuda_graph and self.device.type == "cuda")
+        self._cg_cache: Dict[int, Tuple[object, object, object]] = {}
 
         t0 = time.perf_counter()
         self.tokenizer = AutoTokenizer.from_pretrained(self.spec.model_id)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
-        full = AutoModelForCausalLM.from_pretrained(self.spec.model_id, torch_dtype=self.dtype)
+        if self.spec.chop_layer < self.spec.total_layers:
+            full = AutoModelForCausalLM.from_pretrained(self.spec.model_id, dtype=self.dtype)
+            base_model = full.model
+            if hasattr(full, "lm_head"):
+                del full.lm_head
+        else:
+            full = AutoModel.from_pretrained(self.spec.model_id, dtype=self.dtype)
+            base_model = full.model if hasattr(full, "model") else full
+
         self.hidden_size = int(full.config.hidden_size)
         self.adapter_layers = self.spec.adapter_layers
-        self.embed_tokens = full.model.embed_tokens.to(self.device)
-        self.rotary_emb = full.model.rotary_emb.to(self.device)
-        self.layers = nn.ModuleList(list(full.model.layers[: self.spec.chop_layer])).to(self.device)
-        self.norm = full.model.norm.to(self.device)
-        del full.lm_head
-        del full
+        self.pooling = self.spec.pooling
+        self.embed_tokens = base_model.embed_tokens.to(self.device)
+        self.rotary_emb = base_model.rotary_emb.to(self.device)
+        self.layers = nn.ModuleList(list(base_model.layers[: self.spec.chop_layer])).to(self.device)
+        self.norm = base_model.norm.to(self.device)
+        del full, base_model
         gc.collect()
 
         for mod in (self.embed_tokens, self.rotary_emb, self.layers, self.norm):
@@ -262,6 +368,47 @@ class TorchChoppedTrunk:
         self.param_count = sum(
             p.numel() for mod in (self.embed_tokens, self.layers, self.norm) for p in mod.parameters()
         )
+
+    def _forward_ids(self, ids, mask, torch_lora=None, lora_scale: float = 0.12):
+        torch = self._torch
+        B, S = ids.shape
+        hidden = self.embed_tokens(ids)
+        cache_pos = torch.arange(S, device=self.device)
+        pos_ids = cache_pos.unsqueeze(0).expand(B, -1)
+        pos_emb = self.rotary_emb(hidden, pos_ids)
+
+        causal = torch.triu(
+            torch.full((S, S), float("-inf"), device=self.device, dtype=self.dtype),
+            diagonal=1,
+        )
+        attn_4d = causal.unsqueeze(0).unsqueeze(0).expand(B, 1, S, S).clone()
+        pad_mask = (mask == 0).unsqueeze(1).unsqueeze(2)
+        attn_4d = attn_4d.masked_fill(pad_mask, float("-inf"))
+
+        for idx, layer in enumerate(self.layers):
+            out = layer(
+                hidden,
+                attention_mask=attn_4d,
+                position_ids=pos_ids,
+                position_embeddings=pos_emb,
+            )
+            hidden = out[0] if isinstance(out, tuple) else out
+            if torch_lora is not None and idx in torch_lora:
+                A_t, B_t = torch_lora[idx]
+                hidden = hidden + (lora_scale * ((hidden @ A_t) @ B_t))
+
+        normed = self.norm(hidden)
+        lengths = mask.sum(dim=1) - 1
+        last_h = normed[torch.arange(B, device=self.device), lengths]
+        mask_f = mask.unsqueeze(-1).to(normed.dtype)
+        mean_h = (normed * mask_f).sum(dim=1) / mask_f.sum(dim=1).clamp(min=1.0)
+        if self.pooling == "mean":
+            return mean_h
+        if self.pooling == "last":
+            return last_h
+        if self.pooling == "dual":
+            return torch.cat([last_h, mean_h], dim=-1)
+        return 0.55 * last_h + 0.45 * mean_h
 
     def encode_texts(
         self,
@@ -282,6 +429,48 @@ class TorchChoppedTrunk:
                 for l_idx, (A, B) in lora_adapters.items()
             }
 
+        # CUDA Graph fast path for batch=1 static-padded inference (both plain and LoRA-adapted!)
+        if self.use_cuda_graph and len(texts) == 1:
+            bucket_len = 32 if len(texts[0]) < 120 else 64
+            lora_sig = (
+                tuple(
+                    (l_idx, int(A.ctypes.data), int(B.ctypes.data))
+                    for l_idx, (A, B) in sorted(lora_adapters.items())
+                )
+                if lora_adapters
+                else ()
+            )
+            cg_key = (bucket_len, lora_sig)
+            enc = self.tokenizer(
+                list(texts),
+                padding="max_length",
+                truncation=True,
+                max_length=bucket_len,
+                return_tensors="pt",
+            ).to(self.device)
+            if cg_key not in self._cg_cache:
+                # Bound graph cache to 16 entries to avoid unbounded VRAM growth across many adapters
+                if len(self._cg_cache) >= 16:
+                    self._cg_cache.clear()
+                static_ids = enc["input_ids"].clone()
+                static_mask = enc["attention_mask"].clone()
+                with torch.inference_mode():
+                    s = torch.cuda.Stream()
+                    s.wait_stream(torch.cuda.current_stream())
+                    with torch.cuda.stream(s):
+                        for _ in range(3):
+                            static_out = self._forward_ids(static_ids, static_mask, torch_lora, lora_scale)
+                    torch.cuda.current_stream().wait_stream(s)
+                    g = torch.cuda.CUDAGraph()
+                    with torch.cuda.graph(g):
+                        static_out = self._forward_ids(static_ids, static_mask, torch_lora, lora_scale)
+                self._cg_cache[cg_key] = (g, static_ids, static_mask, static_out, torch_lora)  # type: ignore[assignment]
+            g, static_ids, static_mask, static_out, _ = self._cg_cache[cg_key]  # type: ignore[misc]
+            static_ids.copy_(enc["input_ids"])
+            static_mask.copy_(enc["attention_mask"])
+            g.replay()
+            return static_out.float().cpu().numpy()
+
         chunks: List[np.ndarray] = []
         with torch.inference_mode():
             for i in range(0, len(texts), batch_size):
@@ -293,39 +482,8 @@ class TorchChoppedTrunk:
                     max_length=max_length,
                     return_tensors="pt",
                 ).to(self.device)
-                ids, mask = enc["input_ids"], enc["attention_mask"]
-                B, S = ids.shape
-                hidden = self.embed_tokens(ids)
-                cache_pos = torch.arange(S, device=self.device)
-                pos_ids = cache_pos.unsqueeze(0).expand(B, -1)
-                pos_emb = self.rotary_emb(hidden, pos_ids)
+                pooled = self._forward_ids(enc["input_ids"], enc["attention_mask"], torch_lora, lora_scale)
+                chunks.append(pooled.float().cpu().numpy())
 
-                causal = torch.triu(
-                    torch.full((S, S), float("-inf"), device=self.device, dtype=self.dtype),
-                    diagonal=1,
-                )
-                attn_4d = causal.unsqueeze(0).unsqueeze(0).expand(B, 1, S, S).clone()
-                pad_mask = (mask == 0).unsqueeze(1).unsqueeze(2)
-                attn_4d = attn_4d.masked_fill(pad_mask, float("-inf"))
-
-                for idx, layer in enumerate(self.layers):
-                    out = layer(
-                        hidden,
-                        attention_mask=attn_4d,
-                        position_ids=pos_ids,
-                        position_embeddings=pos_emb,
-                    )
-                    hidden = out[0] if isinstance(out, tuple) else out
-                    if torch_lora is not None and idx in torch_lora:
-                        A_t, B_t = torch_lora[idx]
-                        hidden = hidden + (lora_scale * ((hidden @ A_t) @ B_t))
-
-                normed = self.norm(hidden)
-                lengths = mask.sum(dim=1) - 1
-                last_h = normed[torch.arange(B, device=self.device), lengths]
-                mask_f = mask.unsqueeze(-1).to(normed.dtype)
-                mean_h = (normed * mask_f).sum(dim=1) / mask_f.sum(dim=1).clamp(min=1.0)
-                feat = (0.55 * last_h + 0.45 * mean_h).float().cpu().numpy()
-                chunks.append(feat)
-
-        return np.concatenate(chunks, axis=0) if chunks else np.zeros((0, self.hidden_size), dtype=np.float32)
+        out_dim = self.hidden_size * 2 if self.pooling == "dual" else self.hidden_size
+        return np.concatenate(chunks, axis=0) if chunks else np.zeros((0, out_dim), dtype=np.float32)

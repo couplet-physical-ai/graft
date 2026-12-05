@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "graft-ml"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compile any codebase into a 3.5 MB neural specialist in milliseconds. Zero backprop, sub-4ms inference, 91% fewer frontier tokens."
 readme = "README.md"
 license = "MIT"
@@ -51,10 +51,17 @@ torch = [
   "transformers>=4.45",
   "accelerate>=0.33",
 ]
+train = [
+  "torch>=2.3",
+  "transformers>=4.45",
+  "accelerate>=0.33",
+  "peft>=0.13",
+]
 cuda = [
   "torch>=2.3",
   "transformers>=4.45",
   "accelerate>=0.33",
+  "peft>=0.13",
   "fastapi>=0.111",
   "uvicorn>=0.30",
   "pydantic>=2.7",

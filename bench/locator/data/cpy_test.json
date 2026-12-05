@@ -1,0 +1,2702 @@
+[
+  {
+    "kind": "function",
+    "raw": "uop_item",
+    "source_file": "Python/optimizer.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/optimizer.c",
+    "query": "Where in CPython is this function handled: uop_item"
+  },
+  {
+    "kind": "function",
+    "raw": "_stable_abi_annotation",
+    "source_file": "Doc/tools/extensions/c_annotations.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/extensions/c_annotations.py",
+    "query": "Where in CPython is this function handled: _stable_abi_annotation"
+  },
+  {
+    "kind": "function",
+    "raw": "computerzug",
+    "source_file": "Lib/turtledemo/nim.py",
+    "label_coarse": "Lib/turtledemo",
+    "label_fine": "Lib/turtledemo",
+    "label_file": "Lib/turtledemo/nim.py",
+    "query": "Where in CPython is this function handled: computerzug"
+  },
+  {
+    "kind": "function",
+    "raw": "_getDeclarations",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py",
+    "query": "Where in CPython is this function handled: _getDeclarations"
+  },
+  {
+    "kind": "function",
+    "raw": "_Py_slot_tp_getattro",
+    "source_file": "Objects/typeobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/typeobject.c",
+    "query": "Where in CPython is this function handled: _Py_slot_tp_getattro"
+  },
+  {
+    "kind": "function",
+    "raw": "setLevel",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py",
+    "query": "Where in CPython is this function handled: setLevel"
+  },
+  {
+    "kind": "function",
+    "raw": "_make_skipped_test",
+    "source_file": "Lib/unittest/loader.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/loader.py",
+    "query": "Where in CPython is this function handled: _make_skipped_test"
+  },
+  {
+    "kind": "function",
+    "raw": "get_ld_header",
+    "source_file": "Lib/ctypes/_aix.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/_aix.py",
+    "query": "Where in CPython is this function handled: get_ld_header"
+  },
+  {
+    "kind": "function",
+    "raw": "join_executor_internals",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py",
+    "query": "Where in CPython is this function handled: join_executor_internals"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_bogus_comment",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py",
+    "query": "Where in CPython is this function handled: parse_bogus_comment"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_basic_str_escape",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py",
+    "query": "Where in CPython is this function handled: parse_basic_str_escape"
+  },
+  {
+    "kind": "function",
+    "raw": "hex_encode",
+    "source_file": "Lib/encodings/hex_codec.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/hex_codec.py",
+    "query": "Where in CPython is this function handled: hex_encode"
+  },
+  {
+    "kind": "function",
+    "raw": "_PyObject_SetMaybeWeakref",
+    "source_file": "Include/internal/pycore_object.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/internal",
+    "label_file": "Include/internal/pycore_object.h",
+    "query": "Where in CPython is this function handled: _PyObject_SetMaybeWeakref"
+  },
+  {
+    "kind": "function",
+    "raw": "PyHKEY_AsHKEY",
+    "source_file": "PC/winreg.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/winreg.c",
+    "query": "Where in CPython is this function handled: PyHKEY_AsHKEY"
+  },
+  {
+    "kind": "function",
+    "raw": "_verify_open",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py",
+    "query": "Where in CPython is this function handled: _verify_open"
+  },
+  {
+    "kind": "function",
+    "raw": "frame_globals",
+    "source_file": "Lib/idlelib/debugger_r.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/debugger_r.py",
+    "query": "Where in CPython is this function handled: frame_globals"
+  },
+  {
+    "kind": "function",
+    "raw": "set_menu",
+    "source_file": "Lib/tkinter/ttk.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/ttk.py",
+    "query": "Where in CPython is this function handled: set_menu"
+  },
+  {
+    "kind": "function",
+    "raw": "checkgroupname",
+    "source_file": "Lib/re/_parser.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_parser.py",
+    "query": "Where in CPython is this function handled: checkgroupname"
+  },
+  {
+    "kind": "function",
+    "raw": "_format_coroutine",
+    "source_file": "Lib/asyncio/coroutines.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/coroutines.py",
+    "query": "Where in CPython is this function handled: _format_coroutine"
+  },
+  {
+    "kind": "function",
+    "raw": "full_match",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py",
+    "query": "Where in CPython is this function handled: full_match"
+  },
+  {
+    "kind": "function",
+    "raw": "get_addr_spec",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this function handled: get_addr_spec"
+  },
+  {
+    "kind": "function",
+    "raw": "_PyTokenizer_FromReadline",
+    "source_file": "Parser/tokenizer/readline_tokenizer.c",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/tokenizer/readline_tokenizer.c",
+    "query": "Where in CPython is this function handled: _PyTokenizer_FromReadline"
+  },
+  {
+    "kind": "function",
+    "raw": "extract_zip",
+    "source_file": "PCbuild/get_external.py",
+    "label_coarse": "PCbuild",
+    "label_fine": "PCbuild",
+    "label_file": "PCbuild/get_external.py",
+    "query": "Where in CPython is this function handled: extract_zip"
+  },
+  {
+    "kind": "function",
+    "raw": "_decode_uXXXX",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py",
+    "query": "Where in CPython is this function handled: _decode_uXXXX"
+  },
+  {
+    "kind": "function",
+    "raw": "_add_prefix_and_suffix",
+    "source_file": "Tools/clinic/libclinic/formatting.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/clinic",
+    "label_file": "Tools/clinic/libclinic/formatting.py",
+    "query": "Where in CPython is this function handled: _add_prefix_and_suffix"
+  },
+  {
+    "kind": "function",
+    "raw": "_deepcopy_dict",
+    "source_file": "Lib/copy.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/copy.py",
+    "query": "Where in CPython is this function handled: _deepcopy_dict"
+  },
+  {
+    "kind": "function",
+    "raw": "cipher_to_tuple",
+    "source_file": "Modules/_ssl.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_ssl.c",
+    "query": "Where in CPython is this function handled: cipher_to_tuple"
+  },
+  {
+    "kind": "function",
+    "raw": "get_completer",
+    "source_file": "Lib/_pyrepl/readline.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/readline.py",
+    "query": "Where in CPython is this function handled: get_completer"
+  },
+  {
+    "kind": "function",
+    "raw": "free_wrapper",
+    "source_file": "Programs/_testembed.c",
+    "label_coarse": "Programs",
+    "label_fine": "Programs",
+    "label_file": "Programs/_testembed.c",
+    "query": "Where in CPython is this function handled: free_wrapper"
+  },
+  {
+    "kind": "function",
+    "raw": "_recv_bytes",
+    "source_file": "Lib/multiprocessing/connection.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/connection.py",
+    "query": "Where in CPython is this function handled: _recv_bytes"
+  },
+  {
+    "kind": "function",
+    "raw": "iscntrl",
+    "source_file": "Lib/curses/ascii.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/ascii.py",
+    "query": "Where in CPython is this function handled: iscntrl"
+  },
+  {
+    "kind": "function",
+    "raw": "_encode_result",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py",
+    "query": "Where in CPython is this function handled: _encode_result"
+  },
+  {
+    "kind": "function",
+    "raw": "get_proxy_response_headers",
+    "source_file": "Lib/http/client.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/client.py",
+    "query": "Where in CPython is this function handled: get_proxy_response_headers"
+  },
+  {
+    "kind": "function",
+    "raw": "_get_python_version_abi",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py",
+    "query": "Where in CPython is this function handled: _get_python_version_abi"
+  },
+  {
+    "kind": "function",
+    "raw": "end_base64",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this function handled: end_base64"
+  },
+  {
+    "kind": "function",
+    "raw": "_open_to_write",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this function handled: _open_to_write"
+  },
+  {
+    "kind": "function",
+    "raw": "_parse_python_tzpath",
+    "source_file": "Lib/zoneinfo/_tzpath.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_tzpath.py",
+    "query": "Where in CPython is this function handled: _parse_python_tzpath"
+  },
+  {
+    "kind": "function",
+    "raw": "rjust",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py",
+    "query": "Where in CPython is this function handled: rjust"
+  },
+  {
+    "kind": "function",
+    "raw": "check_environ",
+    "source_file": "Lib/wsgiref/validate.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/validate.py",
+    "query": "Where in CPython is this function handled: check_environ"
+  },
+  {
+    "kind": "function",
+    "raw": "_search_paths",
+    "source_file": "Lib/importlib/metadata/__init__.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/metadata/__init__.py",
+    "query": "Where in CPython is this function handled: _search_paths"
+  },
+  {
+    "kind": "function",
+    "raw": "_uninstall_helper",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py",
+    "query": "Where in CPython is this function handled: _uninstall_helper"
+  },
+  {
+    "kind": "function",
+    "raw": "thing1",
+    "source_file": "Lib/test/test_unittest/testmock/testpatch.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test/test_unittest",
+    "label_file": "Lib/test/test_unittest/testmock/testpatch.py",
+    "query": "Where in CPython is this function handled: thing1"
+  },
+  {
+    "kind": "function",
+    "raw": "DateFromTicks",
+    "source_file": "Lib/sqlite3/dbapi2.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/dbapi2.py",
+    "query": "Where in CPython is this function handled: DateFromTicks"
+  },
+  {
+    "kind": "function",
+    "raw": "packageFromRecipe",
+    "source_file": "Mac/BuildScript/build-installer.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/BuildScript/build-installer.py",
+    "query": "Where in CPython is this function handled: packageFromRecipe"
+  },
+  {
+    "kind": "function",
+    "raw": "clear_thread_frame",
+    "source_file": "Python/ceval.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/ceval.c",
+    "query": "Where in CPython is this function handled: clear_thread_frame"
+  },
+  {
+    "kind": "function",
+    "raw": "setup_testbed",
+    "source_file": "Android/android.py",
+    "label_coarse": "other",
+    "label_fine": "Android",
+    "label_file": "Android/android.py",
+    "query": "Where in CPython is this function handled: setup_testbed"
+  },
+  {
+    "kind": "function",
+    "raw": "doit2",
+    "source_file": "Lib/turtledemo/forest.py",
+    "label_coarse": "Lib/turtledemo",
+    "label_fine": "Lib/turtledemo",
+    "label_file": "Lib/turtledemo/forest.py",
+    "query": "Where in CPython is this function handled: doit2"
+  },
+  {
+    "kind": "function",
+    "raw": "cloneNode",
+    "source_file": "Lib/xml/dom/minidom.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/minidom.py",
+    "query": "Where in CPython is this function handled: cloneNode"
+  },
+  {
+    "kind": "function",
+    "raw": "unicode_is_finalizing",
+    "source_file": "Objects/unicodeobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/unicodeobject.c",
+    "query": "Where in CPython is this function handled: unicode_is_finalizing"
+  },
+  {
+    "kind": "function",
+    "raw": "setLoggerClass",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py",
+    "query": "Where in CPython is this function handled: setLoggerClass"
+  },
+  {
+    "kind": "function",
+    "raw": "_format_mock_failure_message",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py",
+    "query": "Where in CPython is this function handled: _format_mock_failure_message"
+  },
+  {
+    "kind": "function",
+    "raw": "dyld_default_search",
+    "source_file": "Lib/ctypes/macholib/dyld.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/macholib/dyld.py",
+    "query": "Where in CPython is this function handled: dyld_default_search"
+  },
+  {
+    "kind": "function",
+    "raw": "_spawn_process",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py",
+    "query": "Where in CPython is this function handled: _spawn_process"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_pi",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py",
+    "query": "Where in CPython is this function handled: parse_pi"
+  },
+  {
+    "kind": "function",
+    "raw": "match_to_datetime",
+    "source_file": "Lib/tomllib/_re.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_re.py",
+    "query": "Where in CPython is this function handled: match_to_datetime"
+  },
+  {
+    "kind": "function",
+    "raw": "ToASCII",
+    "source_file": "Lib/encodings/idna.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/idna.py",
+    "query": "Where in CPython is this function handled: ToASCII"
+  },
+  {
+    "kind": "function",
+    "raw": "_PyDictValues_AddToInsertionOrder",
+    "source_file": "Include/internal/pycore_dict.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/internal",
+    "label_file": "Include/internal/pycore_dict.h",
+    "query": "Where in CPython is this function handled: _PyDictValues_AddToInsertionOrder"
+  },
+  {
+    "kind": "function",
+    "raw": "_compare",
+    "source_file": "PC/launcher2.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher2.c",
+    "query": "Where in CPython is this function handled: _compare"
+  },
+  {
+    "kind": "function",
+    "raw": "_addval",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py",
+    "query": "Where in CPython is this function handled: _addval"
+  },
+  {
+    "kind": "function",
+    "raw": "default_keys",
+    "source_file": "Lib/idlelib/config.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/config.py",
+    "query": "Where in CPython is this function handled: default_keys"
+  },
+  {
+    "kind": "function",
+    "raw": "wm_attributes",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py",
+    "query": "Where in CPython is this function handled: wm_attributes"
+  },
+  {
+    "kind": "function",
+    "raw": "_get_literal_prefix",
+    "source_file": "Lib/re/_compiler.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_compiler.py",
+    "query": "Where in CPython is this function handled: _get_literal_prefix"
+  },
+  {
+    "kind": "function",
+    "raw": "_control_ssl_reading",
+    "source_file": "Lib/asyncio/sslproto.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/sslproto.py",
+    "query": "Where in CPython is this function handled: _control_ssl_reading"
+  },
+  {
+    "kind": "function",
+    "raw": "_is_case_sensitive",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py",
+    "query": "Where in CPython is this function handled: _is_case_sensitive"
+  },
+  {
+    "kind": "function",
+    "raw": "get_phrase",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this function handled: get_phrase"
+  },
+  {
+    "kind": "function",
+    "raw": "buf_setreadl",
+    "source_file": "Parser/tokenizer/string_tokenizer.c",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/tokenizer/string_tokenizer.c",
+    "query": "Where in CPython is this function handled: buf_setreadl"
+  },
+  {
+    "kind": "function",
+    "raw": "find_working_perl",
+    "source_file": "PCbuild/prepare_ssl.py",
+    "label_coarse": "PCbuild",
+    "label_fine": "PCbuild",
+    "label_file": "PCbuild/prepare_ssl.py",
+    "query": "Where in CPython is this function handled: find_working_perl"
+  },
+  {
+    "kind": "function",
+    "raw": "_iterencode_dict",
+    "source_file": "Lib/json/encoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/encoder.py",
+    "query": "Where in CPython is this function handled: _iterencode_dict"
+  },
+  {
+    "kind": "function",
+    "raw": "output_markdown",
+    "source_file": "Tools/scripts/summarize_stats.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/scripts",
+    "label_file": "Tools/scripts/summarize_stats.py",
+    "query": "Where in CPython is this function handled: output_markdown"
+  },
+  {
+    "kind": "function",
+    "raw": "get_opt_string",
+    "source_file": "Lib/optparse.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/optparse.py",
+    "query": "Where in CPython is this function handled: get_opt_string"
+  },
+  {
+    "kind": "function",
+    "raw": "SHA512Type_update",
+    "source_file": "Modules/sha2module.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/sha2module.c",
+    "query": "Where in CPython is this function handled: SHA512Type_update"
+  },
+  {
+    "kind": "function",
+    "raw": "is_kill",
+    "source_file": "Lib/_pyrepl/commands.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/commands.py",
+    "query": "Where in CPython is this function handled: is_kill"
+  },
+  {
+    "kind": "function",
+    "raw": "config_set_wide_string_list",
+    "source_file": "Programs/_testembed.c",
+    "label_coarse": "Programs",
+    "label_fine": "Programs",
+    "label_file": "Programs/_testembed.c",
+    "query": "Where in CPython is this function handled: config_set_wide_string_list"
+  },
+  {
+    "kind": "function",
+    "raw": "_reduce_partial",
+    "source_file": "Lib/multiprocessing/reduction.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/reduction.py",
+    "query": "Where in CPython is this function handled: _reduce_partial"
+  },
+  {
+    "kind": "function",
+    "raw": "isblank",
+    "source_file": "Lib/curses/ascii.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/ascii.py",
+    "query": "Where in CPython is this function handled: isblank"
+  },
+  {
+    "kind": "function",
+    "raw": "_unquote_impl",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py",
+    "query": "Where in CPython is this function handled: _unquote_impl"
+  },
+  {
+    "kind": "function",
+    "raw": "send_header",
+    "source_file": "Lib/http/server.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/server.py",
+    "query": "Where in CPython is this function handled: send_header"
+  },
+  {
+    "kind": "function",
+    "raw": "_expand_vars",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py",
+    "query": "Where in CPython is this function handled: _expand_vars"
+  },
+  {
+    "kind": "function",
+    "raw": "_datetime",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this function handled: _datetime"
+  },
+  {
+    "kind": "function",
+    "raw": "_next",
+    "source_file": "Lib/zipfile/_path/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/_path/__init__.py",
+    "query": "Where in CPython is this function handled: _next"
+  },
+  {
+    "kind": "function",
+    "raw": "year_to_epoch",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py",
+    "query": "Where in CPython is this function handled: year_to_epoch"
+  },
+  {
+    "kind": "function",
+    "raw": "isidentifier",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py",
+    "query": "Where in CPython is this function handled: isidentifier"
+  },
+  {
+    "kind": "function",
+    "raw": "read_environ",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py",
+    "query": "Where in CPython is this function handled: read_environ"
+  },
+  {
+    "kind": "function",
+    "raw": "_io_wrapper",
+    "source_file": "Lib/importlib/resources/_adapters.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/resources/_adapters.py",
+    "query": "Where in CPython is this function handled: _io_wrapper"
+  },
+  {
+    "kind": "function",
+    "raw": "_find_wheel_pkg_dir_pip",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py",
+    "query": "Where in CPython is this function handled: _find_wheel_pkg_dir_pip"
+  },
+  {
+    "kind": "function",
+    "raw": "check_suggestion_includes",
+    "source_file": "Lib/test/test_call.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_call.py",
+    "query": "Where in CPython is this function handled: check_suggestion_includes"
+  },
+  {
+    "kind": "function",
+    "raw": "_iterdump",
+    "source_file": "Lib/sqlite3/dump.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/dump.py",
+    "query": "Where in CPython is this function handled: _iterdump"
+  },
+  {
+    "kind": "function",
+    "raw": "parseOptions",
+    "source_file": "Mac/BuildScript/build-installer.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/BuildScript/build-installer.py",
+    "query": "Where in CPython is this function handled: parseOptions"
+  },
+  {
+    "kind": "function",
+    "raw": "assemble_emit_exception_table_entry",
+    "source_file": "Python/assemble.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/assemble.c",
+    "query": "Where in CPython is this function handled: assemble_emit_exception_table_entry"
+  },
+  {
+    "kind": "function",
+    "raw": "fail_if_improved",
+    "source_file": "Doc/tools/check-warnings.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/check-warnings.py",
+    "query": "Where in CPython is this function handled: fail_if_improved"
+  },
+  {
+    "kind": "function",
+    "raw": "makeHelpMenu",
+    "source_file": "Lib/turtledemo/__main__.py",
+    "label_coarse": "Lib/turtledemo",
+    "label_fine": "Lib/turtledemo",
+    "label_file": "Lib/turtledemo/__main__.py",
+    "query": "Where in CPython is this function handled: makeHelpMenu"
+  },
+  {
+    "kind": "function",
+    "raw": "pi_handler",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py",
+    "query": "Where in CPython is this function handled: pi_handler"
+  },
+  {
+    "kind": "function",
+    "raw": "BaseExceptionGroup_split",
+    "source_file": "Objects/exceptions.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/exceptions.c",
+    "query": "Where in CPython is this function handled: BaseExceptionGroup_split"
+  },
+  {
+    "kind": "function",
+    "raw": "createSocket",
+    "source_file": "Lib/logging/handlers.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/handlers.py",
+    "query": "Where in CPython is this function handled: createSocket"
+  },
+  {
+    "kind": "function",
+    "raw": "enterContext",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py",
+    "query": "Where in CPython is this function handled: enterContext"
+  },
+  {
+    "kind": "function",
+    "raw": "dyld_framework_path",
+    "source_file": "Lib/ctypes/macholib/dyld.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/macholib/dyld.py",
+    "query": "Where in CPython is this function handled: dyld_framework_path"
+  },
+  {
+    "kind": "function",
+    "raw": "get_n_children_alive",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py",
+    "query": "Where in CPython is this function handled: get_n_children_alive"
+  },
+  {
+    "kind": "function",
+    "raw": "get_starttag_text",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py",
+    "query": "Where in CPython is this function handled: get_starttag_text"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_basic_str",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py",
+    "query": "Where in CPython is this function handled: parse_basic_str"
+  },
+  {
+    "kind": "function",
+    "raw": "zlib_encode",
+    "source_file": "Lib/encodings/zlib_codec.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/zlib_codec.py",
+    "query": "Where in CPython is this function handled: zlib_encode"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "first maketrans argument must",
+    "source_file": "Objects/unicodeobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/unicodeobject.c",
+    "query": "Where in CPython is this error handled: first maketrans argument must"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected type in multicall result",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this error handled: unexpected type in multicall result"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unsupported version: %s",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py",
+    "query": "Where in CPython is this error handled: Unsupported version: %s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "empty namespaces not allowed",
+    "source_file": "Python/crossinterp.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/crossinterp.c",
+    "query": "Where in CPython is this error handled: empty namespaces not allowed"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Could not determine home directory.",
+    "source_file": "Lib/pathlib/_local.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_local.py",
+    "query": "Where in CPython is this error handled: Could not determine home directory."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "An object other than list found behind this key",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py",
+    "query": "Where in CPython is this error handled: An object other than list found behind this key"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot use UNICODE flag with a bytes pattern",
+    "source_file": "Lib/re/_parser.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_parser.py",
+    "query": "Where in CPython is this error handled: cannot use UNICODE flag with a bytes pattern"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "This type already exists in the cache",
+    "source_file": "Lib/ctypes/__init__.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/__init__.py",
+    "query": "Where in CPython is this error handled: This type already exists in the cache"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "get_count() takes no arguments",
+    "source_file": "Modules/clinic/_testmultiphase.c.h",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/clinic",
+    "label_file": "Modules/clinic/_testmultiphase.c.h",
+    "query": "Where in CPython is this error handled: get_count() takes no arguments"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected msg-id but found",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this error handled: expected msg-id but found"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot mix str and non-str arguments",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py",
+    "query": "Where in CPython is this error handled: Cannot mix str and non-str arguments"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "optimization portion of filename does not start",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py",
+    "query": "Where in CPython is this error handled: optimization portion of filename does not start"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "could not get source code",
+    "source_file": "Lib/inspect.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/inspect.py",
+    "query": "Where in CPython is this error handled: could not get source code"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot play asynchronously from memory",
+    "source_file": "PC/winsound.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/winsound.c",
+    "query": "Where in CPython is this error handled: Cannot play asynchronously from memory"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "host and port was not specified and no sock specified",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py",
+    "query": "Where in CPython is this error handled: host and port was not specified and no sock specified"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "id must be a valid identifier returned from",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py",
+    "query": "Where in CPython is this error handled: id must be a valid identifier returned from"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "option -b: invalid action:",
+    "source_file": "Lib/test/test_optparse.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_optparse.py",
+    "query": "Where in CPython is this error handled: option -b: invalid action:"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "This version of expat does not support getting",
+    "source_file": "Lib/xml/sax/expatreader.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/sax/expatreader.py",
+    "query": "Where in CPython is this error handled: This version of expat does not support getting"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Status message must have a space after code",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py",
+    "query": "Where in CPython is this error handled: Status message must have a space after code"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Error: Words must be inserted in alphabetical order.",
+    "source_file": "Tools/unicode/dawg.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/unicode",
+    "label_file": "Tools/unicode/dawg.py",
+    "query": "Where in CPython is this error handled: Error: Words must be inserted in alphabetical order."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "chunksize must be >= 1.",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py",
+    "query": "Where in CPython is this error handled: chunksize must be >= 1."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Attempt to use ZIP archive that was already closed",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: Attempt to use ZIP archive that was already closed"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "autospec creates the mock for you. Can",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py",
+    "query": "Where in CPython is this error handled: autospec creates the mock for you. Can"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unknown backslash escape %s at char %d of %s",
+    "source_file": "Lib/_pyrepl/keymap.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/keymap.py",
+    "query": "Where in CPython is this error handled: unknown backslash escape %s at char %d of %s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "recursion limit must be greater or equal than 1",
+    "source_file": "Lib/idlelib/run.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/run.py",
+    "query": "Where in CPython is this error handled: recursion limit must be greater or equal than 1"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "m must be in [1, 12]",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py",
+    "query": "Where in CPython is this error handled: m must be in [1, 12]"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Illegal trailing comma before end of object",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py",
+    "query": "Where in CPython is this error handled: Illegal trailing comma before end of object"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unrecognized message type {!r}",
+    "source_file": "Lib/multiprocessing/managers.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/managers.py",
+    "query": "Where in CPython is this error handled: Unrecognized message type {!r}"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Type names and field names must be valid",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py",
+    "query": "Where in CPython is this error handled: Type names and field names must be valid"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "got more than %d headers",
+    "source_file": "Lib/http/client.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/client.py",
+    "query": "Where in CPython is this error handled: got more than %d headers"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "NotImplementedType takes no arguments",
+    "source_file": "Objects/object.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/object.c",
+    "query": "Where in CPython is this error handled: NotImplementedType takes no arguments"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot marshal None unless allow_none is enabled",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this error handled: cannot marshal None unless allow_none is enabled"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot resolve %r: %s",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py",
+    "query": "Where in CPython is this error handled: Cannot resolve %r: %s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "exec() globals must be a dict, not %.100s",
+    "source_file": "Python/bltinmodule.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/bltinmodule.c",
+    "query": "Where in CPython is this error handled: exec() globals must be a dict, not %.100s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot process flags argument with a compiled pattern",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py",
+    "query": "Where in CPython is this error handled: cannot process flags argument with a compiled pattern"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "mismatch between initializer element and format string",
+    "source_file": "Modules/_testbuffer.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_testbuffer.c",
+    "query": "Where in CPython is this error handled: mismatch between initializer element and format string"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "No Content-Type header found",
+    "source_file": "Lib/email/message.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/message.py",
+    "query": "Where in CPython is this error handled: No Content-Type header found"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "retrieval incomplete: got only %i out of %i bytes",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this error handled: retrieval incomplete: got only %i out of %i bytes"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "loaders that define exec_module()",
+    "source_file": "Lib/importlib/_bootstrap.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap.py",
+    "query": "Where in CPython is this error handled: loaders that define exec_module()"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "timezone changed during initialization",
+    "source_file": "Lib/_strptime.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/_strptime.py",
+    "query": "Where in CPython is this error handled: timezone changed during initialization"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Could not convert the data to the specified type.",
+    "source_file": "PC/winreg.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/winreg.c",
+    "query": "Where in CPython is this error handled: Could not convert the data to the specified type."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "setblocking(): transport sockets cannot be blocking",
+    "source_file": "Lib/asyncio/trsock.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/trsock.py",
+    "query": "Where in CPython is this error handled: setblocking(): transport sockets cannot be blocking"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Expected sqlite3.load_extension to fail",
+    "source_file": "Lib/test/audit-tests.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/audit-tests.py",
+    "query": "Where in CPython is this error handled: Expected sqlite3.load_extension to fail"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "acceptNode() returned illegal value:",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py",
+    "query": "Where in CPython is this error handled: acceptNode() returned illegal value:"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Slot methods cannot access their defining class.",
+    "source_file": "Tools/clinic/libclinic/parse_args.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/clinic",
+    "label_file": "Tools/clinic/libclinic/parse_args.py",
+    "query": "Where in CPython is this error handled: Slot methods cannot access their defining class."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Compression requires the (missing) lzma module",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: Compression requires the (missing) lzma module"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Test cases should not be derived from",
+    "source_file": "Lib/unittest/loader.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/loader.py",
+    "query": "Where in CPython is this error handled: Test cases should not be derived from"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "got end of file during message",
+    "source_file": "Lib/multiprocessing/connection.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/connection.py",
+    "query": "Where in CPython is this error handled: got end of file during message"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "invalid Set-Cookie3 format file %r: %r",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py",
+    "query": "Where in CPython is this error handled: invalid Set-Cookie3 format file %r: %r"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "fileno() returned a non-integer",
+    "source_file": "Objects/fileobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/fileobject.c",
+    "query": "Where in CPython is this error handled: fileno() returned a non-integer"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Not a valid Python identifier: %r",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py",
+    "query": "Where in CPython is this error handled: Not a valid Python identifier: %r"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "timestamp too large to convert to C PyTime_t",
+    "source_file": "Python/pytime.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/pytime.c",
+    "query": "Where in CPython is this error handled: timestamp too large to convert to C PyTime_t"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "__sizeof__() takes no arguments",
+    "source_file": "Modules/_ctypes/clinic/_ctypes.c.h",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_ctypes",
+    "label_file": "Modules/_ctypes/clinic/_ctypes.c.h",
+    "query": "Where in CPython is this error handled: __sizeof__() takes no arguments"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected name-addr but found",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this error handled: expected name-addr but found"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ftp error: proxy support for ftp protocol currently not implemented",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this error handled: ftp error: proxy support for ftp protocol currently not implemented"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot accept context and kwargs",
+    "source_file": "Lib/importlib/metadata/__init__.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/metadata/__init__.py",
+    "query": "Where in CPython is this error handled: cannot accept context and kwargs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "fromutc() requires a non-None utcoffset()",
+    "source_file": "Lib/_pydatetime.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/_pydatetime.py",
+    "query": "Where in CPython is this error handled: fromutc() requires a non-None utcoffset()"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "high (%r) must be >= low (%r) must be >= 0",
+    "source_file": "Lib/asyncio/sslproto.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/sslproto.py",
+    "query": "Where in CPython is this error handled: high (%r) must be >= low (%r) must be >= 0"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Forced Exception for Test",
+    "source_file": "Lib/test/test_subprocess.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_subprocess.py",
+    "query": "Where in CPython is this error handled: Forced Exception for Test"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot use non-qualified names with",
+    "source_file": "Lib/xml/etree/ElementTree.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementTree.py",
+    "query": "Where in CPython is this error handled: cannot use non-qualified names with"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "no nested text to resume",
+    "source_file": "Tools/c-analyzer/c_parser/parser/_info.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/c-analyzer",
+    "label_file": "Tools/c-analyzer/c_parser/parser/_info.py",
+    "query": "Where in CPython is this error handled: no nested text to resume"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "comment: expected bytes, got %s",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: comment: expected bytes, got %s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Second sequence is not a %s: %s",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py",
+    "query": "Where in CPython is this error handled: Second sequence is not a %s: %s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Requested position out of range.",
+    "source_file": "Lib/multiprocessing/shared_memory.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/shared_memory.py",
+    "query": "Where in CPython is this error handled: Requested position out of range."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "float too large to pack with d format",
+    "source_file": "Objects/floatobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/floatobject.c",
+    "query": "Where in CPython is this error handled: float too large to pack with d format"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Attempt to overwrite %r in LogRecord",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py",
+    "query": "Where in CPython is this error handled: Attempt to overwrite %r in LogRecord"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "category must be a Warning subclass, not '%s'",
+    "source_file": "Python/_warnings.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/_warnings.c",
+    "query": "Where in CPython is this error handled: category must be a Warning subclass, not '%s'"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "child assignment index out of range",
+    "source_file": "Modules/_elementtree.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_elementtree.c",
+    "query": "Where in CPython is this error handled: child assignment index out of range"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Incomplete parameter",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this error handled: Incomplete parameter"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "http protocol error: bad status line",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this error handled: http protocol error: bad status line"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "subclasses must implement",
+    "source_file": "Lib/optparse.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/optparse.py",
+    "query": "Where in CPython is this error handled: subclasses must implement"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "can not get address information",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py",
+    "query": "Where in CPython is this error handled: can not get address information"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "context for TypeError",
+    "source_file": "Lib/test/test_exception_group.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_exception_group.py",
+    "query": "Where in CPython is this error handled: context for TypeError"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Locale support not implemented",
+    "source_file": "Lib/xml/sax/xmlreader.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/sax/xmlreader.py",
+    "query": "Where in CPython is this error handled: Locale support not implemented"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Can not output to JSON when there are multiple inputs",
+    "source_file": "Tools/scripts/summarize_stats.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/scripts",
+    "label_file": "Tools/scripts/summarize_stats.py",
+    "query": "Where in CPython is this error handled: Can not output to JSON when there are multiple inputs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "force_zip64 is True, but allowZip64 was False when opening",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: force_zip64 is True, but allowZip64 was False when opening"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Pickling an AuthenticationString object is",
+    "source_file": "Lib/multiprocessing/process.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/process.py",
+    "query": "Where in CPython is this error handled: Pickling an AuthenticationString object is"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "enumerate() takes at most 2 arguments (%d given)",
+    "source_file": "Objects/enumobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/enumobject.c",
+    "query": "Where in CPython is this error handled: enumerate() takes at most 2 arguments (%d given)"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "getaddrinfo returns an empty list",
+    "source_file": "Lib/logging/handlers.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/handlers.py",
+    "query": "Where in CPython is this error handled: getaddrinfo returns an empty list"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "encoder must return a tuple (object, integer)",
+    "source_file": "Python/codecs.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/codecs.c",
+    "query": "Where in CPython is this error handled: encoder must return a tuple (object, integer)"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "descriptor for index '%zd' for tuple subclasses",
+    "source_file": "Modules/_collectionsmodule.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_collectionsmodule.c",
+    "query": "Where in CPython is this error handled: descriptor for index '%zd' for tuple subclasses"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "set_content not valid on multipart",
+    "source_file": "Lib/email/contentmanager.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/contentmanager.py",
+    "query": "Where in CPython is this error handled: set_content not valid on multipart"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot choose from an empty sequence",
+    "source_file": "Lib/random.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/random.py",
+    "query": "Where in CPython is this error handled: Cannot choose from an empty sequence"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "write_eof() already called",
+    "source_file": "Lib/asyncio/proactor_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/proactor_events.py",
+    "query": "Where in CPython is this error handled: write_eof() already called"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Time zone data does not include tzdata.zi.",
+    "source_file": "Lib/test/test_zoneinfo/data/update_test_data.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test/test_zoneinfo",
+    "label_file": "Lib/test/test_zoneinfo/data/update_test_data.py",
+    "query": "Where in CPython is this error handled: Time zone data does not include tzdata.zi."
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot load %r as %r",
+    "source_file": "Lib/xml/etree/ElementInclude.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementInclude.py",
+    "query": "Where in CPython is this error handled: cannot load %r as %r"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "metadata_encoding is only supported for reading files",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: metadata_encoding is only supported for reading files"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Size {0:n} too large",
+    "source_file": "Lib/multiprocessing/heap.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/heap.py",
+    "query": "Where in CPython is this error handled: Size {0:n} too large"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot remove local variables from FrameLocalsProxy",
+    "source_file": "Objects/frameobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/frameobject.c",
+    "query": "Where in CPython is this error handled: cannot remove local variables from FrameLocalsProxy"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "logger not derived from logging.Logger:",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py",
+    "query": "Where in CPython is this error handled: logger not derived from logging.Logger:"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "sep must be None or a string, not %.200s",
+    "source_file": "Python/bltinmodule.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/bltinmodule.c",
+    "query": "Where in CPython is this error handled: sep must be None or a string, not %.200s"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "'%c' format requires %zd <= number <= %zd",
+    "source_file": "Modules/_struct.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_struct.c",
+    "query": "Where in CPython is this error handled: '%c' format requires %zd <= number <= %zd"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid addr_spec; only",
+    "source_file": "Lib/email/headerregistry.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/headerregistry.py",
+    "query": "Where in CPython is this error handled: Invalid addr_spec; only"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot convert infinity to integer",
+    "source_file": "Lib/_pydecimal.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/_pydecimal.py",
+    "query": "Where in CPython is this error handled: Cannot convert infinity to integer"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "reuse_port not supported by socket module,",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py",
+    "query": "Where in CPython is this error handled: reuse_port not supported by socket module,"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Could not determine link resolution",
+    "source_file": "Lib/test/test_tarfile.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_tarfile.py",
+    "query": "Where in CPython is this error handled: Could not determine link resolution"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "XPath offset from last() must be negative",
+    "source_file": "Lib/xml/etree/ElementPath.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementPath.py",
+    "query": "Where in CPython is this error handled: XPath offset from last() must be negative"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "compression type %d (%s)",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this error handled: compression type %d (%s)"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Already started server",
+    "source_file": "Lib/multiprocessing/managers.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/managers.py",
+    "query": "Where in CPython is this error handled: Already started server"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "__getformat__() argument 1 must be",
+    "source_file": "Objects/floatobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/floatobject.c",
+    "query": "Where in CPython is this error handled: __getformat__() argument 1 must be"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return True if this archive member is a directory.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this handled: Return True if this archive member is a directory."
+  },
+  {
+    "kind": "comment",
+    "raw": "True if 'self.result' is an instance of 'self.wsgi_file_wrapper'",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py",
+    "query": "Where in CPython is this handled: True if 'self.result' is an instance of 'self.wsgi_file_wrapper'"
+  },
+  {
+    "kind": "comment",
+    "raw": "Couldn't find terminating boundary.",
+    "source_file": "Lib/email/errors.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/errors.py",
+    "query": "Where in CPython is this handled: Couldn't find terminating boundary."
+  },
+  {
+    "kind": "comment",
+    "raw": "Decode a byte string from a Windows code page into unicode object in strict",
+    "source_file": "Objects/unicodeobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/unicodeobject.c",
+    "query": "Where in CPython is this handled: Decode a byte string from a Windows code page into unicode object in strict"
+  },
+  {
+    "kind": "comment",
+    "raw": "Find tags and other markup and call handler functions.",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py",
+    "query": "Where in CPython is this handled: Find tags and other markup and call handler functions."
+  },
+  {
+    "kind": "comment",
+    "raw": "Convert a bytecode file path to a source path (if possible).",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py",
+    "query": "Where in CPython is this handled: Convert a bytecode file path to a source path (if possible)."
+  },
+  {
+    "kind": "comment",
+    "raw": "Undefine a preprocessor macro for all compilations driven by",
+    "source_file": "Tools/c-analyzer/distutils/ccompiler.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/c-analyzer",
+    "label_file": "Tools/c-analyzer/distutils/ccompiler.py",
+    "query": "Where in CPython is this handled: Undefine a preprocessor macro for all compilations driven by"
+  },
+  {
+    "kind": "comment",
+    "raw": "Scan through string looking for a match to the pattern, returning",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py",
+    "query": "Where in CPython is this handled: Scan through string looking for a match to the pattern, returning"
+  },
+  {
+    "kind": "comment",
+    "raw": "Base class for client errors.",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this handled: Base class for client errors."
+  },
+  {
+    "kind": "comment",
+    "raw": "Signal whether the frame is a CPython or logging module internal.",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py",
+    "query": "Where in CPython is this handled: Signal whether the frame is a CPython or logging module internal."
+  },
+  {
+    "kind": "comment",
+    "raw": "Specify alignment on compilers that support it.",
+    "source_file": "Include/pyport.h",
+    "label_coarse": "Include",
+    "label_fine": "Include",
+    "label_file": "Include/pyport.h",
+    "query": "Where in CPython is this handled: Specify alignment on compilers that support it."
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a new ShareableList instance populated with the values",
+    "source_file": "Lib/multiprocessing/managers.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/managers.py",
+    "query": "Where in CPython is this handled: Returns a new ShareableList instance populated with the values"
+  },
+  {
+    "kind": "comment",
+    "raw": "wasi-threads doesn't have pthread_exit right now",
+    "source_file": "Python/thread_pthread.h",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/thread_pthread.h",
+    "query": "Where in CPython is this handled: wasi-threads doesn't have pthread_exit right now"
+  },
+  {
+    "kind": "comment",
+    "raw": "An error raised if a document is not valid TOML.",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py",
+    "query": "Where in CPython is this handled: An error raised if a document is not valid TOML."
+  },
+  {
+    "kind": "comment",
+    "raw": "Construct a PurePath from one or several strings and or existing",
+    "source_file": "Lib/pathlib/_local.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_local.py",
+    "query": "Where in CPython is this handled: Construct a PurePath from one or several strings and or existing"
+  },
+  {
+    "kind": "comment",
+    "raw": "Browser tree for Python module.",
+    "source_file": "Lib/idlelib/browser.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/browser.py",
+    "query": "Where in CPython is this handled: Browser tree for Python module."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return a string that identifies the current platform.",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py",
+    "query": "Where in CPython is this handled: Return a string that identifies the current platform."
+  },
+  {
+    "kind": "comment",
+    "raw": "Transform a pdb command signature into RST nodes.",
+    "source_file": "Doc/tools/extensions/pyspecific.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/extensions/pyspecific.py",
+    "query": "Where in CPython is this handled: Transform a pdb command signature into RST nodes."
+  },
+  {
+    "kind": "comment",
+    "raw": "If no CR or LF was found in the heading,",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c",
+    "query": "Where in CPython is this handled: If no CR or LF was found in the heading,"
+  },
+  {
+    "kind": "comment",
+    "raw": "Calculates the datetime of the occurrence from the year",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py",
+    "query": "Where in CPython is this handled: Calculates the datetime of the occurrence from the year"
+  },
+  {
+    "kind": "comment",
+    "raw": "Locate the python framework by looking for the",
+    "source_file": "Mac/Tools/pythonw.c",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/Tools/pythonw.c",
+    "query": "Where in CPython is this handled: Locate the python framework by looking for the"
+  },
+  {
+    "kind": "comment",
+    "raw": "Serialize ``obj`` as a JSON formatted stream to ``fp`` (a",
+    "source_file": "Lib/json/__init__.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/__init__.py",
+    "query": "Where in CPython is this handled: Serialize ``obj`` as a JSON formatted stream to ``fp`` (a"
+  },
+  {
+    "kind": "comment",
+    "raw": "Asserts that the message in a triggered warning matches a regexp.",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py",
+    "query": "Where in CPython is this handled: Asserts that the message in a triggered warning matches a regexp."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return True if domain A domain-matches domain B, according to RFC 2965.",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py",
+    "query": "Where in CPython is this handled: Return True if domain A domain-matches domain B, according to RFC 2965."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the item which has the selection.",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py",
+    "query": "Where in CPython is this handled: Return the item which has the selection."
+  },
+  {
+    "kind": "comment",
+    "raw": "XML processor which can rip out the internal document type subset.",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py",
+    "query": "Where in CPython is this handled: XML processor which can rip out the internal document type subset."
+  },
+  {
+    "kind": "comment",
+    "raw": "Mark the future as running or process any cancel notifications.",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py",
+    "query": "Where in CPython is this handled: Mark the future as running or process any cancel notifications."
+  },
+  {
+    "kind": "comment",
+    "raw": "Go to the location of the first blank on the given line,",
+    "source_file": "Lib/curses/textpad.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/textpad.py",
+    "query": "Where in CPython is this handled: Go to the location of the first blank on the given line,"
+  },
+  {
+    "kind": "comment",
+    "raw": "Read chunk of data from the stream until newline (b'\\n') is found.",
+    "source_file": "Lib/asyncio/streams.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/streams.py",
+    "query": "Where in CPython is this handled: Read chunk of data from the stream until newline (b'\\n') is found."
+  },
+  {
+    "kind": "comment",
+    "raw": "Do all the Python C API calls in the parent process to turn the pass_fds",
+    "source_file": "Modules/_posixsubprocess.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_posixsubprocess.c",
+    "query": "Where in CPython is this handled: Do all the Python C API calls in the parent process to turn the pass_fds"
+  },
+  {
+    "kind": "comment",
+    "raw": "spawnl(mode, file, *args) -> integer",
+    "source_file": "Lib/os.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/os.py",
+    "query": "Where in CPython is this handled: spawnl(mode, file, *args) -> integer"
+  },
+  {
+    "kind": "comment",
+    "raw": "Visitor to generate typedefs for AST.",
+    "source_file": "Parser/asdl_c.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl_c.py",
+    "query": "Where in CPython is this handled: Visitor to generate typedefs for AST."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the 0-based index of the line break following p most",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py",
+    "query": "Where in CPython is this handled: Return the 0-based index of the line break following p most"
+  },
+  {
+    "kind": "comment",
+    "raw": "string_at(ptr[, size]) -> string",
+    "source_file": "Lib/ctypes/__init__.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/__init__.py",
+    "query": "Where in CPython is this handled: string_at(ptr[, size]) -> string"
+  },
+  {
+    "kind": "comment",
+    "raw": "Tests for issue #13760: ConfigParser exceptions are not picklable.",
+    "source_file": "Lib/test/test_configparser.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_configparser.py",
+    "query": "Where in CPython is this handled: Tests for issue #13760: ConfigParser exceptions are not picklable."
+  },
+  {
+    "kind": "comment",
+    "raw": "Class used by open_ftp() for cache of open FTP connections.",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this handled: Class used by open_ftp() for cache of open FTP connections."
+  },
+  {
+    "kind": "comment",
+    "raw": "Construct an appropriate ZipInfo for a file on the filesystem.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this handled: Construct an appropriate ZipInfo for a file on the filesystem."
+  },
+  {
+    "kind": "comment",
+    "raw": "Set up the environment for one request",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py",
+    "query": "Where in CPython is this handled: Set up the environment for one request"
+  },
+  {
+    "kind": "comment",
+    "raw": "Like FeedParser, but feed accepts bytes.",
+    "source_file": "Lib/email/feedparser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/feedparser.py",
+    "query": "Where in CPython is this handled: Like FeedParser, but feed accepts bytes."
+  },
+  {
+    "kind": "comment",
+    "raw": "Needed for backward compatibility, since exceptions used to store",
+    "source_file": "Objects/exceptions.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/exceptions.c",
+    "query": "Where in CPython is this handled: Needed for backward compatibility, since exceptions used to store"
+  },
+  {
+    "kind": "comment",
+    "raw": "Search sys.path_hooks for a finder for 'path'.",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py",
+    "query": "Where in CPython is this handled: Search sys.path_hooks for a finder for 'path'."
+  },
+  {
+    "kind": "comment",
+    "raw": "Dump this hole as a StencilGroup initializer.",
+    "source_file": "Tools/jit/_stencils.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/jit",
+    "label_file": "Tools/jit/_stencils.py",
+    "query": "Where in CPython is this handled: Dump this hole as a StencilGroup initializer."
+  },
+  {
+    "kind": "comment",
+    "raw": "uri [,options] -> a logical connection to an XML-RPC server",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py",
+    "query": "Where in CPython is this handled: uri [,options] -> a logical connection to an XML-RPC server"
+  },
+  {
+    "kind": "comment",
+    "raw": "Install and return handlers",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py",
+    "query": "Where in CPython is this handled: Install and return handlers"
+  },
+  {
+    "kind": "comment",
+    "raw": "A callback that is invoked for different events in a code object's lifecycle.",
+    "source_file": "Include/cpython/code.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/cpython",
+    "label_file": "Include/cpython/code.h",
+    "query": "Where in CPython is this handled: A callback that is invoked for different events in a code object's lifecycle."
+  },
+  {
+    "kind": "comment",
+    "raw": "L.index(value) -> integer -- return first index of value.",
+    "source_file": "Lib/multiprocessing/shared_memory.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/shared_memory.py",
+    "query": "Where in CPython is this handled: L.index(value) -> integer -- return first index of value."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the native Thread ID (TID) of the calling thread.",
+    "source_file": "Python/thread_nt.h",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/thread_nt.h",
+    "query": "Where in CPython is this handled: Return the native Thread ID (TID) of the calling thread."
+  },
+  {
+    "kind": "comment",
+    "raw": "The final path component, minus its last suffix.",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py",
+    "query": "Where in CPython is this handled: The final path component, minus its last suffix."
+  },
+  {
+    "kind": "comment",
+    "raw": "Redirect vertical scrolling to the main editor text widget.",
+    "source_file": "Lib/idlelib/sidebar.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/sidebar.py",
+    "query": "Where in CPython is this handled: Redirect vertical scrolling to the main editor text widget."
+  },
+  {
+    "kind": "comment",
+    "raw": "Expand Makefile-style variables --",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py",
+    "query": "Where in CPython is this handled: Expand Makefile-style variables --"
+  },
+  {
+    "kind": "comment",
+    "raw": "Filter the passed per-file warnings to just those on changed lines.",
+    "source_file": "Doc/tools/check-warnings.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/check-warnings.py",
+    "query": "Where in CPython is this handled: Filter the passed per-file warnings to just those on changed lines."
+  },
+  {
+    "kind": "comment",
+    "raw": "Strictly, we don't need to handle UTF-16 and UTF-32, since Python itself",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c",
+    "query": "Where in CPython is this handled: Strictly, we don't need to handle UTF-16 and UTF-32, since Python itself"
+  },
+  {
+    "kind": "comment",
+    "raw": "Warning raised if an invalid path is specified in PYTHONTZPATH.",
+    "source_file": "Lib/zoneinfo/_tzpath.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_tzpath.py",
+    "query": "Where in CPython is this handled: Warning raised if an invalid path is specified in PYTHONTZPATH."
+  },
+  {
+    "kind": "comment",
+    "raw": "Subclass of ValueError with the following additional properties:",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py",
+    "query": "Where in CPython is this handled: Subclass of ValueError with the following additional properties:"
+  },
+  {
+    "kind": "comment",
+    "raw": "Same as addCleanup, except the cleanup items are called even if",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py",
+    "query": "Where in CPython is this handled: Same as addCleanup, except the cleanup items are called even if"
+  },
+  {
+    "kind": "comment",
+    "raw": "Internal routine to get nobody's uid",
+    "source_file": "Lib/http/server.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/server.py",
+    "query": "Where in CPython is this handled: Internal routine to get nobody's uid"
+  },
+  {
+    "kind": "comment",
+    "raw": "Adjust the end of the selection near the cursor to INDEX.",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py",
+    "query": "Where in CPython is this handled: Adjust the end of the selection near the cursor to INDEX."
+  },
+  {
+    "kind": "comment",
+    "raw": "Processing Instruction element factory.",
+    "source_file": "Lib/xml/etree/ElementTree.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementTree.py",
+    "query": "Where in CPython is this handled: Processing Instruction element factory."
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the exception raised by the call that the future represents.",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py",
+    "query": "Where in CPython is this handled: Return the exception raised by the call that the future represents."
+  },
+  {
+    "kind": "comment",
+    "raw": "Interface for stream protocol with manual buffer control.",
+    "source_file": "Lib/asyncio/protocols.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/protocols.py",
+    "query": "Where in CPython is this handled: Interface for stream protocol with manual buffer control."
+  },
+  {
+    "kind": "comment",
+    "raw": "Maximum magnitude: Same as mpd_max(), but compares the operands with their",
+    "source_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_decimal",
+    "label_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "query": "Where in CPython is this handled: Maximum magnitude: Same as mpd_max(), but compares the operands with their"
+  },
+  {
+    "kind": "comment",
+    "raw": "Pop and return the current smallest value, and add the new item.",
+    "source_file": "Lib/heapq.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/heapq.py",
+    "query": "Where in CPython is this handled: Pop and return the current smallest value, and add the new item."
+  },
+  {
+    "kind": "comment",
+    "raw": "The 'match' primitive of RD parsers.",
+    "source_file": "Parser/asdl.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl.py",
+    "query": "Where in CPython is this handled: The 'match' primitive of RD parsers."
+  },
+  {
+    "kind": "comment",
+    "raw": "Read an input on possibly multiple lines, asking for more",
+    "source_file": "Lib/_pyrepl/readline.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/readline.py",
+    "query": "Where in CPython is this handled: Read an input on possibly multiple lines, asking for more"
+  },
+  {
+    "kind": "comment",
+    "raw": "Union with big endian byte order",
+    "source_file": "Lib/ctypes/_endian.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/_endian.py",
+    "query": "Where in CPython is this handled: Union with big endian byte order"
+  },
+  {
+    "kind": "comment",
+    "raw": "Check the example asyncore integration.",
+    "source_file": "Lib/test/test_ssl.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_ssl.py",
+    "query": "Where in CPython is this handled: Check the example asyncore integration."
+  },
+  {
+    "kind": "comment",
+    "raw": "Accept authority or URI and extract only the authority and path.",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this handled: Accept authority or URI and extract only the authority and path."
+  },
+  {
+    "kind": "comment",
+    "raw": "Read all the files and check the CRC.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this handled: Read all the files and check the CRC."
+  },
+  {
+    "kind": "comment",
+    "raw": "Compute Content-Length or switch to chunked encoding if possible",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py",
+    "query": "Where in CPython is this handled: Compute Content-Length or switch to chunked encoding if possible"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return a list of all the message's header field names.",
+    "source_file": "Lib/email/message.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/message.py",
+    "query": "Where in CPython is this handled: Return a list of all the message's header field names."
+  },
+  {
+    "kind": "comment",
+    "raw": "DeprecationWarning extends Warning",
+    "source_file": "Objects/exceptions.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/exceptions.c",
+    "query": "Where in CPython is this handled: DeprecationWarning extends Warning"
+  },
+  {
+    "kind": "comment",
+    "raw": "Decorator to verify that the module being requested matches the one the",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py",
+    "query": "Where in CPython is this handled: Decorator to verify that the module being requested matches the one the"
+  },
+  {
+    "kind": "comment",
+    "raw": "Run configure script to generate Makefile",
+    "source_file": "Tools/wasm/wasm_build.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/wasm",
+    "label_file": "Tools/wasm/wasm_build.py",
+    "query": "Where in CPython is this handled: Run configure script to generate Makefile"
+  },
+  {
+    "kind": "comment",
+    "raw": "Registers the XML-RPC introspection methods in the system",
+    "source_file": "Lib/xmlrpc/server.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/server.py",
+    "query": "Where in CPython is this handled: Registers the XML-RPC introspection methods in the system"
+  },
+  {
+    "kind": "comment",
+    "raw": "Configure a root logger from a dictionary.",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py",
+    "query": "Where in CPython is this handled: Configure a root logger from a dictionary."
+  },
+  {
+    "kind": "comment",
+    "raw": "Raw object memory interface",
+    "source_file": "Include/objimpl.h",
+    "label_coarse": "Include",
+    "label_fine": "Include",
+    "label_file": "Include/objimpl.h",
+    "query": "Where in CPython is this handled: Raw object memory interface"
+  },
+  {
+    "kind": "comment",
+    "raw": "True if the connection is writable",
+    "source_file": "Lib/multiprocessing/connection.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/connection.py",
+    "query": "Where in CPython is this handled: True if the connection is writable"
+  },
+  {
+    "kind": "comment",
+    "raw": "An exception that is raised when an unsupported operation is called on",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py",
+    "query": "Where in CPython is this handled: An exception that is raised when an unsupported operation is called on"
+  },
+  {
+    "kind": "comment",
+    "raw": "Handle a user stopping or breaking at a line.",
+    "source_file": "Lib/idlelib/debugger.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/debugger.py",
+    "query": "Where in CPython is this handled: Handle a user stopping or breaking at a line."
+  },
+  {
+    "kind": "comment",
+    "raw": "Generate the Python module containing build-time variables.",
+    "source_file": "Lib/sysconfig/__main__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__main__.py",
+    "query": "Where in CPython is this handled: Generate the Python module containing build-time variables."
+  },
+  {
+    "kind": "comment",
+    "raw": "In Sphinx parallel builds, this merges audit_events from subprocesses.",
+    "source_file": "Doc/tools/extensions/audit_events.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/extensions/audit_events.py",
+    "query": "Where in CPython is this handled: In Sphinx parallel builds, this merges audit_events from subprocesses."
+  },
+  {
+    "kind": "comment",
+    "raw": "To hold SOFTWARE\\Python\\PythonCore\\X.Y...\\InstallPath",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c",
+    "query": "Where in CPython is this handled: To hold SOFTWARE\\Python\\PythonCore\\X.Y...\\InstallPath"
+  },
+  {
+    "kind": "comment",
+    "raw": "Extensible JSON <https://json.org> encoder for Python data structures.",
+    "source_file": "Lib/json/encoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/encoder.py",
+    "query": "Where in CPython is this handled: Extensible JSON <https://json.org> encoder for Python data structures."
+  },
+  {
+    "kind": "comment",
+    "raw": "An equality assertion for ordered sequences (like lists and tuples).",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py",
+    "query": "Where in CPython is this handled: An equality assertion for ordered sequences (like lists and tuples)."
+  },
+  {
+    "kind": "comment",
+    "raw": "Escape any invalid characters in HTTP URL, and uppercase all escapes.",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py",
+    "query": "Where in CPython is this handled: Escape any invalid characters in HTTP URL, and uppercase all escapes."
+  },
+  {
+    "kind": "comment",
+    "raw": "The window will be unmapped from the screen and will no longer",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py",
+    "query": "Where in CPython is this handled: The window will be unmapped from the screen and will no longer"
+  },
+  {
+    "kind": "comment",
+    "raw": "Document builder that uses Expat to build a ParsedXML.DOM document",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py",
+    "query": "Where in CPython is this handled: Document builder that uses Expat to build a ParsedXML.DOM document"
+  },
+  {
+    "kind": "comment",
+    "raw": "Attaches a callable that will be called when the future finishes.",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py",
+    "query": "Where in CPython is this handled: Attaches a callable that will be called when the future finishes."
+  },
+  {
+    "kind": "comment",
+    "raw": "Wait for the Futures or Tasks given by fs to complete.",
+    "source_file": "Lib/asyncio/tasks.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/tasks.py",
+    "query": "Where in CPython is this handled: Wait for the Futures or Tasks given by fs to complete."
+  },
+  {
+    "kind": "comment",
+    "raw": "Internal function: Multiply a and b. _mpd_qmul deals with specials but",
+    "source_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_decimal",
+    "label_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "query": "Where in CPython is this handled: Internal function: Multiply a and b. _mpd_qmul deals with specials but"
+  },
+  {
+    "kind": "comment",
+    "raw": "Move the pen to the point end, thereby drawing a line",
+    "source_file": "Lib/turtle.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/turtle.py",
+    "query": "Where in CPython is this handled: Move the pen to the point end, thereby drawing a line"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return any prefix argument that the user has supplied,",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py",
+    "query": "Where in CPython is this handled: Return any prefix argument that the user has supplied,"
+  },
+  {
+    "kind": "comment",
+    "raw": "Tests that connect to a simple server running in the background",
+    "source_file": "Lib/test/test_ssl.py",
+    "label_coarse": "Lib/test",
+    "label_fine": "Lib/test",
+    "label_file": "Lib/test/test_ssl.py",
+    "query": "Where in CPython is this handled: Tests that connect to a simple server running in the background"
+  },
+  {
+    "kind": "comment",
+    "raw": "Override this in a GUI environment!",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py",
+    "query": "Where in CPython is this handled: Override this in a GUI environment!"
+  },
+  {
+    "kind": "comment",
+    "raw": "Read and return up to n bytes.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py",
+    "query": "Where in CPython is this handled: Read and return up to n bytes."
+  },
+  {
+    "kind": "comment",
+    "raw": "WSGI error stream as defined in PEP 3333",
+    "source_file": "Lib/wsgiref/types.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/types.py",
+    "query": "Where in CPython is this handled: WSGI error stream as defined in PEP 3333"
+  },
+  {
+    "kind": "comment",
+    "raw": "quoted-string = [CFWS] <bare-quoted-string> [CFWS]",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py",
+    "query": "Where in CPython is this handled: quoted-string = [CFWS] <bare-quoted-string> [CFWS]"
+  },
+  {
+    "kind": "comment",
+    "raw": "IncompleteInputError extends SyntaxError",
+    "source_file": "Objects/exceptions.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/exceptions.c",
+    "query": "Where in CPython is this handled: IncompleteInputError extends SyntaxError"
+  },
+  {
+    "kind": "comment",
+    "raw": "Find metadata directories in paths heuristically.",
+    "source_file": "Lib/importlib/metadata/__init__.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/metadata/__init__.py",
+    "query": "Where in CPython is this handled: Find metadata directories in paths heuristically."
+  },
+  {
+    "kind": "comment",
+    "raw": "Add a rstripped line to the current docstring.",
+    "source_file": "Tools/clinic/libclinic/dsl_parser.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/clinic",
+    "label_file": "Tools/clinic/libclinic/dsl_parser.py",
+    "query": "Where in CPython is this handled: Add a rstripped line to the current docstring."
+  }
+]
