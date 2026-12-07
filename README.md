@@ -6,224 +6,223 @@
   </picture>
 </p>
 
-<h3 align="center">Compile any codebase into a compact neural specialist in seconds.</h3>
-
-<p align="center">
-  Zero-backprop hybrid default · Shared frozen backbone · CUDA Graph inference · Optional `--train` LoRA & `--rerank` · 91% fewer frontier prompt tokens
-</p>
+<h3 align="center">Compile a codebase into a small local model that tells your agent where things are.</h3>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
-  <a href="#how-it-works">How It Works</a> ·
+  <a href="#what-it-is">What it is</a> ·
   <a href="#results">Results</a> ·
-  <a href="#4-repo-real-code-refactor-case-study">4-Repo Case Study</a> ·
-  <a href="#cli-reference">CLI Reference</a> ·
-  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
-  <a href="LICENSE">MIT License</a>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="#reproduce">Reproduce</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a>
 </p>
-
----
-
-Every AI coding agent wakes up with amnesia — re-reading the same codebases, schemas, and guardrails over and over through massive frontier prompts.
-
-**Graft** compiles a repository, API contract, or policy corpus directly into a self-contained **`.safetensors` specialist adapter** — with **zero gradient descent** by default — using a shared frozen `Qwen3-Embedding-0.6B` trunk, ZCA whitening, quantized dense kNN, an embedded code-aware BM25 lexical index, closed-form Ridge regression, and Menon prior debiasing. Small repos compile to **~3.6 MB** in milliseconds-to-seconds; a 1.1M-SLOC monorepo like PostgreSQL compiles to **~83 MB** in **93 s** on a single GPU and answers queries in **13.3 ms p50** (CUDA Graph). For higher recall on massive repos, optional `--train` (dual-pool LoRA fine-tuning) and `--rerank` (cross-encoder reranker) tiers are built right into the CLI.
-
-All specialists share one resident trunk and hot-swap in sub-millisecond time. Keep frontier models for the hard 20%; let local compiled repo specialists handle the rest.
 
 ---
 
 ## Quickstart
 
-Install locally (pure-NumPy core runs on any CPU; add `[cuda]` for PyTorch + Transformers + CUDA Graph acceleration, or `[train]` for optional `--train` / `--rerank` LoRA tiers):
-
 ```bash
-pip install graft-ml               # CPU + CLI (lightweight core: numpy + safetensors)
-pip install "graft-ml[server]"     # + FastAPI multi-adapter hot-swap server
-pip install "graft-ml[cuda]"       # + PyTorch / Transformers / CUDA Graph + MPS support
-pip install "graft-ml[train]"      # + PEFT for optional `--train` LoRA & `--rerank` tiers
+pip install "graft-ml[cuda]"          # or plain `pip install graft-ml` for the CPU / numpy tier
+graft compile .                       # -> ./<repo>.graft.safetensors, one line: tier, size, time
+graft query <repo>.graft.safetensors "Where is the write-ahead log flushed to disk?"
 ```
 
-Compile any repository into a self-contained `.safetensors` specialist and query it in 3 commands:
-
-```bash
-# 1. Inspect files, SLOC, and estimated prompt tokens
-graft scan .
-
-# 2. Compile your codebase into a .safetensors specialist (default: zero-backprop hybrid)
-graft compile . --out ./repo.graft.safetensors
-
-#    Optional: compile a labeled specialist bundle or run Tier-2 LoRA fine-tuning
-graft compile ./repo --train --out ./repo_lora.graft.safetensors
-graft compile ./services --examples ./specialists.json --out ./adapters/ --device cuda
-
-# 3. Query a single prompt or a JSON batch with zero codebase context in the prompt
-graft query ./repo.graft.safetensors "Where is the FlashLoRA-Ridge compiler implemented?"
-graft query ./repo.graft.safetensors --batch ./queries.json --top-k 5 --json
-```
-
-Serve a whole directory of specialists on one shared trunk with sub-millisecond hot-swapping:
-
-```bash
-graft serve ./adapters/ --port 8787
-```
-
-Reproduce compile speed, latency, memory footprint, and the wrong-adapter causal-swap proof locally:
-
-```bash
-graft bench
-```
-
----
-
-## How It Works
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design and component breakdown.
+Real output on PostgreSQL (one-shot CLI call, so the time includes warm-up; warm queries take ~15 ms on a GPU):
 
 ```text
-  Codebase / Policy Corpus  ──▶  Shared Frozen Trunk (default: Qwen3-Embedding-0.6B)
-  (auto-grouped subsystems       Hardware: CUDA Graph (CUDA) | MPS (Apple) | CPU
-   on large monorepos)                            │
-                   ┌──────────────────────────────┼──────────────────────────────┐
-                   ▼                              ▼                              ▼
-         ZCA-Whitened kNN               Code-Aware BM25               Primal / Dual Ridge
-         (int8 quantized,               (ident split, prefixes,       (closed-form solve,
-          top-50 cosine)                 char 3-5g, sqrt-TF)           zero epochs)
-                   └──────────────────────────────┼──────────────────────────────┘
-                                                  ▼
-                             Hybrid Fusion (0.65 kNN + 0.30 BM25 + 0.05 Ridge)
-                                     + Menon Prior Debiasing (tau=0.50)
-                                                  │
-                              repo.graft.safetensors (single file)
-                                                  │
-                    ┌─────────────────────────────┼─────────────────────────────┐
-                    ▼                             ▼                             ▼
-              graft query                    graft serve               Optional Tier 2
-        13.3 ms p50 (L40S CG)          Multi-adapter hot-swap        `--train` (LoRA r32)
-        3.77 ms p50 (L14 chop)         0.30 ms swap · 883 QPS        `--rerank` (CE 0.6B)
+graft query postgres_t1 · 602.1 ms  ESCALATE (conf 0.32 < 0.50)
+  1. src/backend/postmaster                    0.319
+  2. src/backend/access                        0.289
+  3. src/backend/other                         0.114
 ```
 
-1. **Automatic Subsystem Scanning (`graft.scanner`):** Walks the repository, extracts functions (including multiline C definitions), classes, structs, routes, error messages, and docstrings/block comments. Repos up to 64 files classify per file; larger monorepos (PostgreSQL, CPython) automatically group into balanced directory subsystems so 100% of the repo is covered without truncating to 32 files.
-2. **Zero-Backprop Hybrid Compilation (`graft.compiler`, `graft.lexical`):** Encodes all extracted views once through `Qwen3-Embedding-0.6B` (no gradient steps), fits regularized ZCA whitening, solves closed-form Ridge regression, quantizes the whitened support vectors to `int8` (`knn.embeddings_i8` + `knn.scales`), and embeds a pure-NumPy CSR code-aware BM25 index inside the same `.safetensors` file. Legacy `0.1.0` adapters (`qwen3-0.6b` L14/28 chopped trunk, 3.5 MB) remain 100% loadable.
-3. **Optional LoRA & Reranker Tiers (`graft.trainer`):** Passing `--train` runs dual-pool LoRA-r32 contrastive fine-tuning with Menon logit adjustment and hierarchical file + subsystem supervision; adding `--rerank` trains a `Qwen3-Reranker-0.6B` LoRA cross-encoder over hard negatives.
-4. **Hardware Acceleration (`graft.chop`, `graft.runtime`):** Auto-selects CUDA (with CUDA Graph capture enabled by default for batch=1 queries; `--no-cuda-graph` to disable), MPS on Apple Silicon, or CPU otherwise.
+The answer (`src/backend/access/transam/xlog.c`) is second, and Graft says it is not sure, so an agent would
+escalate this one.
 
----
+Add `--rerank` to rerank the top 10 with the general code-locator reranker (downloaded once, SHA-256
+checked), or build a repo-specific reranker with `graft compile . --train` (one GPU, about 20 minutes on a
+1M-line repo). `graft doctor` tells you which of these your machine can run.
+
+## What it is
+
+Coding agents spend a lot of their context window finding where things live. Graft compiles a repository
+into one `.safetensors` file that answers "which module is this function / error message / comment / question
+about?" locally, in milliseconds, with a calibrated confidence and an `ESCALATE` flag for the cases it is unsure
+about. Your agent asks Graft first and only spends frontier tokens on what Graft escalates.
+
+- **Tier 1, `graft compile <repo>`**: no training. A frozen `Qwen3-Embedding-0.6B` encoder plus three lexical
+  indexes, fused and debiased. Runs on CUDA, Apple MPS, or CPU (a pure-numpy mode needs no torch at all).
+- **Tier 2, `graft query --rerank`**: a general listwise reranker (Qwen2.5-Coder 3B LoRA, 7B optional) reads
+  the top-10 candidate modules with retrieved code and picks one. Trained on 11 open-source repos, none of
+  them used in any evaluation below.
+- **Tier 3, `graft compile --train`**: fine-tunes that reranker on self-supervised queries mined from your own
+  repo, with every mined string removed from the index it trains against.
+
+Adapters are self-contained: the index, the evidence snippets and the manifest travel in one file (plus a
+`.reranker/` LoRA directory for `--train`). Many adapters can share one resident encoder (`graft serve`).
 
 ## Results
 
-Every number below is explicitly labelled **[CLI]** (measured by invoking the actual `graft compile` and `graft query` subprocesses in `v0.1.1`) or **[Research]** (multi-model / ensemble research pipeline on the same frozen zero-leakage splits; see [`bench/locator/README.md`](bench/locator/README.md) to reproduce).
+All numbers are **[CLI]**: produced by running `graft compile` and `graft query` as subprocesses, exactly as a
+user would, on **frozen test sets** that were built before any tuning and never used for a choice. Every query
+string (function name, error message or comment) is deleted from the repository before compiling, so Graft
+never sees the answer (0 leaks, audited). DEV decisions used only DEV splits (PostgreSQL 600 queries; CPython,
+Prometheus and Tokio 300 each, disjoint from their test sets) and held-out splits of the training repos. Full log: [`bench/locator/RESULTS.md`](bench/locator/RESULTS.md).
 
-### Large-Monorepo Code Localization (Zero-Leakage PostgreSQL REL_18_6 & CPython v3.13.3)
+Two scores are reported for raw-repo compiles:
 
-All held-out DEV and TEST function names, error messages, and comments are redacted from every source file and training item prior to compilation (verified 0 leaks). TEST splits (`pg_test29.json`, 300 queries across 29 PostgreSQL subsystems; `cpy_test.json`, 300 queries across 45 CPython subsystems) are strictly frozen and never tuned on.
+- **frozen labels** (the like-for-like number): Graft's modules are mapped onto the benchmark's fixed label set
+  (PostgreSQL's 29 subsystems, CPython's 45, Prometheus's 30, Tokio's 38). If Graft groups more coarsely than
+  the label set, some labels cannot be hit; the best possible score is given as the *ceiling*.
+- **native**: the right answer is the Graft module (auto-discovered directory group) containing the query's
+  source file. Finer modules make this a harder task, so native scores are not comparable across groupings.
 
-| System | Tag | Dataset | Top-1 | Top-5 | MRR | Compile (L40S) | Artifact Size |
-|---|---|---|---:|---:|---:|---:|---:|
-| Stock `graft 0.1.0` (`qwen3-0.6b` L14, 32-file cap) | **[CLI]** | PostgreSQL TEST29 | 4.6% | 21.0% | — | ~2 s | 3.5 MB |
-| `Qwen3-0.6B` L14 Ridge baseline (29-class) | **[Research]** | PostgreSQL TEST29 | 27.33% | 55.67% | 0.402 | ~15 s | 3.5 MB |
-| **`graft compile <repo>` (v0.1.1 default, 0 backprop)** | **[CLI]** | PostgreSQL TEST29 | **66.33%** | **88.00%** | **0.7581** | **93.5 s** | 82.7 MB |
-| **`graft compile --examples` (v0.1.1 default, 29-class)** | **[CLI]** | PostgreSQL TEST29 | **70.67%** | **87.67%** | **0.7816** | **97.0 s** | 86.5 MB |
-| **`graft compile <repo> --train` (v0.1.1 LoRA r32)** | **[CLI]** | PostgreSQL TEST29 | **68.00%** | **89.33%** | **0.7709** | **438.7 s** | 88.3 MB |
-| **`graft compile --examples --train` (v0.1.1 LoRA r32)** | **[CLI]** | PostgreSQL TEST29 | **67.33%** | **91.67%** | **0.7717** | **482.3 s** | 87.9 MB |
-| **`graft compile --examples` (v0.1.1 default, 0 backprop)** | **[CLI]** | CPython TEST45 (untouched) | **66.00%** | **83.67%** | **0.7349** | **95.9 s** | 59.6 MB |
-| `graft compile <repo>` (v0.1.1 default, auto subsystems mapped to 45 classes) | **[CLI]** | CPython TEST45 (untouched) | 46.67% | 67.67% | — | — | — |
-| Tier 2A: 0.6B LoRA ensemble (dual-pool + Menon LA) | **[Research]** | PostgreSQL TEST29 | 76.00% | 89.67% | 0.8229 | ~12 min | ~48 MB |
-| Tier 2B: Tier 2A + 0.6B cross-encoder reranker | **[Research]** | PostgreSQL TEST29 | 77.67% | 92.00% | 0.8407 | ~22 min | ~92 MB |
-| Tier 3: 7-LoRA bi-encoder ensemble (0.6B/4B/8B) | **[Research]** | PostgreSQL TEST29 | 78.33% | 91.33% | 0.8466 | ~2.5 h | ~620 MB |
-| Tier 4: Tier 3 + 0.6B/4B listwise cross-encoder reranker | **[Research]** | PostgreSQL TEST29 | **78.00%** | **95.00%** | **0.8513** | ~3.5 h | ~740 MB |
-| Tier 4 on Realistic Natural-Language Queries (indexed code) | **[Research]** | PostgreSQL NL (300 q) | **80.33%** | **96.67%** | **0.8732** | — | — |
+### Top-1 / Top-5 per repo and tier (300 frozen test queries each; 100 function, 100 error, 100 comment)
 
-*Notes:*
-- **Why `--examples` scores +4.3 pp higher than raw `<repo>` on PostgreSQL TEST29 (70.67% vs 66.33%)**: raw `graft compile <repo>` automatically discovers 39 balanced directory subsystems (e.g. splitting `src/backend/access` or grouping small dirs differently) and maps back to the benchmark's 29-class schema at eval time, whereas `--examples` compiles directly onto the exact 29-class benchmark taxonomy. On untouched CPython v3.13.3, the exact same `v0.1.1` default `--examples` CLI reaches **66.00% top-1 / 83.67% top-5** with zero task-specific tuning (+5.0 pp over Round 1's 61.0% research hybrid!).
-- **Honest `--rerank` CLI note**: the lightweight 1-epoch CLI `--rerank` flag (4k sampled pairs, 13 min wall, 126.9 MB total) currently scores 65.67% top-1 / 89.00% top-5 on TEST29 — underperforming standalone `--train` (68.00% / 89.33%) because generic 4-snippet evidence is noisy compared to the full multi-snippet research cross-encoder (Tier 2B/Tier 4). Use default Tier 1 for fast zero-training compilation, or `--train` when you want higher top-5 recall (+1.3–4.0 pp).
-- **Confidence escalation**: On PostgreSQL TEST29, escalating the least-confident 22% of queries to a frontier model yields **90% accuracy at 78% local coverage**.
+| Repo (language, size), frozen labels | 0.1.1 CLI default | **Tier 1** `compile` | **Tier 2** `--rerank` 3B | **Tier 3** `compile --train` |
+|---|---:|---:|---:|---:|
+| PostgreSQL REL_18_6 (C, 1.1M SLOC), 29 labels | 66.33 / 88.00 | 71.00 / 89.67 ¹ | not run on TEST ¹ | 75.67 / 92.33 ¹ |
+| CPython v3.13.3 (Python + C, 1.4M SLOC), 45 labels | 50.67 / 73.33 † | **63.67 / 89.00** | 68.00 / 91.00 | **70.33 / 91.33** |
+| Prometheus v3.2.1 (Go, 805 files), 30 labels | 50.00 / 81.00 | **71.00 / 90.67** | 71.33 / 91.33 | **73.00 / 92.00** |
+| Tokio 1.44.1 (Rust, 728 files), 38 labels | 35.33 / 54.33 | **65.33 / 83.33** | 63.00 / 84.67 ↓ | 64.00 / 84.00 ↓ |
 
-### Hardware Latency & CPU Compile Receipts **[CLI]**
+Native Top-1 (Tier 1 / `--rerank` / `--train`): CPython 62.00 / 66.67 / 68.33 (96 modules), Prometheus
+69.67 / 69.67 / 71.33 (71), Tokio 64.67 / 62.33 / 63.00 (58). Ceilings are 100, 100 and 98.67%.
+↓ marks a loss against Tier 1.
 
-| Workload | Hardware | Compile Wall | Query b=1 p50 | Query b=1 p95 | Artifact Size |
-|---|---|---:|---:|---:|---:|
-| Small repo (8 files, 80 views) | 16-core ARM64 CPU | 36.6 s (`17.0 s` compile) | 498.1 ms | 592.2 ms | 3.66 MB |
-| Medium C subsystem (65 files, 41.5k SLOC, 1,849 views) | 16-core ARM64 CPU | 226.1 s (`216.4 s` compile) | 498.1 ms | 592.2 ms | 8.43 MB |
-| Full PostgreSQL (3,284 files, 1.1M SLOC, 71.6k views) | 1× NVIDIA L40S 48 GB | 93.5 s | **13.35 ms** (CUDA Graph) | **13.58 ms** | 82.72 MB |
-| Full PostgreSQL (`--no-cuda-graph` eager baseline) | 1× NVIDIA L40S 48 GB | 93.5 s | 40.58 ms (eager) | 45.79 ms | 82.72 MB |
-| Legacy `0.1.0` `qwen3-0.6b` L14/28 chopped trunk | 1× NVIDIA L4 24 GB | 0.145 s | **3.77 ms** (CUDA Graph) | — | 3.54 MB |
+¹ PostgreSQL TEST29 had been evaluated 8 times and is closed. Those three numbers were measured with the first
+0.1.2 cut, which grouped PostgreSQL into 35 modules; the shipped default groups it into 78 and was **not**
+re-run on TEST29. On PostgreSQL **DEV** (600 queries) the shipped default scores Tier 1 69.00, `--rerank` 69.00,
+`--train` 70.67 (0.1.1: 66.83; first 0.1.2 cut: 70.17 / 70.83 / 73.33).
+† 0.1.1 re-run on this harness. An earlier round measured 46.67 / 67.67 for the same configuration; the gap was
+not chased (different run environment).
 
-CUDA Graph capture gives a **3.04×** latency speedup on `Qwen3-Embedding-0.6B` (`40.58 ms → 13.35 ms` p50 on L40S) and **4.21×** on chopped `Qwen3-0.6B L14` (`13.70 ms → 3.25 ms` on L4).
+How the grouping was chosen: a first 0.1.2 cut used a coarser adaptive partition (<= 64, e.g. 46 modules on
+CPython). It covered every file but capped CPython's frozen-label score at 66% and scored 44.00 there, below 0.1.1.
+The shipped partition (natural depth-2 directories, refined top-down, up to 96 modules, every file covered) was
+picked on separate DEV splits of all four repos by frozen-label Top-1; then each configuration ran once on TEST.
 
-### 10-System Live NVIDIA L4 GPU vs. Live Claude Opus 5.5 Study **[Research]**
+Where 0.1.2 loses or does not help:
 
-Measured on an AWS `g6.2xlarge` (1× NVIDIA L4 24 GB, `$0.9776/hr` on-demand) across **10 distinct engineering & enterprise specialist systems** (PR Guardrail, API Auditor, Incident Router, Cloud IAM Guard, SQL Guard, CI Root-Cause, Support Policy, Contract Checker, UI Action Grounder, Hardware BOM) evaluated on **240 unseen held-out queries**, compared head-to-head against **80 live untruncated Claude Opus 5.5 API calls** (`$4/1M` input, `$20/1M` output):
+- **Tokio: `--rerank` (-2.33) and `--train` (-1.33) are below Tier 1 on TEST**, although both helped on Tokio DEV
+  (+9.00 / +7.33). Reranker gains on 300-query sets transfer noisily; on CPython and Prometheus both helped.
+- **PostgreSQL prefers coarser modules.** On PG DEV the shipped grouping is 1.17 points below the first 0.1.2 cut
+  at Tier 1 and 2.66 below with `--train`, because its 29 labels are coarse. It is still 2.17 above 0.1.1.
+- The per-repo fine-tune is kept only if it beats the general reranker on held-out self-supervised queries; that
+  check passed everywhere, including Tokio where the test set disagreed. Self-supervised queries are an imperfect
+  stand-in for real ones.
+- The 7B reranker (`--reranker-model 7b`) was not better than 3B on the first-cut runs (better on Tokio, worse on
+  CPython and Prometheus) at twice the memory; it was not re-run with the new grouping. 3B is the default.
+- Round 2's research stack reached 82.67% on PostgreSQL TEST29 with a reranker trained on PostgreSQL items and a
+  29-class `--examples` taxonomy. The 90% Top-1 target is **not met**.
 
-| Metric | Graft 3.5 MB (`Qwen3-0.6B L14`) | Graft 3.8 MB (`Qwen3-4B L18`) | Live Claude Opus 5.5 (Full Prompt) | Advantage |
-|---|---:|---:|---:|---|
-| **Adapter Size on Disk** | **3.54 MB** (`.safetensors`) | **3.84 MB** (`.safetensors`) | N/A (962 tok re-sent every call) | **0 policy tokens at query** |
-| **Compile Time (0 gradient steps)** | **145.3 ms** (p50) | **639.1 ms** | N/A | **Instant compilation** |
-| **Held-Out Accuracy (240 unseen / 80 matched)** | **91.25%** / `92.50%` | **94.58%** / **`96.25%`** | **`98.75%`** (79/80) | **Within 2.5 pts at 104×–543× speed** |
-| **Zero-Shot Chopped Base Floor** | `13.33%` | `19.17%` | — | **`+77.9` / `+75.4` pts from weights** |
-| **Wrong-Adapter Causal Swap Control** | **`12.08%`** (**`-79.2 pt`**) | **`13.75%`** (**`-80.8 pt`**) | — | **Causal proof weights hold knowledge** |
-| **Inference Latency (p50)** | **`3.77 ms`** (CUDA Graph) | **`19.76 ms`** (CUDA Graph) | **`2,046.1 ms`** | **`543×` faster (0.6B) · `104×` (4B)** |
-| **Cost / 1,000 Queries (B=1 / B=16)** | **`$0.00102`** / **`$0.00031`** | **`$0.00537`** / — | **`$6.681`** | **`6,537×`–`21,761×` cheaper** |
+### Escalation
 
-**1,000-Adapter Live L4 Scaling Receipts:**
-- **Shared Chopped Trunk VRAM:** `716.8 MB` (`Qwen3-0.6B L14`, 375.8M active params)
-- **Per-Specialist Disk Footprint:** `3.539 MB` → **1,000,000 specialists = `3.375 TB`** (one 4 TB NVMe SSD)
-- **NVMe → DDR Cold Read:** `0.284 ms` p50 · **Pinned DDR → HBM DMA:** `295.6 µs` p50 (active residual `57.1 µs`)
-- **Heterogeneous Multi-Adapter Batching (B=16 distinct specialists in one pass):** **`883 QPS`** at `+0.06 ms` (`+0.3%`) overhead
+The `ESCALATE` flag fires below a confidence threshold calibrated on DEV (0.50: about 90% accepted Top-1 on
+PostgreSQL DEV) or, for `--train` adapters, on held-out self-supervised queries. On PostgreSQL TEST29 the
+accepted queries were 91.5% correct at 54.7% coverage (Tier 1) and 92.1% at 59.3% (Tier 3) (first-cut grouping). On the new repos
+accepted queries were 89-94% correct at 41-64% coverage against frozen labels (Tier 1 CPython 89.4% at 41.0%,
+Prometheus 93.6% at 51.7%, Tokio 91.8% at 40.7%).
 
----
+### Speed and footprint (PostgreSQL adapter, 1.1M SLOC)
 
-## 4-Repo Real-Code Refactor Case Study
+Measured on the first 0.1.2 cut (35 modules, 101 MB). With the shipped grouping (78 modules) the Tier-1 adapter
+is 110 MB; latency was not re-measured.
 
-We ran an identical production cross-repo refactor (pure ASGI request tracing, `Server-Timing`, non-clobbering security headers, `RequestIdFilter`, and tests) across **4 real Python production services** (**24,271 total Python SLOC**, **691 existing passing pytest tests**) in isolated sandboxes — comparing **Arm A (Claude Opus 5.5 only)** vs. **Arm B (6 compiled 3.54 MB Graft specialists + surgical Opus 5.5)**:
+| Tier | Hardware | p50 / p95 per query | Peak memory | Artifact |
+|---|---|---:|---:|---:|
+| Tier 1 (CUDA Graph) | 1× L40S | 14.9 / 15.2 ms | 1.1 GB VRAM | 101 MB |
+| Tier 1, torch CPU fp32 | 16-core ARM (Neoverse-V2) | 445 ms | — | 101 MB |
+| Tier 1, `--device numpy` (no torch, lower accuracy²) | 16-core ARM | 6.4 / 64 ms | — | 101 MB |
+| `--rerank` 3B bf16 (default) | 1× L40S | 53.5 / 54.8 ms | 7.1 GB VRAM | +222 MB download |
+| `--rerank` 3B `--quant 4bit` | 1× L40S | 134 ms | 3.4 GB VRAM | |
+| `--rerank` 7B bf16 | 1× L40S | 86.1 / 87.3 ms | 15.5 GB VRAM | +299 MB download |
+| `--rerank` 7B `--quant 4bit` | 1× L40S | 117 ms | 6.8 GB VRAM | |
+| `--rerank` 7B `--tta-perms 3` | 1× L40S | 173 ms | 15.7 GB VRAM | |
+| `--rerank` 3B fp32 | 16-core ARM CPU | 13.0 s | — | — |
 
-| Metric | Arm A — Frontier Only (Opus 5.5) | Arm B — 6 Graft Specialists + Surgical Opus | Measured Delta |
-|---|---:|---:|---:|
-| **Codebase Scale** | 4 repos · 24,271 Python SLOC | 4 repos · 24,271 Python SLOC | Identical sandboxes |
-| **Compile Time (All 6 Specialists)** | — | **1.24 s** (`51 ms / kSLOC`, 21.2 MB total) | 0 gradient steps |
-| **Agent / AI Time (excl. pytest)** | 386.86 s (6m 27s) | **108.63 s** (1m 49s, incl. 1.24 s compile) | **`3.56×` faster** (-71.9%) |
-| **End-to-End Wall Time (incl. pytest)** | 465.63 s (7m 46s) | **185.89 s** (3m 06s) | **`2.50×` faster** (-60.1%) |
-| **Frontier Prompt (Input) Tokens** | 117,647 tok | **10,622 tok** | **`-91.0%` fewer tokens** |
-| **Total Frontier Tokens (In + Out)** | 162,655 tok | **23,089 tok** | **`-85.8%` fewer tokens** |
-| **Total Cost (Active L4 GPU + Opus)** | $1.3707 | **$0.2923** | **`4.69×` cheaper** (-78.7%) |
-| **Existing Real Pytest Suite** | 691 / 691 (100%) | **691 / 691 (100%)** | Zero regressions |
-| **Independent 40-Check Live ASGI Probe** | 40 / 40 (100%) | **40 / 40 (100%)** | Tie (100% pass) |
-| **Blind Staff-Engineer Review** | 8.7 / 10 | **8.9 / 10** | **+0.2 overall** |
+² `--device numpy` replaces the neural encoder with a hashed projection: PostgreSQL DEV 65.83% vs 70.17% Top-1.
 
-*Honest caveats:* Live runtime accuracy across the 29 specialist calls was 25/29 (86.2%) — 4 low-confidence (`0.27–0.58`) raw-code-snippet classifications missed and were safely absorbed by the surgical frontier step. Confidence-gated fallback (`conf < 0.65`) or upgrading noisy code-snippet specialists to `qwen3-4b` (`L18/36`) closes that gap.
+`graft compile` wall time on one L40S: PostgreSQL 120 s (101 MB), CPython 100 s (80 MB), Prometheus 29 s
+(26 MB), Tokio 22 s (21 MB). `graft compile --train` wall time: 19.1 / 17.2 / 13.4 / 10.8 min with 8.1 GB peak
+VRAM (3B base), plus a 229 MB `.reranker/` directory next to the adapter. On CPU, `--device numpy` compiles
+PostgreSQL in 73 s.
 
----
+**Mac (estimate, not measured):** Tier 1 on MPS should be in the tens of milliseconds per query. The 3B reranker
+needs about 7 GB of unified memory in bf16; from prefill FLOPs we expect roughly 0.5-2 s per reranked query
+depending on the chip. MPS support exists in the code but has not been run on Apple hardware for this release.
 
-## CLI Reference
+## How it works
 
-| Command | Description |
+```text
+repo ──scan──▶ files, symbols, error strings, comments, imports, 14-line windows
+      ──group─▶ directory-tree partition (≤96 modules, every file covered)
+      ──index─▶ ┌ full-source window BM25 + identifier prefix siblings   (.52)
+                ├ whitened int8 kNN over Qwen3-Embedding-0.6B views       (.45)
+                ├ metadata BM25 (identifier-aware)                        (.18)
+                └ closed-form ridge + prototypes                          (.04)
+      ──fuse──▶ weighted sum, class-prior debias (tau 0.40) ─▶ top-3 + confidence + ESCALATE
+--rerank ─────▶ top-10 candidates + evidence ─▶ Qwen2.5-Coder LoRA picks A-J ─▶ 0.5/0.5 blend
+--train  ─────▶ mine your repo's own strings, delete them from a mirror, fine-tune the reranker,
+                keep it only if it wins on held-out self-supervised queries
+```
+
+Details, tensor names and file format: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Limits
+
+- Graft localizes to modules (directory groups, or files for repos up to 64 files). It does not return line
+  numbers or write code.
+- Benchmark queries are verbatim function names, error strings and comments. Paraphrased natural-language
+  questions were only measured in earlier research rounds.
+- Auto-discovered modules may not match how your team names subsystems. Use `--examples` with your own labels.
+- `--rerank` wants a GPU (or a recent Mac); on CPU it takes seconds per query. `--train` needs CUDA.
+- The general reranker saw 11 repos in 5 languages. Expect less on languages it never saw.
+
+## Reproduce
+
+```bash
+pip install -e ".[cuda,train]"
+# clone the four eval repos at the pinned tags, then build frozen sets + redacted copies (0-leak audit):
+python bench/locator/scripts/build_multilang_eval.py --repos-dir repos
+# run any tier through the CLI:
+python bench/locator/scripts/eval_cli.py --work-dir bench/locator/work --data-dir bench/locator/data \
+  --out-dir out --repos pg_dev cpython prometheus tokio --rerank --out-json out/rerank.json
+```
+
+See [`bench/locator/README.md`](bench/locator/README.md) for every command, the label-map ceilings, the latency
+script and the escalation calibration.
+
+## CLI reference
+
+| Command | What it does |
 |---|---|
-| `graft scan [repo]` | Count files, exact SLOC, languages, prompt-token equivalent, and estimated adapter size. |
-| `graft compile [repo] -o adapter.graft.safetensors` | Compile a repository (or `--examples specialists.json`) into a self-contained `.safetensors` specialist + `.manifest.json` using the default zero-backprop hybrid recipe (whitened int8 kNN + code-aware BM25 + Ridge + Menon prior debiasing). |
-| `graft compile [repo] --train [--rerank]` | Optional Tier-2 LoRA contrastive fine-tuning (`--epochs 3` default) and optional cross-encoder reranker (`--rerank`). Requires `graft-ml[train]`. |
-| `graft query <adapter.safetensors> "<query>"` | Run single-query or `--batch queries.json` inference against a compiled specialist (CUDA Graph on by default on CUDA; `--no-cuda-graph` to disable). |
-| `graft serve <adapters_dir> --port 8787` | Start the FastAPI multi-adapter hot-swap HTTP server (`/query`, `/query/batch`, `/swap`, `/adapters`, `/health`). |
-| `graft bench` | Reproduce compile speed, warm query latency, hot-swap cache timing, and causal wrong-adapter accuracy collapse locally. |
+| `graft compile [repo]` | Tier 1 adapter. `--device {auto,cuda,mps,cpu,numpy}`, `--max-classes 96`, `--no-fullsource`, `--examples spec.json` |
+| `graft compile [repo] --train` | Tier 1 + per-repo reranker (`--reranker-model 3b/7b`, `--train-queries 4500`). Legacy encoder fine-tune: `--train-encoder` |
+| `graft query <adapter> "<q>"` | Top-3 + confidence + ESCALATE. `--rerank`, `--reranker-model`, `--quant 4bit`, `--tta-perms 3`, `--batch file`, `--json` |
+| `graft doctor` | Environment, GPU / MPS, cache, recommended tier |
+| `graft serve <dir>` | HTTP server, many adapters on one encoder |
+| `graft scan [repo]` / `graft bench` | Repo stats / local speed and swap benchmark |
 
-Key `graft compile` flags: `--backbone {qwen3-embedding-0.6b,qwen3-embedding-4b,qwen3-embedding-8b,qwen3-0.6b,qwen3-4b,qwen3.5-9b}`, `--device {auto,cuda,mps,cpu,numpy}`, `--group-by {auto,file,subsystem}`, `--max-classes 64`, `--max-views-per-class 8192`, `--prior-tau 0.50`, `--knn-max-items 80000`, `--no-whitening`, `--no-knn`, `--no-lexical`, `--train`, `--epochs`, `--rerank`, `--json`.
-
----
+Environment: `GRAFT_CACHE_DIR` (default `~/.cache/graft`), `GRAFT_RERANKER_MODEL`, `GRAFT_RERANKER_PATH` (local
+adapter dir or `.tar.gz`), `GRAFT_RERANKER_URL`.
 
 ## Python API
 
 ```python
 from graft import AdapterRuntime, compile_repo
 
-# Compile a repository into a self-contained .safetensors specialist (zero backprop)
-manifest = compile_repo(".", out_path="./repo.graft.safetensors", device="auto")
-print(f"Compiled {manifest['files_scanned']} files in {manifest['compile_ms']:.1f} ms ({manifest['file_mb']:.2f} MB)")
+res = compile_repo(".", "repo.graft.safetensors", device="auto")
+print(res.num_classes, f"{res.file_mb:.1f} MB", f"{res.total_ms / 1000:.1f} s")
 
-# Load and query with CUDA Graph acceleration (or MPS / CPU)
 rt = AdapterRuntime(device="auto")
-rt.load_adapter("./repo.graft.safetensors", adapter_id="repo")
-result = rt.query("Where is authentication middleware implemented?", top_k=5)
-print(result.predicted_label, f"conf={result.confidence:.3f}", f"latency={result.latency_ms:.2f}ms")
+rt.load_adapter(res.adapter_path, adapter_id="repo")
+r = rt.query("Where is the request timeout configured?", adapter_id="repo", rerank=False)
+print(r.verdict, round(r.confidence, 3), "escalate" if r.escalate else "")
 ```
 
 ## License
 
-MIT © 2026 Exowatt AI Lab / Couplet Physical AI. See [LICENSE](LICENSE).
+MIT © 2026 Exowatt AI Lab / Couplet Physical AI. The reranker LoRA weights are MIT; the Qwen base models keep
+their own licenses. See [LICENSE](LICENSE).

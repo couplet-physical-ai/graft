@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "graft-ml"
-version = "0.1.1"
+version = "0.1.2"
 description = "Compile any codebase into a 3.5 MB neural specialist in milliseconds. Zero backprop, sub-4ms inference, 91% fewer frontier tokens."
 readme = "README.md"
 license = "MIT"

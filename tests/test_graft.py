@@ -351,8 +351,9 @@ def test_whitening_knn_and_prior_debiasing_and_c_scanner(tmp_path: Path):
         store_knn_index=True,
     )
     manifest = json.loads(cr.manifest_path.read_text(encoding="utf-8"))
-    assert manifest["graft_version"] == "0.1.1"
+    assert manifest["graft_version"] == "0.1.2"
     assert manifest["has_knn_index"] is True
+    assert manifest["has_fullsource_index"] is True
     assert manifest["prior_tau"] == 0.50
 
     rt = AdapterRuntime(device="numpy")
@@ -431,3 +432,303 @@ def test_0_1_0_backward_compat_and_bm25_and_auto_subsystem(tmp_path: Path):
     assert rt_big.query("BetaRouterHandler_12", adapter_id="big").verdict == "src/beta"
     assert rt_big.query("gamma invariant failure code 19", adapter_id="big").verdict == "src/gamma"
 
+
+def test_fullsource_sliding_window_and_prefix_sibling_roundtrip(tmp_path: Path):
+    """Verify full-source 14-line sliding-window BM25 + 6-char prefix-sibling matching & safetensors roundtrip."""
+    from graft.fullsource import FullSourceWindowIndex
+
+    repo = tmp_path / "fs_repo"
+    (repo / "net").mkdir(parents=True)
+    (repo / "db").mkdir(parents=True)
+    (repo / "net" / "tls.c").write_text(
+        "#include <openssl/ssl.h>\n"
+        "static char *SSLerrmessage(int code) {\n"
+        "    /* decode OpenSSL handshake error buffer */\n"
+        "    return \"handshake alert\";\n"
+        "}\n"
+        "void SSLerrclear(void) {\n"
+        "    int x = 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (repo / "db" / "mvcc.c").write_text(
+        "/* Before version 8.3, HeapTupleHeaderData had separate fields for cmin */\n"
+        "int HeapTupleHeaderGetCmax(void *tup) {\n"
+        "    return 42;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+
+    idx = FullSourceWindowIndex.fit_from_files(
+        repo,
+        [("net/tls.c", 0), ("db/mvcc.c", 1)],
+        num_classes=2,
+        store_snippets=True,
+    )
+    assert len(idx.win_labels) >= 2
+    tensors = idx.to_tensors()
+    restored = FullSourceWindowIndex.from_tensors(tensors, num_classes=2)
+    assert restored is not None
+    # Query UNSEEN sibling identifiers `SSLerrfree` and `HeapTupleHeaderGetCmin`!
+    probs, hits = restored.score_batch(["SSLerrfree", "HeapTupleHeaderGetCmin"])
+    assert hits[0] > 0.5 and probs[0, 0] > probs[0, 1]
+    assert hits[1] > 0.5 and probs[1, 1] > probs[1, 0]
+
+    # Verify evidence retrieval respects `exclude_literal` (leave-one-out leakage prevention)
+    ev = restored.retrieve_evidence("SSLerrfree", [0, 1], exclude_literal="SSLerrfree")
+    assert any("SSLerrmessage" in s or "SSLerrclear" in s for s in ev[0]["siblings"])
+    assert ev[0]["snippets"]
+
+
+def test_adaptive_auto_partition_never_drops_files_on_many_dirs(tmp_path: Path):
+    """Verify adaptive recursive partitioning covers 100% of files cleanly even with 90 subdirectories."""
+    from graft.scanner import partition_auto_subsystems
+
+    repo = tmp_path / "huge_layout"
+    # 75 tiny plugin dirs under contrib/ + 3 large core dirs under src/backend/
+    for i in range(75):
+        d = repo / "contrib" / f"ext_{i:02d}"
+        d.mkdir(parents=True)
+        (d / f"ext_{i:02d}.c").write_text(f"void ExtFunc_{i:02d}(void) {{ }}\n", encoding="utf-8")
+    for sub in ("access", "executor", "optimizer", "parser"):
+        d = repo / "src" / "backend" / sub
+        d.mkdir(parents=True)
+        for j in range(15):
+            (d / f"{sub}_{j}.c").write_text(f"void Pg_{sub}_{j}(void) {{ }}\n", encoding="utf-8")
+    for top in ("tools", "scripts", "bin"):
+        d = repo / top
+        d.mkdir(parents=True)
+        for j in range(5):
+            (d / f"{top}_{j}.py").write_text(f"def run_{top}_{j}(): pass\n", encoding="utf-8")
+
+    scan = scan_repo(repo)
+    code_files = [f for f in scan.files if f.language not in ("json", "markdown", "yaml", "toml")]
+    grouped = partition_auto_subsystems(code_files, max_classes=32)
+    assert len(grouped) <= 32
+    # 100% file coverage — zero silently dropped files!
+    assert sum(len(v) for v in grouped.values()) == len(code_files)
+    # Plugin umbrella `contrib` stays collapsed instead of crowding out core backend subsystems
+    assert "contrib" in grouped
+    assert "src/backend/executor" in grouped
+
+
+def test_dirtree_partition_keeps_small_packages_and_splits_mega_dirs(tmp_path: Path):
+    """0.1.2 default partition: depth-2 dirs stay distinct (even 3-file packages), mega dirs split deeper,
+    tiny children go to `<parent>/other`, and no file is ever dropped even past `max_classes`."""
+    from graft.scanner import partition_auto_subsystems
+
+    repo = tmp_path / "cpy_like"
+    def mk(rel: str, n: int) -> None:
+        d = repo / rel
+        d.mkdir(parents=True, exist_ok=True)
+        for j in range(n):
+            (d / f"m{j}.py").write_text(f"def f_{rel.replace('/', '_')}_{j}():\n    return {j}\n", encoding="utf-8")
+    for pkg in ("json", "http", "email", "logging"):
+        mk(f"Lib/{pkg}", 3)
+    for sub in ("runtime", "io", "sync", "net"):
+        mk(f"core/src/{sub}", 40)
+    mk("core/src/tiny", 1)
+    mk("Lib/test", 120)
+    mk("Lib/test/deep", 30)
+    scan = scan_repo(repo)
+    code = [f for f in scan.files if f.language not in ("json", "markdown", "yaml", "toml")]
+    g = partition_auto_subsystems(code, max_classes=96)
+    assert sum(len(v) for v in g.values()) == len(code)
+    assert {"Lib/json", "Lib/http", "Lib/email", "Lib/logging"} <= set(g)
+    assert {"core/src/runtime", "core/src/io", "core/src/sync", "core/src/net", "core/src/other"} <= set(g)
+    assert "Lib/test" in g and "Lib/test/deep" not in g  # test umbrellas are never split
+    capped = partition_auto_subsystems(code, max_classes=4)
+    assert len(capped) <= 4 and sum(len(v) for v in capped.values()) == len(code)
+
+
+def test_reranker_archive_download_checksum_and_extraction(tmp_path: Path):
+    """Verify reranker tarball extraction, SHA-256 verification, bad-checksum rejection, and path traversal block."""
+    import tarfile
+    from graft.reranker import ensure_general_reranker, sha256_file
+
+    src_ad = tmp_path / "src_adapter"
+    src_ad.mkdir()
+    (src_ad / "adapter_config.json").write_text(
+        json.dumps({"base_model_name_or_path": "Qwen/Qwen2.5-Coder-7B-Instruct", "r": 16}),
+        encoding="utf-8",
+    )
+    (src_ad / "adapter_model.safetensors").write_bytes(b"fake-safetensors-payload-12345")
+
+    tar_path = tmp_path / "graft-reranker-test.tar.gz"
+    with tarfile.open(tar_path, "w:gz") as tf:
+        tf.add(src_ad, arcname="adapter")
+    good_sha = sha256_file(tar_path)
+
+    cache_dir = tmp_path / "cache"
+    out_dir = ensure_general_reranker(adapter_path=tar_path, expected_sha256=good_sha, cache_dir=cache_dir)
+    assert (out_dir / "adapter_config.json").exists()
+    assert (out_dir / ".verified.json").exists()
+
+    # Bad checksum must raise ValueError
+    with pytest.raises(ValueError, match="SHA-256 checksum mismatch"):
+        ensure_general_reranker(adapter_path=tar_path, expected_sha256="0" * 64, cache_dir=cache_dir)
+
+    # Path traversal archive must be rejected
+    evil_tar = tmp_path / "evil.tar.gz"
+    with tarfile.open(evil_tar, "w:gz") as tf:
+        ti = tarfile.TarInfo(name="../escape.txt")
+        ti.size = 4
+        import io
+        tf.addfile(ti, io.BytesIO(b"evil"))
+    with pytest.raises(ValueError, match="Unsafe path"):
+        ensure_general_reranker(adapter_path=evil_tar, cache_dir=cache_dir)
+
+
+def test_cli_oneline_compile_escalate_flag_and_doctor(sample_repo: Path, tmp_path: Path, capsys):
+    """Verify 0.1.2 UX: one-line compile output, top-3 + ESCALATE threshold, and `graft doctor`."""
+    out_ad = tmp_path / "ux_demo.graft.safetensors"
+    assert cli_main(["compile", str(sample_repo), "-o", str(out_ad), "--device", "numpy"]) == 0
+    comp_lines = [ln for ln in capsys.readouterr().out.splitlines() if ln.strip()]
+    assert len(comp_lines) == 1
+    assert "tier1-zero-backprop" in comp_lines[0]
+    assert "MB" in comp_lines[0]
+
+    # Force escalation with high threshold 0.99
+    assert cli_main([
+        "query", str(out_ad), "ambiguous unrelated token xyzzy",
+        "--device", "numpy", "--escalate-threshold", "0.99", "--json",
+    ]) == 0
+    q_esc = json.loads(capsys.readouterr().out)
+    assert q_esc["escalate"] is True
+    assert len(q_esc["top_k"]) == 3
+
+    # Human output shows ESCALATE and top-3
+    assert cli_main([
+        "query", str(out_ad), "ambiguous unrelated token xyzzy",
+        "--device", "numpy", "--escalate-threshold", "0.99",
+    ]) == 0
+    q_txt = capsys.readouterr().out
+    assert "ESCALATE" in q_txt
+    assert "1." in q_txt and "2." in q_txt and "3." in q_txt
+
+    # `graft doctor --json` reports structured env + cache info cleanly on CPU
+    assert cli_main(["doctor", "--json"]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert doc["graft_version"] == "0.1.2"
+    assert "accelerators" in doc and "cache" in doc and "recommendation" in doc
+
+    # Explicit `--rerank` without torch/peft gives a clear error (exit code 2, not raw traceback)
+    rc = cli_main(["query", str(out_ad), "verify_jwt_signature", "--device", "numpy", "--rerank", "--reranker-path", str(tmp_path)])
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "Error:" in err
+
+
+
+
+def test_selfsup_extract_sample_and_redacted_mirror_has_zero_leaks(tmp_path: Path):
+    """Self-supervised per-repo queries are unique-class literals and the mirror strips every one of them."""
+    from graft.selfsup import count_leaks, extract_queries, redacted_mirror, sample_balanced
+
+    repo = tmp_path / "ss_repo"
+    (repo / "net").mkdir(parents=True)
+    (repo / "db").mkdir(parents=True)
+    (repo / "net" / "tls.go").write_text(
+        "package net\n"
+        "// HandshakeStateMachine drives the client handshake state transitions\n"
+        "func negotiateCipherSuite(a int) error {\n"
+        "    return fmt.Errorf(\"unsupported cipher suite in server hello\")\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    (repo / "db" / "wal.py").write_text(
+        "def flush_wal_segment(seg):\n"
+        "    \"\"\"Flush the write-ahead log segment to durable storage now.\"\"\"\n"
+        "    raise ValueError(\"write-ahead log segment checksum mismatch\")\n",
+        encoding="utf-8",
+    )
+    files_by_cls = {0: ["net/tls.go"], 1: ["db/wal.py"]}
+    items = extract_queries(repo, files_by_cls)
+    raws = {it["raw"]: it for it in items}
+    assert "negotiateCipherSuite" in raws and raws["negotiateCipherSuite"]["cls"] == 0
+    assert "flush_wal_segment" in raws and raws["flush_wal_segment"]["cls"] == 1
+    assert "unsupported cipher suite in server hello" in raws
+    assert any(it["kind"] == "comment" for it in items)
+    picked = sample_balanced(items, 6, seed=0)
+    assert 1 <= len(picked) <= 6
+
+    lits = [it["raw"] for it in items]
+    all_files = ["net/tls.go", "db/wal.py"]
+    assert count_leaks(repo, all_files, lits) == len(lits)
+    mirror = redacted_mirror(repo, all_files, lits, tmp_path / "mirror")
+    assert count_leaks(mirror, all_files, lits) == 0
+    # Non-query code survives redaction
+    assert "package net" in (mirror / "net" / "tls.go").read_text(encoding="utf-8")
+
+
+def test_build_rerank_inputs_forced_gold_and_leave_one_out(sample_repo: Path, tmp_path: Path):
+    """Shared train/inference prompt builder: top-K candidates, gold injection and literal exclusion."""
+    import numpy as np
+    from graft.runtime import build_rerank_inputs
+
+    out = tmp_path / "rr_inputs.graft.safetensors"
+    cr = compile_repo(sample_repo, out, device="numpy")
+    rt = AdapterRuntime(device="numpy")
+    ad = rt.load_adapter(cr.adapter_path, adapter_id="rri")
+    texts = ["verify_jwt_signature", "settle invoice payout"]
+    probs, sims = rt._stage1_hybrid(ad, ad, texts)
+    C = len(ad.classes)
+    assert probs.shape == (2, C)
+    worst = int(np.argmin(probs[0]))
+    cands, evs = build_rerank_inputs(ad, texts, probs, sims, exclude_literals=texts, forced_gold=[worst, None])
+    assert len(cands) == 2 and len(cands[0]) == min(10, C)
+    assert worst in cands[0]
+    for c in cands[0]:
+        assert c in evs[0]
+        assert "verify_jwt_signature" not in evs[0][c]
+
+
+def test_cli_compile_train_without_gpu_gives_clear_error(sample_repo: Path, tmp_path: Path, capsys):
+    """`graft compile --train` on a machine without CUDA exits 2 with an actionable message (no traceback)."""
+    try:
+        import torch  # type: ignore
+
+        if torch.cuda.is_available():
+            pytest.skip("CUDA present")
+    except ImportError:
+        pass
+    rc = cli_main(["compile", str(sample_repo), "-o", str(tmp_path / "t.graft.safetensors"), "--train"])
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "needs a CUDA GPU" in err
+
+
+def test_general_reranker_download_path_verifies_sha_and_caches(tmp_path: Path, monkeypatch):
+    """First-use download (here via a file:// URL) is SHA-256 verified, cached per variant, and reused."""
+    import tarfile
+
+    import graft.reranker as rr
+
+    src = tmp_path / "adapter"
+    src.mkdir()
+    (src / "adapter_config.json").write_text(json.dumps({"base_model_name_or_path": "Qwen/Qwen2.5-Coder-3B-Instruct"}), encoding="utf-8")
+    (src / "adapter_model.safetensors").write_bytes(b"x" * 64)
+    tar_path = tmp_path / "graft-reranker-3b-v0.1.2.tar.gz"
+    with tarfile.open(tar_path, "w:gz") as tf:
+        tf.add(src, arcname="adapter")
+    sha = rr.sha256_file(tar_path)
+    monkeypatch.setitem(rr.RERANKER_VARIANTS, "3b", {**rr.RERANKER_VARIANTS["3b"], "sha256": sha, "size": tar_path.stat().st_size})
+    monkeypatch.setenv("GRAFT_RERANKER_URL", tar_path.as_uri())
+    monkeypatch.delenv("GRAFT_RERANKER_PATH", raising=False)
+    cache = tmp_path / "cache"
+    d1 = rr.ensure_general_reranker(cache_dir=cache, variant="3b")
+    assert d1.name == "general-3b-v0.1.2"
+    assert json.loads((d1 / ".verified.json").read_text())["sha256"] == sha
+    # Cached: no download needed even if the URL disappears
+    monkeypatch.setenv("GRAFT_RERANKER_URL", (tmp_path / "missing.tar.gz").as_uri())
+    assert rr.ensure_general_reranker(cache_dir=cache, variant="3b") == d1
+    # Wrong pinned checksum on a fresh cache is rejected
+    monkeypatch.setenv("GRAFT_RERANKER_URL", tar_path.as_uri())
+    monkeypatch.setitem(rr.RERANKER_VARIANTS, "3b", {**rr.RERANKER_VARIANTS["3b"], "sha256": "f" * 64})
+    with pytest.raises(ValueError, match="SHA-256 checksum mismatch"):
+        rr.ensure_general_reranker(cache_dir=tmp_path / "cache2", variant="3b")
+    with pytest.raises(ValueError, match="Unknown reranker model"):
+        rr.resolve_reranker_variant("13b")
+    # Shipped defaults pin a real checksum for both variants
+    for v in ("3b", "7b"):
+        assert len(rr.RERANKER_VARIANTS[v]["sha256"]) == 64

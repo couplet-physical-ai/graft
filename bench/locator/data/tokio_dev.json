@@ -1,0 +1,1802 @@
+[
+  {
+    "kind": "function",
+    "raw": "rt_multi_spawn_many_remote_busy1",
+    "label": "benches",
+    "source_file": "benches/rt_multi_threaded.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "dump_or_quit",
+    "label": "examples",
+    "source_file": "examples/dump.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_knobs",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "map_while",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_ext.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "build_with_handle",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "either_is_stream",
+    "label": "tokio-util/src",
+    "source_file": "tokio-util/src/either.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "set_backpressure_boundary",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "poll_acquire_many",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/poll_semaphore.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "find_worker_by_idx",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/spawn_pinned.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "create_new_key",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "symlink_file",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/symlink_file.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "remaining_mut",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/read_buf.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "compare_exchange_weak",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/atomic_u64_as_mutex.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "peer_addr",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/udp.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "get_kill_on_drop",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "lock_sharded_wheel",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/time/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "raise_event",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/windows/sys.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "try_reserve_owned",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/mpsc/bounded.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "owned_is_empty",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "at_capacity",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/error.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "lock_shard",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/sharded_list.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "copy_chunk_to_mem",
+    "label": "benches",
+    "source_file": "benches/copy.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "windows_main",
+    "label": "examples",
+    "source_file": "examples/named-pipe-multi-client.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_string",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "filter",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_ext.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "maybe_wakeup_reader",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "num_skip",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/length_delimited.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "send_item",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/mpsc.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "get_by_id",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "peek_entry_slot",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/wheel/level.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "create_new",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/file.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "writer",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/join.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "fetch_add",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/atomic_u64_as_mutex.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "join_multicast_v6",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/udp.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "is_pidfd_available",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/unix/pidfd_reaper.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "can_transition_to_parked",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/worker.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "event_requires_infinite_sleep_in_handler",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/windows/sys.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "recv_ref",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "wakes_to_local_queue",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "reset_inner",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/sleep.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "from_bytes",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/rand/rt_unstable.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "uncontented_bounded",
+    "label": "benches",
+    "source_file": "benches/sync_mpsc.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "write_fmt",
+    "label": "examples",
+    "source_file": "examples/tinyhttp.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "clean_pattern",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/select.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "iter_mut",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_map.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "write_error",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "encoder_pin_mut",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed_write.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "child_token",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/cancellation_token.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "remove_by_id",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "index_mut",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "read_with_buffer_larger_than_max",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/file/tests.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "to_mio",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/interest.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "compare_exchange",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/atomic_u64_as_mutex.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "keepalive",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/tcp/socket.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "creation_flags",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "incr_steal_count",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/batch.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "storage",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/registry.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "new_receiver",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "spawn_named_inner",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "pause",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/clock.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "replace_seed",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/rand/rt.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "contention_unbounded_recv_many",
+    "label": "benches",
+    "source_file": "benches/sync_mpsc.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "respond",
+    "label": "examples",
+    "source_file": "examples/tinyhttp.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "declare_output_enum",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/select.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "poll_next_many",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_map.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "waker_ref_count",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/task.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "map_codec",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "take_state",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/mpsc.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "notify_now",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/task_tracker.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "insert_idx",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "set_len",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/file.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "apply_read_buf",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/util/vec_with_initialized.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "first_pipe_instance",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/windows/named_pipe.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "process_group",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "inc_num_notify_remote",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/counters.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "signal_with_handle",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/unix.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "sender_strong_count",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "task_pop_front",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "sub_assign",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/instant.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "downcast_ref_sync",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/sync_wrapper.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "rt_multi_spawn_many_remote_busy2",
+    "label": "benches",
+    "source_file": "benches/rt_multi_threaded.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "set_unhandled_panic",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "timeout_repeating",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_ext.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "is_task_ctx",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "encoder_mut",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed_write.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "clone_inner",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/poll_semaphore.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "contains_task",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "peek_entry",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/wheel/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "incomplete_partial_read_followed_by_write",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/file/tests.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "read_u128_le",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/util/async_read_ext.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "bind_addr",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/udp.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "into_owned_handle",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "clock",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/driver.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "record_event",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/registry.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "with_task",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/oneshot.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "sync_scope",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/task_local.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "checked_sub",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/instant.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "check_socket_for_blocking",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/blocking_check.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "contention_bounded_full_recv_many",
+    "label": "benches",
+    "source_file": "benches/sync_mpsc.rs"
+  },
+  {
+    "kind": "function",
+    "raw": "clean_pattern_macro",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/select.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "set {key} = `{value}`, previous: {previous:?}",
+    "label": "examples",
+    "source_file": "examples/tinydb.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "third.stdin into Stdio",
+    "label": "tests-integration",
+    "source_file": "tests-integration/tests/process_stdio.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "No such runtime flavor `{s}`. The runtime flavors are `current_thread` and `multi_thread`.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected `Some`, got `None`",
+    "label": "tokio-stream/tests",
+    "source_file": "tokio-stream/tests/stream_stream_map.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "There is still data left to read.",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "There must be more than one worker",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/spawn_pinned.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expect={data:?}; actual={src:?}",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/length_delimited.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "should not be canceled",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/windows.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "{n} (n) must be at least as large as {p} (p)",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/histogram/h2_histogram.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "channel lagged by {amt}",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Local tasks can only be spawned on a LocalRuntime from the thread the runtime was created on",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected recv; got = {:?}",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/sync_broadcast.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to parse http request: {e:?}",
+    "label": "examples",
+    "source_file": "examples/tinyhttp.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "first.stdout into Stdio",
+    "label": "tests-integration",
+    "source_file": "tests-integration/tests/process_stdio.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "No such unhandled panic behavior `{s}`. The unhandled panic behaviors are `ignore` and `shutdown_runtime`.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "assertion failed: Err({:?})",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/macros.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "task should have completed successfully",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/task_join_map.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "stdout is not captured",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "inconsistent park state; actual = {}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/park.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected empty broadcast channel",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot enter a task-local scope during or after destruction of the underlying thread-local",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/task_local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "channel IS empty before value is sent",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/sync_oneshot.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to read data from socket",
+    "label": "examples",
+    "source_file": "examples/echo.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to read line",
+    "label": "tests-integration",
+    "source_file": "tests-integration/tests/process_stdio.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "This panic will shutdown the runtime.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/lib.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error not received",
+    "label": "tokio-test",
+    "source_file": "tokio-test/tests/io.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "run tokio-util tests with `--features full`",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/_require_full.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "child process encountered an error",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "First bucket doesn't start at 0",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/histogram/h2_histogram.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "try_acquire should succeed",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/loom_semaphore_batch.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unhandled Panic behavior modified after starting LocalSet",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to create signal2",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/signal_notify_both.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "{username} has joined the chat",
+    "label": "examples",
+    "source_file": "examples/chat.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Failed building the Runtime",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected WouldBlock",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "{line:?}.len() <= {MAX_LENGTH:?}",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/codecs.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "child did not have a handle to stdin",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Bucket size is not a power of 2",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/histogram/h2_histogram.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "thread 2 write should not panic",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/loom_rwlock.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "`spawn_local` called from outside of a `task::LocalSet` or LocalRuntime",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "blocking task panicked",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/task_blocking.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected macro input",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/select.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ready; value = {:?}",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/macros.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "line 22222222222222",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/codecs.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to await tr",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "OS can't spawn worker thread: {e}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/blocking/pool.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "try_acquire should succeed; semaphore uncontended",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/loom_semaphore_batch.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot create LocalSet during thread shutdown",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "yield_defers_until_park is failing consistently",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/rt_common.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "`flavor` set multiple times.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "test panic was not masked",
+    "label": "tokio-test",
+    "source_file": "tokio-test/tests/stream_mock.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Resource errored out",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/framed_stream.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to convert to Stdio",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Bucket ranges are not contiguous",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/histogram/h2_histogram.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "thread 1 write should not panic",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/loom_rwlock.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot enter a task-local scope while the task-local storage is borrowed",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/task_local.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ignored try_exists error after rename",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/fs_rename.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "`crate` set multiple times.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Task was not ready!",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/task.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected write; {src:?}",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/framed_write.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "pidfd is ready to read, the process should have exited",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/unix/pidfd_reaper.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expect = {}; actual = {}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/tests/queue.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "broadcast channel capacity cannot be zero",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to register second duplicate signal",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/signal_drop_signal.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Failed to parse value of `{field}` as path.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "chunk 1;--;chunk 2;--;",
+    "label": "tokio-util/tests",
+    "source_file": "tokio-util/tests/codecs.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to spawn echo",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Max blocking threads cannot be set to 0",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/builder.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "mpsc bounded channel requires buffer > 0",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/mpsc/bounded.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Format-args payload: {value}",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/task_abort.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "`worker_threads` may not be 0.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "child did not have a handle to stdout",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Panicking in Output",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/tests/task_combinations.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "there is at least one receiver",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/barrier.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "worker did not move to new thread",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/rt_unstable_metrics.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "precision must be <= {MAX_PRECISION}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/histogram/h2_histogram.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "uncontended try_acquire succeeds",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/semaphore_batch.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Tasks exited unexpectedly",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/io_async_fd.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "inconsistent park_timeout state: {}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/park.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unable to send integer",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/mpsc/unbounded.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "timed out (probably hanging)",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/task_blocking.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Only current_thread is supported when building a local runtime",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/builder.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "broadcast::Receiver",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/broadcast.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Reunite should succeed",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/tcp_into_split.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "task::Notified({:p})",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/task/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "thread 3 read should not panic",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/tests/loom_rwlock.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unexpected readable state",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/io_async_fd.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected error when polling the I/O driver: {e:?}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/io/driver.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "operation would block",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/mutex.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Actor task has been killed",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/sync_mpsc_weak.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected `MultiThread::Context`",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/mod.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "This doesn't happen",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/oneshot.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "advance past the end of the slice vector",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/support/io_vec.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "task dump not implemented for this runtime flavor",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/handle.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "called after complete",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/oneshot.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to register signal",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/signal_drop_signal.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "inconsistent state in unpark; actual = {}",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/park.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "no permits available",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/batch_semaphore.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "received SIGINFO signal in time",
+    "label": "tokio/tests",
+    "source_file": "tokio/tests/signal_info.rs"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "`JoinError` reason is not a panic.",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/task/error.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Intentionally single threaded to measure delays in propagating wakes",
+    "label": "benches",
+    "source_file": "benches/signal.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Open a TCP stream to the socket address.",
+    "label": "examples",
+    "source_file": "examples/hello_world.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The default test runtime is single-threaded. Each test gets a",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Initialize a new, thread-local, fast random number generator.",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Using a helper function to enable use of question mark operator.",
+    "label": "tokio-stream/src/stream_ext",
+    "source_file": "tokio-stream/src/stream_ext/timeout.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This stream will start by yielding the current value when the `WatchStream` is polled,",
+    "label": "tokio-stream/src/wrappers",
+    "source_file": "tokio-stream/src/wrappers/watch.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sequence a `read` operation that produces an error.",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Either::Left(some_async_function())",
+    "label": "tokio-util/src",
+    "source_file": "tokio-util/src/either.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a `LinesCodec` with a maximum line length limit.",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/lines_codec.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "An adapter that lets you inspect the data that's being read.",
+    "label": "tokio-util/src/io",
+    "source_file": "tokio-util/src/io/inspect.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The socket address type of this listener.",
+    "label": "tokio-util/src/net",
+    "source_file": "tokio-util/src/net/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Handle deferred closing if `close` was called between `poll_reserve` and `send_item`.",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/mpsc.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Associate the key's hash with this task's ID, for looking up tasks by ID.",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Insert the value in the store",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Care should be taken to not tamper with the underlying stream of data",
+    "label": "tokio-util/src/udp",
+    "source_file": "tokio-util/src/udp/frame.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Safety: `0` is always initialized.",
+    "label": "tokio-util/src/util",
+    "source_file": "tokio-util/src/util/maybe_dangling.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Test that pointer width is compatible. This asserts that e.g. usize is at",
+    "label": "tokio/src",
+    "source_file": "tokio/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Windows-specific extensions to general I/O primitives.",
+    "label": "tokio/src/doc",
+    "source_file": "tokio/src/doc/os.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This function currently corresponds to the `stat` function on Unix and the",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/metadata.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "A future that may have completed.",
+    "label": "tokio/src/future",
+    "source_file": "tokio/src/future/maybe_done.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This method returns the total number of bytes read. If you cancel",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/util/async_buf_read_ext.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Creates a new barrier that can block a given number of threads.",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/barrier.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The future has been disabled.",
+    "label": "tokio/src/macros",
+    "source_file": "tokio/src/macros/select.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Tries to read data from the stream into the provided buffer, advancing the",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/tcp/split.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "An interface for killing a running process.",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/kill.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "If the core is currently idle, then there is nothing to steal.",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/multi_thread_alt/worker.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Turn the signal delivery on once we are ready for it",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/unix.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Note that on multiple calls to poll, only the `Waker` from the `Context` passed",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/oneshot.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns `None` if there are no completed tasks, or if the set is empty.",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/join_set.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the time when we were scheduled to tick",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/interval.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "With the current API we strictly speaking don't even need `T: Sync`, but we",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/idle_notified_set.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "How likely you are to have to wait for previously written data to be flushed",
+    "label": "benches",
+    "source_file": "benches/copy.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "A client has connected, let's let everyone know.",
+    "label": "examples",
+    "source_file": "examples/chat.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Statements, with terminating `;`.",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/entry.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The returned stream is immediately ready and returns `None`. Use",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/empty.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Peek at the next item in the stream.",
+    "label": "tokio-stream/src/stream_ext",
+    "source_file": "tokio-stream/src/stream_ext/peekable.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create a new `SplitStream`.",
+    "label": "tokio-stream/src/wrappers",
+    "source_file": "tokio-stream/src/wrappers/split.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sequence a `write` operation error.",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This is because although the output types for both futures is the same, the exact future",
+    "label": "tokio-util/src",
+    "source_file": "tokio-util/src/either.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "We're already at an EOF, and since we've reached this path",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed_impl.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Use e.g. `SyncIoBridge::new(Box::pin(src))`.",
+    "label": "tokio-util/src/io",
+    "source_file": "tokio-util/src/io/sync_bridge.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Remove the node from the tree",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/cancellation_token/tree_node.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Differs from `spawn_pinned` only in that you can choose a specific worker thread",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/spawn_pinned.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Creates a new, empty, `DelayQueue`.",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Raw UDP sockets work with datagrams, but higher-level code usually wants to",
+    "label": "tokio-util/src/udp",
+    "source_file": "tokio-util/src/udp/frame.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Always fail if rt is not enabled.",
+    "label": "tokio/src",
+    "source_file": "tokio/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Creates a new file symbolic link on the filesystem.",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/symlink_file.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The async block is necessary to trigger the miri failure.",
+    "label": "tokio/src/future",
+    "source_file": "tokio/src/future/maybe_done.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Reads an unsigned 64-bit integer in little-endian order from the",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/util/async_read_ext.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Blocks the current thread until all threads have rendezvoused here for",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/barrier.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "To make this work requires pinning:",
+    "label": "tokio/src/macros",
+    "source_file": "tokio/src/macros/pin.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Receives data from the socket.",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/unix/datagram/socket.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sets the child process's user ID. This translates to a",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Used to ensure we always place the `Core` value back into its slot in",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/scheduler/current_thread/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This function will create a new stream which binds to the default reactor.",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/unix.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This is equivalent to a spin lock, so use a spin hint.",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/task/atomic_waker.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns `Poll::Ready` if the current task has budget to consume, and `Poll::Pending` otherwise.",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/coop/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create a new `Timeout` set to expire in 10 milliseconds.",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/timeout.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Get the value inside this cell, initializing it using the provided",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/once_cell.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "A reader that limits the maximum chunk it'll give you back",
+    "label": "benches",
+    "source_file": "benches/copy.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Receive half of the message channel.",
+    "label": "examples",
+    "source_file": "examples/chat.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Awaiting on other futures from the function provided here will not",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Clears the map, removing all key-stream pairs. Keeps the allocated",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Intermediate type used during collection process",
+    "label": "tokio-stream/src/stream_ext",
+    "source_file": "tokio-stream/src/stream_ext/collect.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create a new `CtrlBreakStream`.",
+    "label": "tokio-stream/src/wrappers",
+    "source_file": "tokio-stream/src/wrappers/signal_windows.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The next operation in the mock's script will be to expect a `read` call",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/io.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Combines two different futures, streams, or sinks having the same associated types into a single type.",
+    "label": "tokio-util/src",
+    "source_file": "tokio-util/src/either.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This private field allows us to add additional fields in the future in a",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/framed.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Read data from an `AsyncRead` into an `Arc`.",
+    "label": "tokio-util/src/io",
+    "source_file": "tokio-util/src/io/read_arc.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Replace the future currently stored in this box.",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/reusable_box.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "All of the tasks must have the same return type `V`.",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The saturating is fine because `u64::MAX` milliseconds are still many",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a reference to the underlying I/O stream wrapped by `Framed`.",
+    "label": "tokio-util/src/udp",
+    "source_file": "tokio-util/src/udp/frame.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Due to the `Stream` trait's inclusion in `std` landing later than Tokio's 1.0",
+    "label": "tokio/src",
+    "source_file": "tokio/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sets the option for truncating a previous file.",
+    "label": "tokio/src/fs",
+    "source_file": "tokio/src/fs/open_options.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "A not-yet-completed future.",
+    "label": "tokio/src/future",
+    "source_file": "tokio/src/future/maybe_done.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Wraps a writer and buffers its output.",
+    "label": "tokio/src/io",
+    "source_file": "tokio/src/io/util/buf_writer.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Once `cfg_target_has_atomic` feature is stable, we can replace it with",
+    "label": "tokio/src/loom",
+    "source_file": "tokio/src/loom/std/atomic_u64.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Future skipped, one less future to skip in the next iteration",
+    "label": "tokio/src/macros",
+    "source_file": "tokio/src/macros/join.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The caller is responsible for ensuring that the listener is in",
+    "label": "tokio/src/net",
+    "source_file": "tokio/src/net/tcp/listener.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This method may fail if an error is encountered when setting the pipe to",
+    "label": "tokio/src/process",
+    "source_file": "tokio/src/process/mod.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns the number of tasks currently scheduled in the blocking",
+    "label": "tokio/src/runtime",
+    "source_file": "tokio/src/runtime/metrics/runtime.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "So for async systems, the easiest solution is to simply never return from",
+    "label": "tokio/src/signal",
+    "source_file": "tokio/src/signal/windows/sys.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "If and only if the closure `f` panics. In that case, no resource owned",
+    "label": "tokio/src/sync",
+    "source_file": "tokio/src/sync/watch.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This type should not be Send.",
+    "label": "tokio/src/task",
+    "source_file": "tokio/src/task/local.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Increments the saved `Instant::now()` value by `duration`. Subsequent",
+    "label": "tokio/src/time",
+    "source_file": "tokio/src/time/clock.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The LinkedList is not cleared on panic, so we use a bomb to clear it.",
+    "label": "tokio/src/util",
+    "source_file": "tokio/src/util/idle_notified_set.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "There is a limited buffer, which is fully drained on the next write after",
+    "label": "benches",
+    "source_file": "benches/copy.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a struct, which when formatted, renders an appropriate `Date`",
+    "label": "examples",
+    "source_file": "examples/tinyhttp.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Note that the async function marked with this macro does not run as a",
+    "label": "tokio-macros",
+    "source_file": "tokio-macros/src/lib.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns an iterator visiting all keys in arbitrary order.",
+    "label": "tokio-stream/src",
+    "source_file": "tokio-stream/src/stream_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Take a maximum of 32 items from the stream before yielding.",
+    "label": "tokio-stream/src/stream_ext",
+    "source_file": "tokio-stream/src/stream_ext/all.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create a new `LinesStream`.",
+    "label": "tokio-stream/src/wrappers",
+    "source_file": "tokio-stream/src/wrappers/lines.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Queue an item to be returned by the stream",
+    "label": "tokio-test",
+    "source_file": "tokio-test/src/stream_mock.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Wraps `self` with a compatibility layer that implements",
+    "label": "tokio-util/src",
+    "source_file": "tokio-util/src/compat.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "The default setting is big endian.",
+    "label": "tokio-util/src/codec",
+    "source_file": "tokio-util/src/codec/length_delimited.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "When hashing data, using `SyncIoBridge` can lead to suboptimal performance and",
+    "label": "tokio-util/src/io",
+    "source_file": "tokio-util/src/io/sync_bridge.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This will wake up all tasks which are waiting for cancellation.",
+    "label": "tokio-util/src/sync",
+    "source_file": "tokio-util/src/sync/cancellation_token.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "Remove the entry for that hash.",
+    "label": "tokio-util/src/task",
+    "source_file": "tokio-util/src/task/join_map.rs"
+  },
+  {
+    "kind": "comment",
+    "raw": "This function panics if `when` is too far in the future or if `key` is",
+    "label": "tokio-util/src/time",
+    "source_file": "tokio-util/src/time/delay_queue.rs"
+  }
+]

@@ -19,6 +19,7 @@ import numpy as np
 from safetensors.numpy import save_file
 
 from graft.chop import ChopSpec, get_chop_spec
+from graft.fullsource import FullSourceWindowIndex
 from graft.lexical import LexicalBM25Index
 
 
@@ -35,10 +36,13 @@ class TrainConfig:
     margin: float = 0.05
     seed: int = 42
     train_reranker: bool = False
-    reranker_model: str = "Qwen/Qwen3-Reranker-0.6B"
-    reranker_top_k: int = 8
-    reranker_max_train: int = 4000
+    reranker_model: str = "Qwen/Qwen2.5-Coder-7B-Instruct"
+    reranker_init_adapter: Optional[str] = None
+    reranker_top_k: int = 10
+    reranker_max_train: int = 2400
     reranker_epochs: int = 1
+    reranker_lr: float = 6e-5
+    reranker_quant: str = "none"
 
 
 def _resolve_torch_device(device: str) -> str:
@@ -112,8 +116,10 @@ def train_lora_specialist(
     config: Optional[TrainConfig] = None,
     class_meta: Optional[Dict[str, Dict[str, Any]]] = None,
     scan_stats: Optional[Dict[str, Any]] = None,
+    repo_root: Optional[Path] = None,
     prior_tau: float = 0.15,
     use_lexical: bool = True,
+    use_fullsource: bool = True,
 ) -> Dict[str, Any]:
     """Run Tier-2 dual-pool cosine-margin Menon Logit-Adjusted LoRA fine-tuning.
 
@@ -306,7 +312,27 @@ def train_lora_specialist(
         tensors.update(bm25.to_tensors())
         has_lexical = True
 
-    # Optional cross-encoder reranker LoRA training
+    has_fullsource = False
+    fullsource_windows = 0
+    fswin: Optional[FullSourceWindowIndex] = None
+    if use_fullsource and repo_root is not None and class_meta:
+        file_cls_pairs: List[Tuple[str, int]] = []
+        for c_idx, cname in enumerate(cls_list):
+            cm = class_meta.get(cname) or {}
+            flist = cm.get("files")
+            if isinstance(flist, list) and flist:
+                for rel in flist:
+                    file_cls_pairs.append((str(rel), c_idx))
+            elif (repo_root / cname).is_file():
+                file_cls_pairs.append((cname, c_idx))
+        if file_cls_pairs:
+            fswin = FullSourceWindowIndex.fit_from_files(repo_root, file_cls_pairs, C, store_snippets=True)
+            if len(fswin.win_labels) > 0:
+                tensors.update(fswin.to_tensors())
+                has_fullsource = True
+                fullsource_windows = int(len(fswin.win_labels))
+
+    # Optional per-repo listwise reranker fine-tuning (warm-started from the general reranker!)
     reranker_dir: Optional[Path] = None
     reranker_vram_mb = 0.0
     reranker_s = 0.0
@@ -315,15 +341,18 @@ def train_lora_specialist(
         del peft_m, base
         torch.cuda.empty_cache()
         reranker_dir = adapter_path.parent / f"{base_stem}.reranker"
-        reranker_vram_mb = _train_cross_encoder_reranker(
+        reranker_vram_mb = _train_listwise_repo_reranker(
             sup_texts=sup_texts,
             sup_labels=sup_labels,
             classes=cls_list,
             out_dir=reranker_dir,
             model_id=cfg.reranker_model,
+            init_adapter=cfg.reranker_init_adapter,
+            fswin=fswin,
             top_k=min(cfg.reranker_top_k, C),
             max_train=cfg.reranker_max_train,
             epochs=cfg.reranker_epochs,
+            lr=cfg.reranker_lr,
             seed=cfg.seed,
         )
         reranker_s = time.perf_counter() - t_rr
@@ -357,9 +386,15 @@ def train_lora_specialist(
     est_tokens = int(scan_stats.get("estimated_prompt_tokens", 962)) if scan_stats else 962
     ms_per_ksloc = (compile_ms / (total_sloc / 1000.0)) if total_sloc > 0 else None
 
+    compact_class_meta = {
+        k: {mk: mv for mk, mv in v.items() if mk != "files"}
+        for k, v in (class_meta or {}).items()
+    }
+
     manifest = {
-        "graft_version": "0.1.1",
+        "graft_version": "0.1.2",
         "adapter_kind": "lora_trained",
+        "tier": "tier2-lora+rerank" if reranker_dir else "tier2-lora",
         "name": name,
         "backbone": spec.alias,
         "model_id": spec.model_id,
@@ -373,14 +408,18 @@ def train_lora_specialist(
         "prior_tau": prior_tau,
         "has_lexical_index": has_lexical,
         "lexical_weight": 0.15 if has_lexical else 0.0,
+        "has_fullsource_index": has_fullsource,
+        "fullsource_windows": fullsource_windows,
+        "escalate_threshold": 0.50,
         "lora_adapter_dir": lora_dir.name,
         "reranker_dir": reranker_dir.name if reranker_dir else None,
         "reranker_model": cfg.reranker_model if reranker_dir else None,
+        "reranker_kind": "listwise" if reranker_dir else None,
         "reranker_top_k": min(cfg.reranker_top_k, C) if reranker_dir else 0,
         "peak_vram_mb": round(max(peak_vram_mb, reranker_vram_mb), 1),
         "reranker_train_s": round(reranker_s, 1),
         "classes": cls_list,
-        "class_meta": class_meta or {},
+        "class_meta": compact_class_meta,
         "num_support": N,
         "num_tensors": len(tensors),
         "total_params": int(sum(t.size for t in tensors.values())),
@@ -401,35 +440,38 @@ def train_lora_specialist(
     return manifest
 
 
-def _train_cross_encoder_reranker(
+def _train_listwise_repo_reranker(
     *,
     sup_texts: Sequence[str],
     sup_labels: np.ndarray,
     classes: Sequence[str],
     out_dir: Path,
     model_id: str,
+    init_adapter: Optional[str],
+    fswin: Optional[FullSourceWindowIndex],
     top_k: int,
     max_train: int,
     epochs: int,
+    lr: float,
     seed: int,
 ) -> float:
-    """Fine-tune a compact Qwen3-Reranker-0.6B LoRA cross-encoder with listwise InfoNCE."""
+    """Fine-tune a per-repo listwise A..J reranker starting from the general reranker (or fresh LoRA)."""
     import torch  # type: ignore
     import torch.nn.functional as F  # type: ignore
-    from peft import LoraConfig, get_peft_model  # type: ignore
+    from peft import LoraConfig, PeftModel, get_peft_model  # type: ignore
     from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
+    from graft.reranker import ensure_general_reranker, format_listwise_prompt
 
     rng = random.Random(seed + 17)
     C = len(classes)
-    K = min(max(2, top_k), C)
+    K = min(max(2, top_k), min(10, C))
 
-    # Build BM25 index to mine hard negative classes + per-class evidence snippets (zero leakage!)
     bm25 = LexicalBM25Index.fit(sup_texts, sup_labels, C, class_names=classes)
     by_cls: Dict[int, List[int]] = {}
     for i, c in enumerate(sup_labels):
         by_cls.setdefault(int(c), []).append(i)
 
-    # Sample balanced subset of queries across classes
+    # Sample balanced self-supervised queries across classes
     sel: List[int] = []
     per_c = max(1, max_train // max(1, C))
     for c in range(C):
@@ -440,75 +482,105 @@ def _train_cross_encoder_reranker(
     rng.shuffle(sel)
     sel = sel[:max_train]
 
-    prefix = (
-        '<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. '
-        'Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n'
-    )
-    suffix = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
-    instruct = "Determine whether this codebase module is the exact location of the query item."
+    q_sel = [sup_texts[i] for i in sel]
+    bm_probs, _ = bm25.score_batch(q_sel)
+    fs_probs = fswin.score_batch(q_sel)[0] if fswin is not None else None
 
-    # Build class evidence summaries (excluding the query itself)
-    bm_probs, _ = bm25.score_batch([sup_texts[i] for i in sel])
-    groups: List[List[str]] = []
-    labels: List[int] = []
-    for row_i, gidx in enumerate(sel):
-        true_c = int(sup_labels[gidx])
-        order = list(np.argsort(-bm_probs[row_i])[:K])
-        if true_c not in order:
-            order[-1] = true_c
-        rng.shuffle(order)
-        lbl = order.index(true_c)
-        qtxt = sup_texts[gidx]
-        gtexts = []
-        for c in order:
-            c_idxs = [j for j in by_cls.get(c, []) if j != gidx]
-            samp = rng.sample(c_idxs, min(3, len(c_idxs))) if c_idxs else []
-            ev = " ; ".join(sup_texts[j][:72] for j in samp)
-            doc = f"Module: {classes[c]}. Evidence: {ev}"
-            gtexts.append(f"{prefix}<Instruct>: {instruct}\n<Query>: {qtxt[:140]}\n<Document>: {doc}{suffix}")
-        groups.append(gtexts)
-        labels.append(lbl)
+    # Resolve general reranker as warm-start if available
+    warm_dir: Optional[Path] = None
+    try:
+        warm_dir = ensure_general_reranker(adapter_path=init_adapter)
+        cfg_f = warm_dir / "adapter_config.json"
+        if cfg_f.exists():
+            acfg = json.loads(cfg_f.read_text(encoding="utf-8"))
+            if acfg.get("base_model_name_or_path"):
+                model_id = str(acfg["base_model_name_or_path"])
+    except Exception:
+        warm_dir = None
 
     tok = AutoTokenizer.from_pretrained(model_id, padding_side="left")
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    yes_id = tok.encode("yes", add_special_tokens=False)[0]
-    no_id = tok.encode("no", add_special_tokens=False)[0]
+    letter_ids = [tok.encode(chr(ord("A") + j), add_special_tokens=False)[0] for j in range(10)]
+
+    # Build strict leave-one-out listwise packets
+    prompts: List[str] = []
+    labels: List[int] = []
+    ks: List[int] = []
+    for row_i, gidx in enumerate(sel):
+        true_c = int(sup_labels[gidx])
+        qtxt = sup_texts[gidx]
+        p_s1 = 0.50 * bm_probs[row_i].astype(np.float64) + (
+            0.50 * fs_probs[row_i].astype(np.float64) if fs_probs is not None else 0.50 * bm_probs[row_i].astype(np.float64)
+        )
+        cands = [int(c) for c in np.argsort(-p_s1)[:K]]
+        if true_c not in cands:
+            cands[-1] = true_c
+        rng.shuffle(cands)
+        lbl = cands.index(true_c)
+        fs_evs = (
+            fswin.retrieve_evidence(qtxt, cands, exclude_literal=qtxt, max_snippets=1, max_siblings=2)
+            if fswin is not None
+            else {}
+        )
+        ev_strs: List[str] = []
+        for c in cands:
+            parts: List[str] = []
+            fe = fs_evs.get(c, {})
+            if fe.get("siblings"):
+                parts.append("sib:" + ",".join(fe["siblings"][:2]))
+            if fe.get("snippets") and fe.get("win_score", 0.0) >= 2.5:
+                parts.append(f"src({fe['win_score']:.0f}){fe['snippets'][0][:130]}")
+            c_idxs = [j for j in by_cls.get(c, []) if j != gidx]
+            if c_idxs:
+                samp = rng.sample(c_idxs, min(2, len(c_idxs)))
+                for sj in samp:
+                    if qtxt.lower() not in sup_texts[sj].lower():
+                        parts.append(sup_texts[sj][:85])
+            ev_strs.append(" | ".join(parts) if parts else "(no close evidence)")
+        prompts.append(format_listwise_prompt(tok, qtxt, [classes[c] for c in cands], ev_strs))
+        labels.append(lbl)
+        ks.append(len(cands))
 
     base_lm = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16)
-    lora_cfg = LoraConfig(
-        r=16,
-        lora_alpha=32,
-        lora_dropout=0.05,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
-        bias="none",
-    )
-    model = get_peft_model(base_lm, lora_cfg).to("cuda")
-    w_yn = model.get_output_embeddings().weight[[yes_id, no_id]].detach()
+    base_lm.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    if warm_dir is not None and (warm_dir / "adapter_config.json").exists():
+        model = PeftModel.from_pretrained(base_lm, str(warm_dir), is_trainable=True).to("cuda")
+    else:
+        lora_cfg = LoraConfig(
+            r=32,
+            lora_alpha=64,
+            lora_dropout=0.05,
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+            bias="none",
+        )
+        model = get_peft_model(base_lm, lora_cfg).to("cuda")
+    w_letters = model.get_output_embeddings().weight[letter_ids].detach()
 
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=2.5e-4, weight_decay=0.01)
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=0.01)
     torch.cuda.reset_peak_memory_stats("cuda")
-    gpb = 2
-    grad_accum = 4
+    bs = 2
+    grad_accum = 8
     model.train()
     for _ in range(epochs):
-        perm = list(range(len(groups)))
+        perm = list(range(len(prompts)))
         rng.shuffle(perm)
         opt.zero_grad(set_to_none=True)
-        for step, s0 in enumerate(range(0, len(perm), gpb)):
-            b_idx = perm[s0 : s0 + gpb]
-            flat = [t for i in b_idx for t in groups[i]]
+        for step, s0 in enumerate(range(0, len(perm), bs)):
+            b_idx = perm[s0 : s0 + bs]
+            enc = tok([prompts[i] for i in b_idx], padding=True, truncation=True, max_length=1152, return_tensors="pt").to("cuda")
             yb = torch.tensor([labels[i] for i in b_idx], dtype=torch.long, device="cuda")
-            enc = tok(flat, padding=True, truncation=True, max_length=256, return_tensors="pt").to("cuda")
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 h_last = model.base_model.model.model(
                     input_ids=enc["input_ids"], attention_mask=enc["attention_mask"], use_cache=False
                 ).last_hidden_state[:, -1, :]
-                yn = h_last @ w_yn.T
-                sc = (yn[:, 0].float() - yn[:, 1].float()).view(len(b_idx), K)
-                loss = F.cross_entropy(sc, yb, label_smoothing=0.04) / grad_accum
+                logits = (h_last @ w_letters.to(h_last.device, dtype=h_last.dtype).T).float()
+                for ri, gi in enumerate(b_idx):
+                    if ks[gi] < 10:
+                        logits[ri, ks[gi]:] = -1e4
+                loss = F.cross_entropy(logits, yb, label_smoothing=0.04) / grad_accum
             loss.backward()
-            if (step + 1) % grad_accum == 0 or (s0 + gpb) >= len(perm):
+            if (step + 1) % grad_accum == 0 or (s0 + bs) >= len(perm):
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 opt.step()
                 opt.zero_grad(set_to_none=True)
@@ -516,12 +588,6 @@ def _train_cross_encoder_reranker(
     peak_mb = torch.cuda.max_memory_allocated("cuda") / (1024.0 * 1024.0)
     out_dir.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(str(out_dir))
-    # Persist compact per-class evidence cache for query-time reranking
-    ev_cache = {}
-    for c in range(C):
-        c_idxs = by_cls.get(c, [])
-        ev_cache[classes[c]] = [sup_texts[j][:80] for j in c_idxs[:8]]
-    (out_dir / "evidence.json").write_text(json.dumps(ev_cache) + "\n", encoding="utf-8")
     del model, base_lm
     torch.cuda.empty_cache()
     return peak_mb

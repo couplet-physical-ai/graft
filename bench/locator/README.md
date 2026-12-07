@@ -1,6 +1,17 @@
 # Graft Locator Benchmark (`bench/locator/`)
 
-Reproducible zero-leakage large-monorepo code localization benchmarks on **PostgreSQL `REL_18_6`** (~1.1M SLOC, 3,284 C/H files, 29 major subsystems / 218 fine directories) and **CPython `v3.13.3`** (~1.4M SLOC, 3,029 files, 45 subsystems).
+Reproducible zero-leakage code localization benchmarks on four held-out repos:
+
+| Repo | Tag / commit | Language | Frozen test | Labels |
+|---|---|---|---|---|
+| PostgreSQL | `REL_18_6` | C | `pg_test29.json` (300) + `pg_dev.json` (600 DEV) | 29 subsystems |
+| CPython | `v3.13.3` (`6280bb5`) | Python + C | `cpy_test.json` (300) | 45 subsystems |
+| Prometheus | `v3.2.1` (`804c49d`) | Go | `prom_test.json` (300, sha256 `e6ff8cd5…`) | 30 subsystems |
+| Tokio | `tokio-1.44.1` (`d413c9c`) | Rust | `tokio_test.json` (300, sha256 `2fa37609…`) | 38 subsystems |
+
+Prometheus and Tokio were added in 0.1.2: built up front, before any tuning, and never used for a decision.
+The general reranker was trained on 11 other repos (cargo, django, etcd, git, hugo, openssl, react, redis,
+ruff, scikit-learn, vite).
 
 ## Integrity Guarantees
 
@@ -23,6 +34,16 @@ pip install -e ".[cuda,train]"
 mkdir -p repos
 git clone --depth 1 --branch REL_18_6 https://github.com/postgres/postgres.git repos/postgres
 git clone --depth 1 --branch v3.13.3 https://github.com/python/cpython.git repos/cpython
+```
+
+### 2a. (0.1.2) Build the Prometheus / Tokio frozen sets and redacted copies of all four repos
+
+```bash
+git clone --depth 1 --branch v3.2.1 https://github.com/prometheus/prometheus.git repos/prometheus
+git clone --depth 1 --branch tokio-1.44.1 https://github.com/tokio-rs/tokio.git repos/tokio
+python bench/locator/scripts/build_multilang_eval.py --repos-dir repos \
+  --data-dir bench/locator/data --work-dir bench/locator/work
+# writes bench/locator/work/{postgres,cpython,prometheus,tokio}_redacted and redaction_audit.json (0 leaks)
 ```
 
 ### 2. Build zero-leakage redacted copies & training catalogs
@@ -51,6 +72,40 @@ python bench/locator/scripts/eval_cli.py \
   --data-dir bench/locator/data \
   --split all --train \
   --out bench/locator/work/cli_tier2.json
+```
+
+### 3b. (0.1.2) All tiers on all four repos
+
+```bash
+C="--work-dir bench/locator/work --data-dir bench/locator/data --out-dir out --device cuda"
+python bench/locator/scripts/eval_cli.py $C --repos pg_dev cpython prometheus tokio --out-json out/t1.json
+python bench/locator/scripts/eval_cli.py $C --repos pg_dev cpython prometheus tokio --reuse-adapters --rerank --out-json out/rr3b.json
+python bench/locator/scripts/eval_cli.py $C --repos pg_dev cpython prometheus tokio --reuse-adapters --rerank --reranker-model 7b --out-json out/rr7b.json
+python bench/locator/scripts/eval_cli.py $C --repos pg_dev cpython prometheus tokio --train --out-json out/t2.json
+# latency / VRAM per tier, escalation threshold (DEV only):
+python bench/locator/scripts/latency.py --adapter out/postgres_t1.graft.safetensors --queries bench/locator/data/pg_dev.json --device cuda --rerank
+python bench/locator/scripts/calibrate_escalate.py --preds out/postgres_t1_pg_dev_preds.json --items bench/locator/data/pg_dev.json
+```
+
+`eval_cli.py` reports two scores. *Frozen labels*: CLI modules are mapped to the benchmark labels (PostgreSQL and
+CPython by path prefix, as in earlier rounds; Prometheus and Tokio by the majority label of each module's
+files). *Native*: the gold answer is the CLI module that contains the query's source file. Because the CLI's
+automatic grouping can be coarser than a label set, the frozen-label score has a ceiling. With the shipped
+directory-tree grouping (`--max-classes 96`): PostgreSQL 100%, CPython 100%, Prometheus 100%, Tokio 98.67% (the first
+0.1.2 cut, adaptive <= 64 modules: 100 / 66.00 / 79.33 / 75.33; 0.1.1: 100 / 87.00 / 99.67 / 75.33, with 39 CPython
+queries in groups 0.1.1 drops).
+
+0.1.1 CPython raw-repo default: an earlier round measured 46.67 / 67.67; re-run on this harness it is 50.67 / 73.33.
+The gap was not chased (different run environment); both are reported.
+
+### 3b. (0.1.2) DEV splits for CPython / Prometheus / Tokio (granularity selection)
+
+```bash
+python bench/locator/scripts/build_dev_sets.py --repos-dir repos --data-dir bench/locator/data \
+  --work-dev-dir bench/locator/work_dev --cpy-train-items <cpy_train_items.json from the CPython catalog>
+# cpy_dev.json / prom_dev.json / tokio_dev.json (300 each, 0 raw overlap with TEST), dev_audit.json (0 leaks)
+python bench/locator/scripts/eval_cli.py --work-dir bench/locator/work --work-dev-dir bench/locator/work_dev \
+  --data-dir bench/locator/data --out-dir out_dev --repos pg_dev cpy_dev prom_dev tokio_dev --out-json out_dev/t1.json
 ```
 
 ### 4. Direct CLI invocations (manual inspection)

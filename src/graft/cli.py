@@ -84,7 +84,8 @@ def _compile_from_examples_file(args: argparse.Namespace) -> int:
         raise ValueError(f"No specialist specs found in {spec_path}")
 
     repo_scan = scan_repo(args.repo) if args.repo and Path(args.repo).is_dir() else None
-    use_train = bool(args.train or args.tier == 2 or args.rerank)
+    use_encoder = bool(getattr(args, "train_encoder", False) or args.tier == 2)
+    use_train = bool(args.train or use_encoder)
     compiler = (
         None
         if use_train
@@ -172,50 +173,92 @@ def cmd_compile(args: argparse.Namespace) -> int:
 
     repo_path = Path(args.repo).resolve()
     out_path = Path(args.out) if args.out else Path(f"./{repo_path.name}.graft.safetensors")
-    use_train = bool(args.train or args.tier == 2 or args.rerank)
-    res = compile_repo(
-        repo_path,
-        out_path,
-        backbone=args.backbone,
-        rank=args.rank,
-        max_classes=args.max_classes,
-        group_by=args.group_by,
-        subsystem_depth=args.subsystem_depth,
-        max_views_per_class=args.max_views_per_class,
-        device=args.device,
-        use_whitening=not args.no_whitening,
-        prior_tau=args.prior_tau,
-        store_knn_index=not args.no_knn,
-        knn_max_items=args.knn_max_items,
-        use_lexical=not args.no_lexical,
-        train=use_train,
-        train_epochs=args.epochs,
-        train_reranker=bool(args.rerank),
-    )
+    use_encoder = bool(getattr(args, "train_encoder", False) or args.tier == 2)
+    use_train = bool(args.train or use_encoder)
+    try:
+        res = compile_repo(
+            repo_path,
+            out_path,
+            backbone=args.backbone,
+            rank=args.rank,
+            max_classes=args.max_classes,
+            group_by=args.group_by,
+            subsystem_depth=args.subsystem_depth,
+            max_views_per_class=args.max_views_per_class,
+            device=args.device,
+            use_whitening=not args.no_whitening,
+            prior_tau=args.prior_tau,
+            store_knn_index=not args.no_knn,
+            knn_max_items=args.knn_max_items,
+            use_lexical=not args.no_lexical,
+            use_fullsource=not args.no_fullsource,
+            train=use_train,
+            train_epochs=args.epochs,
+            train_reranker=bool(args.rerank and use_encoder),
+            train_encoder=use_encoder,
+            reranker_path=getattr(args, "reranker_path", None),
+            reranker_model=getattr(args, "reranker_model", None),
+            train_queries=getattr(args, "train_queries", 4500),
+            log=(lambda m: print(_dim(m), file=sys.stderr)) if not args.json else None,
+        )
+    except (RuntimeError, FileNotFoundError, ImportError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(res.to_dict(), indent=2))
         return 0
 
-    ms_ksloc = f"{res.ms_per_ksloc:.1f} ms / kSLOC" if res.ms_per_ksloc is not None else "n/a"
-    mode_tag = (
-        f"LoRA ({args.epochs} ep) + reranker" if args.rerank
-        else (f"LoRA contrastive ({args.epochs} ep)" if use_train else "0 gradient steps · Tier-1 hybrid")
+    rr_info = {}
+    try:
+        rr_info = json.loads(res.manifest_path.read_text(encoding="utf-8")).get("repo_reranker") or {}
+    except Exception:
+        rr_info = {}
+    if use_encoder:
+        tier_label = f"tier2-lora-encoder ({args.epochs}ep)"
+    elif use_train:
+        tier_label = (
+            f"tier1 + repo reranker (val {rr_info.get('val_general_top1')}% -> {rr_info.get('val_repo_top1')}%)"
+            if rr_info.get("kept")
+            else f"tier1 + general reranker (repo fine-tune not better on val: {rr_info.get('val_repo_top1')}% vs {rr_info.get('val_general_top1')}%)"
+        )
+    else:
+        tier_label = "tier1-zero-backprop"
+    secs = res.total_ms / 1000.0
+    time_s = f"{secs:.1f}s" if secs >= 1.0 else f"{res.total_ms:.0f}ms"
+    # Clean one-line summary showing tier, size, time (plus optional --verbose details)
+    print(
+        f"{_sage('graft')} compiled {_bold(res.adapter_path.name)} · "
+        f"{_bold(tier_label)} · {_sage(f'{res.file_mb:.2f} MB')} · "
+        f"{_bold(time_s)} ({res.num_classes} modules · {res.files_scanned:,} files · {res.total_sloc:,} SLOC)"
     )
-    print(f"{_sage('graft')} {_bold('compile')} {_dim(str(repo_path))}")
-    print(f"  backbone         {res.backbone} ({res.layer_ratio}, rank={res.rank}, backend={res.backend})")
-    print(f"  codebase         {res.files_scanned:,} files · {_bold(f'{res.total_sloc:,} SLOC')}")
-    print(f"  compiled         {_sage(_fmt_bytes(res.file_bytes))} · {res.num_tensors} tensors · {mode_tag}")
-    print(f"  timing           {_bold(f'{res.compile_ms:.1f} ms')} compile ({_sage(ms_ksloc)}) · {res.scan_ms:.1f} ms scan")
-    print(f"  classes          {res.num_classes} repo modules ({res.num_support:,} support views)")
-    print(f"  artifact         {_bold(str(res.adapter_path))}")
-    print(f"  manifest         {_dim(str(res.manifest_path))}")
+    if getattr(args, "verbose", False):
+        ms_ksloc = f"{res.ms_per_ksloc:.1f} ms / kSLOC" if res.ms_per_ksloc is not None else "n/a"
+        print(f"  backbone         {res.backbone} ({res.layer_ratio}, rank={res.rank}, backend={res.backend})")
+        print(f"  timing           {res.compile_ms:.1f} ms compile ({ms_ksloc}) · {res.scan_ms:.1f} ms scan")
+        print(f"  support          {res.num_support:,} views · {res.num_tensors} tensors")
+        print(f"  artifact         {res.adapter_path}")
+        print(f"  manifest         {res.manifest_path}")
     return 0
 
 
 def cmd_query(args: argparse.Namespace) -> int:
     use_cg = False if args.no_cuda_graph else (True if args.cuda_graph else None)
-    rt = AdapterRuntime(device=args.device, use_cuda_graph=use_cg)
-    loaded = rt.load_adapter(args.adapter)
+    try:
+        rt = AdapterRuntime(device=args.device, use_cuda_graph=use_cg)
+        loaded = rt.load_adapter(args.adapter)
+    except RuntimeError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    rr_kwargs = dict(
+        rerank=bool(args.rerank),
+        reranker_path=args.reranker_path,
+        quant=args.quant,
+        tta_perms=args.tta_perms,
+        escalate_threshold=args.escalate_threshold,
+        reranker_model=args.reranker_model,
+    )
+
     if args.batch:
         raw_in = Path(args.batch).read_text(encoding="utf-8")
         if args.batch.endswith(".json"):
@@ -223,32 +266,151 @@ def cmd_query(args: argparse.Namespace) -> int:
             queries = [str(x["query"] if isinstance(x, dict) else x) for x in parsed]
         else:
             queries = [ln.strip() for ln in raw_in.splitlines() if ln.strip()]
-        results = rt.query_batch(queries, adapter_ids=[loaded.adapter_id] * len(queries), top_k=args.top_k)
+        try:
+            results = rt.query_batch(queries, adapter_ids=[loaded.adapter_id] * len(queries), top_k=args.top_k, **rr_kwargs)
+        except (RuntimeError, FileNotFoundError, ValueError) as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return 2
         if args.json:
             print(json.dumps([r.to_dict() for r in results], indent=2))
             return 0
         for q, r in zip(queries, results):
-            print(f"{r.verdict}\t{r.confidence:.3f}\t{q[:80]}")
+            esc = " [escalate]" if r.escalate else ""
+            print(f"{r.verdict}\t{r.confidence:.3f}{esc}\t{q[:80]}")
         return 0
 
     if not args.prompt:
         print("Error: provide a prompt string or --batch <file>", file=sys.stderr)
         return 2
-    res = rt.query(args.prompt, adapter_id=loaded.adapter_id, top_k=args.top_k)
+    try:
+        res = rt.query(args.prompt, adapter_id=loaded.adapter_id, top_k=args.top_k, **rr_kwargs)
+    except (RuntimeError, FileNotFoundError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
     if args.json:
         print(json.dumps(res.to_dict(), indent=2))
         return 0
 
-    print(f"{_sage('graft')} {_bold('query')} {_dim(str(args.adapter))}")
-    print(f"  verdict          {_sage(_bold(res.verdict))}  {_dim(f'(conf {res.confidence:.3f})')}")
-    print(f"  latency          {_bold(f'{res.latency_ms:.2f} ms')}  {_dim(f'(adapter load {loaded.load_ms:.2f} ms · {loaded.file_bytes / (1024*1024):.2f} MB)')}")
-    print(f"  tokens saved     ~{res.prompt_tokens_saved:,} prompt tokens vs frontier  {_dim(f'(~${res.estimated_usd_saved:.5f}/call)')}")
-    if len(res.top_k) > 1:
-        alts = ", ".join(f"{lbl} ({sc:.3f})" for lbl, sc in res.top_k[1:])
-        print(f"  runner-up        {_dim(alts)}")
+    rr_tag = " · reranked" if res.reranked else ""
+    esc_tag = f"  {_warn('ESCALATE')} {_dim(f'(conf {res.confidence:.2f} < {res.escalate_threshold:.2f})')}" if res.escalate else ""
+    print(f"{_sage('graft')} {_bold('query')} {_dim(f'{loaded.adapter_id}{rr_tag} · {res.latency_ms:.1f} ms')}{esc_tag}")
+    show_k = res.top_k[: min(3, len(res.top_k))] if args.top_k == 3 else res.top_k
+    for rank_i, (lbl, sc) in enumerate(show_k, 1):
+        bar = _sage(_bold(f"{rank_i}. {lbl}")) if rank_i == 1 else f"{rank_i}. {lbl}"
+        print(f"  {bar:<44} {_bold(f'{sc:.3f}') if rank_i == 1 else _dim(f'{sc:.3f}')}")
     if res.meta.get("symbols"):
-        syms = ", ".join(res.meta["symbols"][:6])
-        print(f"  symbols          {_dim(syms)}")
+        syms = ", ".join(str(s) for s in res.meta["symbols"][:6])
+        print(f"  {_dim('symbols:')} {_dim(syms)}")
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    """Check Python environment, PyTorch / CUDA / MPS availability, optional extras, and local cache."""
+    import importlib
+    import platform
+    from graft.reranker import DEFAULT_RERANKER_BASE_MODEL, DEFAULT_RERANKER_SHA256, get_cache_dir
+
+    def _pkg_ver(mod_name: str) -> str | None:
+        try:
+            m = importlib.import_module(mod_name)
+            return str(getattr(m, "__version__", "installed"))
+        except Exception:
+            return None
+
+    torch_v = _pkg_ver("torch")
+    tf_v = _pkg_ver("transformers")
+    peft_v = _pkg_ver("peft")
+    bnb_v = _pkg_ver("bitsandbytes")
+    fastapi_v = _pkg_ver("fastapi")
+    cuda_ok = False
+    mps_ok = False
+    gpu_name = None
+    vram_gb = None
+    if torch_v:
+        import torch  # type: ignore
+
+        cuda_ok = bool(torch.cuda.is_available())
+        if cuda_ok:
+            gpu_name = torch.cuda.get_device_name(0)
+            vram_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 1)
+        mps_ok = bool(getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available())
+
+    cache_dir = get_cache_dir()
+    from graft.reranker import RERANKER_VARIANTS, resolve_reranker_variant
+
+    rr_variant = resolve_reranker_variant(None)
+    rr_dir = cache_dir / "rerankers" / f"general-{rr_variant}-v0.1.2"
+    rr_cached = (rr_dir / "adapter_config.json").exists()
+    rr_cached_all = {v: (cache_dir / "rerankers" / f"general-{v}-v0.1.2" / "adapter_config.json").exists() for v in RERANKER_VARIANTS}
+    hf_home = Path(os.environ.get("HF_HOME") or (Path.home() / ".cache" / "huggingface")).expanduser()
+
+    if cuda_ok:
+        v = vram_gb or 0
+        if v >= 24.0:
+            tier_rec = "Tier-1 + --rerank; `graft compile --train` for best accuracy (3B: 8 GB train / 7 GB query)"
+        elif v >= 10.0:
+            tier_rec = "Tier-1 + --rerank (3B bf16, 7 GB); --train needs ~10 GB"
+        else:
+            tier_rec = "Tier-1 + --rerank --quant 4bit (3B NF4, 3.4 GB)"
+    elif mps_ok:
+        tier_rec = "Tier-1 on MPS; --rerank (3B) is usable with >= 16 GB unified memory (est. 0.5-2 s/query, untested)"
+    elif torch_v and tf_v:
+        tier_rec = "Tier-1 (CPU PyTorch — consider GPU for large repos / --rerank)"
+    else:
+        tier_rec = "CPU-only (numpy-hash fallback); install `pip install 'graft-ml[torch]'` for full accuracy"
+
+    info = {
+        "graft_version": __version__,
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "packages": {
+            "torch": torch_v,
+            "transformers": tf_v,
+            "peft": peft_v,
+            "bitsandbytes": bnb_v,
+            "fastapi": fastapi_v,
+        },
+        "accelerators": {
+            "cuda": cuda_ok,
+            "gpu_name": gpu_name,
+            "vram_gb": vram_gb,
+            "mps": mps_ok,
+        },
+        "cache": {
+            "graft_cache_dir": str(cache_dir),
+            "general_reranker_cached": rr_cached,
+            "general_reranker_dir": str(rr_dir),
+            "general_reranker_model": rr_variant,
+            "general_reranker_base": RERANKER_VARIANTS[rr_variant]["base_model"],
+            "general_rerankers_cached": rr_cached_all,
+            "general_reranker_sha256_configured": bool(DEFAULT_RERANKER_SHA256),
+            "hf_cache_dir": str(hf_home),
+            "hf_cache_exists": hf_home.exists(),
+        },
+        "recommendation": tier_rec,
+    }
+    if args.json:
+        print(json.dumps(info, indent=2))
+        return 0
+
+    py_ver = info["python"]
+    print(f"{_sage('graft')} {_bold('doctor')} {_dim(f'v{__version__} · Python {py_ver}')}")
+    accel = (
+        f"CUDA ({gpu_name}, {vram_gb} GB)" if cuda_ok
+        else ("Apple MPS" if mps_ok else "CPU only (no CUDA/MPS detected)")
+    )
+    print(f"  accelerator      {_bold(accel)}")
+    print(
+        f"  packages         torch={torch_v or 'missing'} · transformers={tf_v or 'missing'} · "
+        f"peft={peft_v or 'missing'} · bitsandbytes={bnb_v or 'missing'}"
+    )
+    rr_status = "cached" if rr_cached else "not cached yet (downloads on first `--rerank`)"
+    print(f"  cache dir        {cache_dir} ({rr_status})")
+    print(f"  hf cache         {hf_home} ({'present' if hf_home.exists() else 'not created yet'})")
+    print(f"  recommended      {_sage(tier_rec)}")
+    if not torch_v or not tf_v:
+        print(f"  {_warn('hint:')} install neural trunk extras with `pip install 'graft-ml[torch]'` (or `[train]` for --train/--rerank)")
     return 0
 
 
@@ -445,22 +607,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_comp.add_argument("--out", "-o", default=None, help="Output .safetensors path (or directory for multi-specialist --examples)")
     p_comp.add_argument("--backbone", default=DEFAULT_BACKBONE, choices=sorted(CHOP_PRESETS))
     p_comp.add_argument("--rank", type=int, default=None, help="Adapter rank (default: backbone preset, or 32 for --train)")
-    p_comp.add_argument("--max-classes", type=int, default=64, help="Max repo modules/subsystems to index (default: 64)")
+    p_comp.add_argument("--max-classes", type=int, default=96, help="Max repo modules/subsystems to index (default: 96)")
     p_comp.add_argument("--group-by", default="auto", choices=("auto", "file", "subsystem"), help="Target grouping: auto switches to subsystem grouping for large repos")
     p_comp.add_argument("--subsystem-depth", type=int, default=2, help="Directory depth for subsystem grouping")
     p_comp.add_argument("--max-views-per-class", type=int, default=8192, help="Support views indexed per class (default: 8192)")
     p_comp.add_argument("--no-whitening", action="store_true", help="Disable ZCA whitening (enabled by default)")
     p_comp.add_argument("--whitening", action="store_true", help="(Deprecated no-op; ZCA whitening is now on by default)")
-    p_comp.add_argument("--prior-tau", type=float, default=0.50, help="Menon class-prior debiasing exponent (default: 0.50, 0 disables)")
+    p_comp.add_argument("--prior-tau", type=float, default=0.40, help="Menon class-prior debiasing exponent (default: 0.40, 0 disables)")
     p_comp.add_argument("--no-knn", action="store_true", help="Disable embedded int8 support kNN index (enabled by default)")
     p_comp.add_argument("--knn-index", action="store_true", help="(Deprecated no-op; kNN index is now on by default)")
     p_comp.add_argument("--knn-max-items", type=int, default=80000, help="Max quantized embeddings stored in embedded kNN index (default: 80000)")
     p_comp.add_argument("--no-lexical", action="store_true", help="Disable embedded code-aware BM25 lexical index (enabled by default)")
-    p_comp.add_argument("--train", action="store_true", help="Tier-2: run LoRA contrastive fine-tuning (requires graft-ml[train])")
-    p_comp.add_argument("--tier", type=int, choices=(1, 2), default=1, help="Specialist tier: 1=zero-backprop hybrid (default), 2=LoRA fine-tune")
+    p_comp.add_argument("--no-fullsource", action="store_true", help="Disable embedded 14-line full-source sliding-window BM25 + prefix-sibling index")
+    p_comp.add_argument("--train", action="store_true", help="Fine-tune a per-repo listwise reranker from the general reranker on self-supervised queries from this repo (CUDA, graft-ml[train]); queries on the adapter then rerank automatically")
+    p_comp.add_argument("--train-encoder", action="store_true", help="Legacy 0.1.1 Tier-2: LoRA contrastive fine-tuning of the 0.6B encoder")
+    p_comp.add_argument("--reranker-path", default=None, help="With --train: start from this local reranker LoRA dir or .tar.gz instead of the downloaded general reranker")
+    p_comp.add_argument("--reranker-model", default=None, choices=("3b", "7b"), help="With --train: general reranker to start from (default 3b; or $GRAFT_RERANKER_MODEL)")
+    p_comp.add_argument("--train-queries", type=int, default=4500, help="With --train: self-supervised queries mined from the repo (default 4500)")
+    p_comp.add_argument("--tier", type=int, choices=(1, 2), default=1, help="Specialist tier: 1=zero-backprop hybrid (default), 2=legacy LoRA encoder fine-tune (same as --train-encoder)")
     p_comp.add_argument("--epochs", type=int, default=3, help="LoRA epochs when --train / --tier 2 is enabled (default: 3)")
-    p_comp.add_argument("--rerank", action="store_true", help="With --train: also fine-tune a Qwen3-Reranker-0.6B LoRA cross-encoder")
+    p_comp.add_argument("--rerank", action="store_true", help="With --train-encoder: also fine-tune the legacy per-repo reranker")
     p_comp.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
+    p_comp.add_argument("-v", "--verbose", action="store_true", help="Print detailed compile metrics")
     p_comp.add_argument("--json", action="store_true", help="Output JSON")
     p_comp.set_defaults(func=cmd_compile)
 
@@ -468,12 +636,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_q.add_argument("adapter", help="Path to compiled .safetensors adapter")
     p_q.add_argument("prompt", nargs="?", default=None, help="Question, symbol, error message, comment, or diff snippet")
     p_q.add_argument("--batch", default=None, help="Optional newline-delimited text or JSON file of queries to score in one process")
-    p_q.add_argument("--top-k", type=int, default=5, help="Number of ranked predictions")
+    p_q.add_argument("--top-k", type=int, default=3, help="Number of ranked predictions (default: 3)")
+    p_q.add_argument("--rerank", action="store_true", help="Rerank top-10 candidates with the general listwise code-locator reranker")
+    p_q.add_argument("--reranker-path", default=None, help="Optional local path to a listwise reranker LoRA dir or .tar.gz")
+    p_q.add_argument("--reranker-model", default=None, choices=("3b", "7b"), help="General reranker for --rerank: 3b (default, 7 GB VRAM) or 7b (15.5 GB, +1.5 pp zero-shot on DEV); or $GRAFT_RERANKER_MODEL")
+    p_q.add_argument("--quant", default="none", choices=("none", "4bit"), help="Reranker quantization on CUDA (none=bf16, 4bit=NF4)")
+    p_q.add_argument("--tta-perms", type=int, default=1, help="Cyclic permutation TTA passes for --rerank (1=fastest, 3=highest accuracy)")
+    p_q.add_argument("--escalate-threshold", type=float, default=None, help="Confidence threshold below which to emit ESCALATE flag")
     p_q.add_argument("--cuda-graph", action="store_true", help="Force CUDA Graph replay on CUDA (enabled by default)")
     p_q.add_argument("--no-cuda-graph", action="store_true", help="Disable CUDA Graph replay on CUDA")
     p_q.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu", "numpy"))
     p_q.add_argument("--json", action="store_true", help="Output JSON")
     p_q.set_defaults(func=cmd_query)
+
+    p_doc = sub.add_parser("doctor", help="Check Python environment, GPU/MPS acceleration, optional extras, and reranker cache")
+    p_doc.add_argument("--json", action="store_true", help="Output JSON")
+    p_doc.set_defaults(func=cmd_doctor)
 
     p_srv = sub.add_parser("serve", help="Start the multi-adapter hot-swap HTTP server")
     p_srv.add_argument("adapters_dir", help="Directory containing .safetensors adapters")

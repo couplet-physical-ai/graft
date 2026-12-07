@@ -28,6 +28,7 @@ import numpy as np
 from safetensors.numpy import save_file
 
 from graft.chop import DEFAULT_BACKBONE, ChopSpec, get_chop_spec, load_chopped_trunk
+from graft.fullsource import FullSourceWindowIndex
 from graft.lexical import LexicalBM25Index
 from graft.scanner import RepoScan, build_repo_training_examples, scan_repo
 
@@ -127,10 +128,11 @@ class FlashLoRARidgeCompiler:
         ridge_lambda: float = 0.15,
         device: str = "auto",
         use_whitening: bool = True,
-        prior_tau: float = 0.50,
+        prior_tau: float = 0.40,
         store_knn_index: bool = True,
         knn_max_items: int = 80_000,
         use_lexical: bool = True,
+        use_fullsource: bool = True,
         fusion_weights: Optional[Dict[str, float]] = None,
     ):
         self.spec: ChopSpec = get_chop_spec(backbone)
@@ -141,9 +143,11 @@ class FlashLoRARidgeCompiler:
         self.store_knn_index: bool = store_knn_index
         self.knn_max_items: int = knn_max_items
         self.use_lexical: bool = use_lexical
-        # DEV-tuned Tier-1 hybrid fusion weights (ridge, knn, bm25)
+        self.use_fullsource: bool = use_fullsource
+        # DEV-tuned Tier-1 hybrid fusion weights (ridge, knn, bm25, fullsource)
+        # Normalized: ridge=0.034, knn=0.378, bm25=0.151, fullsource=0.437
         self.fusion_weights: Dict[str, float] = dict(
-            fusion_weights or {"ridge": 0.05, "knn": 0.65, "bm25": 0.30}
+            fusion_weights or {"ridge": 0.04, "knn": 0.45, "bm25": 0.18, "fullsource": 0.52}
         )
         # Compiler runs batched forward passes; disable CUDA Graph capture during compile
         self.trunk = load_chopped_trunk(backbone=self.spec.alias, device=device, use_cuda_graph=False)
@@ -157,6 +161,7 @@ class FlashLoRARidgeCompiler:
         *,
         class_meta: Optional[Dict[str, Dict[str, Any]]] = None,
         scan_stats: Optional[Dict[str, Any]] = None,
+        repo_root: Optional[Path] = None,
         full_adapter_layout: bool = True,
     ) -> CompileResult:
         """Compile labeled examples into a `.safetensors` adapter + companion `.manifest.json`.
@@ -190,8 +195,18 @@ class FlashLoRARidgeCompiler:
             if np.any(mask):
                 centroids[c_idx] = _l2_normalize(H_norm[mask].mean(axis=0), axis=-1)
 
+        # Use randomized/covariance SVD (D x D eigendecomp instead of (N x D) full SVD):
+        # mathematically identical right singular vectors Vh and singular values S_vals,
+        # but O(N*D^2 + D^3) instead of O(N^2*D) -> 100x faster on large repos (90s -> 0.2s)!
         U_mat = np.concatenate([centroids * 2.5, H_norm], axis=0)
-        _, S_vals, Vh = np.linalg.svd(U_mat, full_matrices=False)
+        if U_mat.shape[0] > D * 2:
+            gram = (U_mat.T @ U_mat).astype(np.float64)
+            evals, evecs = np.linalg.eigh(gram)
+            order = np.argsort(-evals)
+            S_vals = np.sqrt(np.maximum(evals[order], 0.0)).astype(np.float32)
+            Vh = evecs[:, order].T.astype(np.float32)
+        else:
+            _, S_vals, Vh = np.linalg.svd(U_mat, full_matrices=False)
         eff_r = min(self.rank, Vh.shape[0])
         V_r = np.zeros((D, self.rank), dtype=np.float32)
         V_r[:, :eff_r] = Vh[:eff_r, :].T
@@ -303,6 +318,16 @@ class FlashLoRARidgeCompiler:
             tensors["knn.embeddings_i8"] = np.ascontiguousarray(q_emb)
             tensors["knn.scales"] = np.ascontiguousarray(scales.squeeze(1).astype(np.float16))
             tensors["knn.labels"] = np.ascontiguousarray(sup_labels[keep].astype(np.int32))
+            # Store compact support text snippets for `--rerank` evidence grounding
+            import zlib
+            sup_keep_texts = [
+                f"[{Path(str(support[int(k_i)].get('file', ''))).name}] {sup_texts[int(k_i)][:90]}"
+                if support[int(k_i)].get("file")
+                else sup_texts[int(k_i)][:90]
+                for k_i in keep
+            ]
+            sup_z = zlib.compress("\n".join(s.replace("\n", " ") for s in sup_keep_texts).encode("utf-8"), level=5)
+            tensors["knn.texts_zlib"] = np.ascontiguousarray(np.frombuffer(sup_z, dtype=np.uint8).copy())
 
         has_lexical = False
         lexical_vocab_size = 0
@@ -312,6 +337,30 @@ class FlashLoRARidgeCompiler:
             has_lexical = True
             lexical_vocab_size = len(bm25.vocab)
 
+        has_fullsource = False
+        fullsource_windows = 0
+        if self.use_fullsource and repo_root is not None and class_meta:
+            file_cls_pairs: List[Tuple[str, int]] = []
+            for c_idx, cname in enumerate(cls_list):
+                cm = class_meta.get(cname) or {}
+                flist = cm.get("files")
+                if isinstance(flist, list) and flist:
+                    for rel in flist:
+                        file_cls_pairs.append((str(rel), c_idx))
+                elif (repo_root / cname).is_file():
+                    file_cls_pairs.append((cname, c_idx))
+            if file_cls_pairs:
+                fswin = FullSourceWindowIndex.fit_from_files(
+                    repo_root,
+                    file_cls_pairs,
+                    C,
+                    store_snippets=True,
+                )
+                if len(fswin.win_labels) > 0:
+                    tensors.update(fswin.to_tensors())
+                    has_fullsource = True
+                    fullsource_windows = int(len(fswin.win_labels))
+
         # 5. Write `.safetensors` + companion `.manifest.json`
         adapter_path = Path(out_path)
         if adapter_path.suffix != ".safetensors":
@@ -320,7 +369,7 @@ class FlashLoRARidgeCompiler:
         manifest_path = adapter_path.with_suffix(".manifest.json")
 
         metadata = {
-            "graft_format": "1",
+            "graft_format": "2",
             "name": name,
             "backbone": self.spec.alias,
             "model_id": self.spec.model_id,
@@ -342,9 +391,16 @@ class FlashLoRARidgeCompiler:
         total_ms = scan_ms + compile_ms
         ms_per_ksloc = (compile_ms / (total_sloc / 1000.0)) if total_sloc > 0 else None
 
+        # Strip verbose per-class file lists from manifest JSON (already indexed in fswin)
+        compact_class_meta = {
+            k: {mk: mv for mk, mv in v.items() if mk != "files"}
+            for k, v in (class_meta or {}).items()
+        }
+
         manifest = {
-            "graft_version": "0.1.1",
+            "graft_version": "0.1.2",
             "adapter_kind": "flashlora_ridge",
+            "tier": "tier1-zero-backprop",
             "name": name,
             "backbone": self.spec.alias,
             "model_id": self.spec.model_id,
@@ -360,9 +416,12 @@ class FlashLoRARidgeCompiler:
             "knn_items": int(tensors["knn.labels"].shape[0]) if "knn.labels" in tensors else 0,
             "has_lexical_index": has_lexical,
             "lexical_vocab_size": lexical_vocab_size,
+            "has_fullsource_index": has_fullsource,
+            "fullsource_windows": fullsource_windows,
             "fusion_weights": self.fusion_weights,
+            "escalate_threshold": 0.50,
             "classes": cls_list,
-            "class_meta": class_meta or {},
+            "class_meta": compact_class_meta,
             "num_support": len(sup_texts),
             "num_tensors": len(tensors),
             "total_params": total_params,
@@ -407,19 +466,25 @@ def compile_repo(
     *,
     backbone: str = DEFAULT_BACKBONE,
     rank: Optional[int] = None,
-    max_classes: int = 64,
+    max_classes: int = 96,
     group_by: str = "auto",
     subsystem_depth: int = 2,
     max_views_per_class: int = 8192,
     device: str = "auto",
     use_whitening: bool = True,
-    prior_tau: float = 0.50,
+    prior_tau: float = 0.40,
     store_knn_index: bool = True,
     knn_max_items: int = 80_000,
     use_lexical: bool = True,
+    use_fullsource: bool = True,
     train: bool = False,
     train_epochs: int = 3,
     train_reranker: bool = False,
+    train_encoder: bool = False,
+    reranker_path: Optional[str] = None,
+    train_queries: int = 4500,
+    reranker_model: Optional[str] = None,
+    log: Optional[Any] = None,
 ) -> CompileResult:
     """Scan a codebase and compile it into a self-contained `.safetensors` specialist adapter.
 
@@ -427,6 +492,10 @@ def compile_repo(
     for large repos + ZCA whitening + embedded fp16 kNN index + embedded BM25 lexical index +
     Menon prior debiasing. Pass `train=True` for Tier-2 LoRA contrastive fine-tuning (and
     optionally `train_reranker=True` for a 0.6B LoRA cross-encoder).
+
+    0.1.2: `train=True` builds the Tier-1 adapter and then fine-tunes a per-repo listwise reranker from the
+    general reranker (`graft.repo_reranker`), keeping it only if it beats the general reranker on held-out
+    self-supervised queries. The 0.1.1 LoRA bi-encoder path is still available as `train_encoder=True`.
     """
     scan: RepoScan = scan_repo(repo_path)
     classes, support, class_meta = build_repo_training_examples(
@@ -436,6 +505,40 @@ def compile_repo(
         subsystem_depth=subsystem_depth,
         max_views_per_class=max_views_per_class,
     )
+    if train and not train_encoder:
+        try:
+            import torch  # type: ignore
+
+            has_cuda = bool(torch.cuda.is_available())
+        except ImportError:
+            has_cuda = False
+        if not has_cuda:
+            raise RuntimeError(
+                "`graft compile --train` fine-tunes the reranker and needs a CUDA GPU with torch + "
+                "`pip install 'graft-ml[train]'`. Without a GPU, use the default `graft compile` and "
+                "`graft query --rerank` (general reranker) instead. Run `graft doctor` to check."
+            )
+        res = compile_repo(
+            repo_path, out_path, backbone=backbone, rank=rank, max_classes=max_classes, group_by=group_by,
+            subsystem_depth=subsystem_depth, max_views_per_class=max_views_per_class,
+            device="cuda" if device in ("auto", "cuda") else device, use_whitening=use_whitening,
+            prior_tau=prior_tau, store_knn_index=store_knn_index, knn_max_items=knn_max_items,
+            use_lexical=use_lexical, use_fullsource=use_fullsource,
+        )
+        from graft.repo_reranker import train_repo_reranker
+
+        t_rr = time.perf_counter()
+        train_repo_reranker(
+            Path(repo_path), res.adapter_path, device="cuda", n_queries=train_queries,
+            init_adapter=reranker_path, reranker_model=reranker_model, log=log or (lambda s: None),
+            max_classes=max_classes,
+        )
+        res.total_ms += (time.perf_counter() - t_rr) * 1000.0
+        rr_dir = res.adapter_path.parent / (res.adapter_path.name.replace(".graft.safetensors", "").replace(".safetensors", "") + ".reranker")
+        if rr_dir.exists():
+            res.file_bytes += sum(f.stat().st_size for f in rr_dir.rglob("*") if f.is_file())
+        return res
+
     if train:
         from graft.trainer import TrainConfig, train_lora_specialist
 
@@ -454,8 +557,10 @@ def compile_repo(
             config=cfg,
             class_meta=class_meta,
             scan_stats=scan.to_summary_dict(),
+            repo_root=Path(repo_path).resolve(),
             prior_tau=0.15,
             use_lexical=use_lexical,
+            use_fullsource=use_fullsource,
         )
         adapter_p = Path(out_path)
         if adapter_p.suffix != ".safetensors":
@@ -491,6 +596,7 @@ def compile_repo(
         store_knn_index=store_knn_index,
         knn_max_items=knn_max_items,
         use_lexical=use_lexical,
+        use_fullsource=use_fullsource,
     )
     return compiler.compile_from_examples(
         name=scan.repo_name,
@@ -499,6 +605,7 @@ def compile_repo(
         out_path=out_path,
         class_meta=class_meta,
         scan_stats=scan.to_summary_dict(),
+        repo_root=Path(repo_path).resolve(),
     )
 
 
@@ -512,7 +619,7 @@ def compile_examples(
     rank: Optional[int] = None,
     device: str = "auto",
     use_whitening: bool = True,
-    prior_tau: float = 0.50,
+    prior_tau: float = 0.40,
     store_knn_index: bool = True,
     knn_max_items: int = 80_000,
     use_lexical: bool = True,

@@ -83,9 +83,14 @@ _C_MULTILINE_FUNC_RE = re.compile(
 
 _C_BLOCK_CMT_RE = re.compile(r"/\*\s*\n\s*\*\s*([A-Za-z][^\n]{20,120})")
 _PY_DOC_RE = re.compile(r'^\s+"""([A-Za-z][^"\n]{20,120})', re.M)
+_SLASH_CMT_RE = re.compile(r"^\s*///?\s+([A-Z][A-Za-z0-9_ ,.;:()'/`-]{22,120})$", re.M)
 _ERRMSG_RE = re.compile(
-    r"""(?:throw\s+new\s+\w*Error|raise\s+\w*(?:Error|Exception)|errmsg\w*|errdetail\w*|elog|PyErr_(?:SetString|Format)|logger\.(?:error|warn|warning)|console\.error)\s*\([^"'\n`]{0,30}["'`]([^"'`\n]{10,120})["'`]""",
+    r"""(?:throw\s+new\s+\w*Error|raise\s+\w*(?:Error|Exception)|errmsg\w*|errdetail\w*|elog|PyErr_(?:SetString|Format)|errors\.New|fmt\.Errorf|errors\.Wrapf?|level\.Error|slog\.Error|http\.Error|panic!|expect|assert!|assert_eq!|io::Error::new|logger\.(?:error|warn|warning)|console\.error)\s*\([^"'\n`]{0,30}["'`]([^"'`\n]{10,120})["'`]""",
     re.IGNORECASE,
+)
+_INCLUDE_OR_IMPORT_RE = re.compile(
+    r"""(?:^\s*#\s*include\s+["<]([^">]+)[">]|^\s*(?:from\s+([A-Za-z0-9_.]+)\s+import|import\s+([A-Za-z0-9_.]+))|^\s*use\s+([A-Za-z0-9_:]+))""",
+    re.M,
 )
 
 _BAD_COMMENTS = (
@@ -116,6 +121,7 @@ class FileEntry:
     routes: List[str] = field(default_factory=list)
     errmsgs: List[str] = field(default_factory=list)
     comments: List[str] = field(default_factory=list)
+    imports: List[str] = field(default_factory=list)
     summary: str = ""
     snippet: str = ""
 
@@ -248,7 +254,7 @@ def scan_repo(
                     if msg and not msg.startswith("%") and msg not in errmsgs and len(errmsgs) < 64:
                         errmsgs.append(msg)
 
-            # Multiline C/C++ function definitions & rich comments/docstrings
+            # Multiline C/C++ function definitions & rich comments/docstrings across C/Python/Go/Rust/TS/JS
             if lang in ("c", "cpp"):
                 for m in _C_MULTILINE_FUNC_RE.finditer(raw_text):
                     sym = m.group(1)
@@ -271,6 +277,24 @@ def scan_repo(
                     if len(c) >= 20 and c not in seen_c and not any(b in low for b in _BAD_COMMENTS):
                         seen_c.add(c)
                         comments.append(c)
+            elif lang in ("go", "rust", "typescript", "javascript", "java", "kotlin", "swift"):
+                seen_c = set()
+                for m in _SLASH_CMT_RE.finditer(raw_text):
+                    c = m.group(1).strip()
+                    low = c.lower()
+                    if len(c) >= 24 and c not in seen_c and not any(b in low for b in _BAD_COMMENTS):
+                        seen_c.add(c)
+                        comments.append(c)
+
+            imports: List[str] = []
+            seen_imp: Set[str] = set()
+            for m in _INCLUDE_OR_IMPORT_RE.finditer(raw_text):
+                imp = next((g for g in m.groups() if g), None)
+                if imp and imp not in seen_imp:
+                    seen_imp.add(imp)
+                    imports.append(imp)
+                    if len(imports) >= 24:
+                        break
 
             rel = fpath.relative_to(root).as_posix()
             snippet = " ".join(
@@ -287,6 +311,7 @@ def scan_repo(
                     routes=routes[:32],
                     errmsgs=errmsgs[:128],
                     comments=comments[:256],
+                    imports=imports,
                     summary=first_doc_line,
                     snippet=snippet,
                 )
@@ -344,83 +369,118 @@ def _auto_subsystem_key(
     return base
 
 
-def _resolve_auto_subsystem_layout(candidates: Sequence[FileEntry], max_classes: int) -> Tuple[int, Set[str], Set[str]]:
-    """Choose balanced directory grouping automatically for large repos.
+AUTO_FILE_LEVEL_MAX_FILES = 64
 
-    1. Starts at depth=2 (e.g., `src/backend`, `src/bin`, `contrib/pgcrypto`).
-    2. If depth=2 exceeds `max_classes`, collapses any top-level directory that fans out into
-       many tiny plugin/extension subdirectories (e.g., `contrib/*` with 50+ small extensions)
-       back to depth=1 (`contrib`) so major core subsystems are never crowded out.
-    3. Splits any mega-directory holding >=20% of code files (e.g., `src/backend` in PostgreSQL)
-       one level deeper (`src/backend/access`, `src/backend/executor`, ...) while staying within `max_classes`.
+_NO_SPLIT_DIR_NAMES: Set[str] = {
+    "test", "tests", "testdata", "fixtures", "examples", "benches",
+    "doc", "docs", "documentation", "include", "headers",
+}
+
+
+def partition_auto_subsystems(
+    candidates: Sequence[FileEntry],
+    max_classes: int = 96,
+    *,
+    split_factor: float = 2.0,
+    min_child_files: int = 3,
+    max_depth: int = 4,
+) -> Dict[str, List[FileEntry]]:
+    """Directory-tree partition covering 100% of files with <= `max_classes` classes.
+
+    0.1.2 default (chosen on DEV splits of PostgreSQL, CPython, Prometheus and Tokio, see bench/locator):
+      1. Start from the natural depth-2 directories (`src/backend`, `Lib/asyncio`, `tokio/src`, ...);
+         files directly under a top-level dir stay in that dir, root files go to `root`. A top-level
+         directory that fans out into >= 24 child dirs averaging < 20 files (plugin umbrellas such as
+         `contrib/`, `discovery/`) stays one class.
+      2. Refine top-down: repeatedly split the largest group holding more than `split_factor` x the mean
+         class size (files / `max_classes`) one directory level deeper (down to `max_depth`). Its direct
+         files keep the parent name; child dirs with < `min_child_files` files go to `<parent>/other`.
+         Test / doc / header umbrellas (`tests`, `docs`, `include`, ...) are never split.
+      3. If more than `max_classes` groups remain, the lowest-mass tail is rolled into `other`.
+    No file is ever dropped (0.1.1 silently dropped every group past the 64th).
     """
-    depth = 2
-    by_d2: Dict[str, int] = {}
-    children_of_d1: Dict[str, Set[str]] = {}
-    for f in candidates:
-        parts = f.rel_path.split("/")
-        if len(parts) > 1:
-            d1 = parts[0]
-            d2 = "/".join(parts[:-1][:2])
-            by_d2[d2] = by_d2.get(d2, 0) + 1
-            children_of_d1.setdefault(d1, set()).add(d2)
-        else:
-            by_d2[parts[0]] = by_d2.get(parts[0], 0) + 1
+    from collections import defaultdict
 
-    collapsed_prefixes: Set[str] = set()
-    # Collapse high-fanout plugin directories if needed to make room for splitting mega-directories
-    for d1, kids in sorted(children_of_d1.items(), key=lambda kv: -len(kv[1])):
-        if len(kids) >= 24:
-            # Check average files per child; plugin dirs have many tiny children
-            avg_files = sum(by_d2[k] for k in kids) / max(1, len(kids))
-            if avg_files < 20.0:
-                collapsed_prefixes.add(d1)
+    files = list(candidates)
+    n_files = len(files)
+    max_classes = max(2, int(max_classes))
 
-    # Recompute group counts after collapsing plugin prefixes
-    eff_counts: Dict[str, int] = {}
-    for f in candidates:
-        k = _auto_subsystem_key(f.rel_path, depth=depth, collapsed_prefixes=collapsed_prefixes)
-        eff_counts[k] = eff_counts.get(k, 0) + 1
+    kids_of: Dict[str, Set[str]] = defaultdict(set)
+    cnt2: Dict[str, int] = defaultdict(int)
+    for f in files:
+        dparts = f.rel_path.split("/")[:-1]
+        if len(dparts) >= 2:
+            kids_of[dparts[0]].add(dparts[1])
+            cnt2["/".join(dparts[:2])] += 1
+    collapsed = {
+        d for d, ks in kids_of.items()
+        if len(ks) >= 24 and sum(cnt2[f"{d}/{k}"] for k in ks) / len(ks) < 20
+    }
 
-    total = max(1, len(candidates))
-    split_dirs: Set[str] = set()
-    cur_groups = len(eff_counts)
-    for d2, cnt in sorted(eff_counts.items(), key=lambda kv: -kv[1]):
-        if d2 in collapsed_prefixes or "/" not in d2:
+    groups: Dict[Tuple[str, ...], List[FileEntry]] = defaultdict(list)
+    for f in files:
+        dparts = f.rel_path.split("/")[:-1]
+        key = (dparts[0],) if dparts and dparts[0] in collapsed else tuple(dparts[:2])
+        groups[key].append(f)
+    fixed: Set[Tuple[str, ...]] = {g for g in groups if g and g[0] in collapsed}
+
+    split_at = split_factor * n_files / float(max_classes)
+    while True:
+        best: Tuple[str, ...] | None = None
+        for g, fl in groups.items():
+            if g in fixed or len(g) < 2 or len(g) >= max_depth or g[-1].lower() in _NO_SPLIT_DIR_NAMES:
+                continue
+            if len(fl) < split_at:
+                continue
+            if best is None or len(fl) > len(groups[best]):
+                best = g
+        if best is None:
+            break
+        sub: Dict[Tuple[str, ...], List[FileEntry]] = defaultdict(list)
+        direct: List[FileEntry] = []
+        for f in groups[best]:
+            dp = tuple(f.rel_path.split("/")[:-1])
+            (sub[dp[: len(best) + 1]] if len(dp) > len(best) else direct).append(f)
+        big = {k: v for k, v in sub.items() if len(v) >= min_child_files}
+        small = [f for k, v in sub.items() if len(v) < min_child_files for f in v]
+        n_new = len(big) + (1 if direct else 0) + (1 if small else 0)
+        if len(big) < 2 or len(groups) - 1 + n_new > max_classes:
+            fixed.add(best)
             continue
-        if cnt / total >= 0.18:
-            sub_set = {
-                "/".join(f.rel_path.split("/")[:-1][: depth + 1])
-                for f in candidates
-                if _auto_subsystem_key(f.rel_path, depth=depth, collapsed_prefixes=collapsed_prefixes) == d2
-                and len(f.rel_path.split("/")[:-1]) > depth
-            }
-            if len(sub_set) >= 2 and (cur_groups - 1 + len(sub_set)) <= max_classes:
-                split_dirs.add(d2)
-                cur_groups = cur_groups - 1 + len(sub_set)
-    return depth, split_dirs, collapsed_prefixes
+        del groups[best]
+        groups.update(big)
+        if direct:
+            groups[best] = direct
+            fixed.add(best)
+        if small:
+            groups[best + ("other",)] = small
+            fixed.add(best + ("other",))
+
+    named: Dict[str, List[FileEntry]] = {("/".join(g) if g else "root"): fl for g, fl in groups.items()}
+    if len(named) > max_classes:
+        ranked = sorted(named.items(), key=lambda kv: (-sum(x.sloc + len(x.symbols) * 12 for x in kv[1]), kv[0]))
+        named = dict(ranked[: max_classes - 1])
+        named["other"] = [f for _, fl in ranked[max_classes - 1 :] for f in fl]
+    return dict(sorted(named.items()))
 
 
 def build_repo_training_examples(
     scan: RepoScan,
-    max_classes: int = 64,
+    max_classes: int = 96,
     *,
     group_by: str = "auto",
     subsystem_depth: int = 2,
     max_views_per_class: int = 8192,
 ) -> Tuple[List[str], List[Dict[str, str]], Dict[str, Dict[str, object]]]:
-    """Generate format-matched support examples from a scanned repository.
+    """Generate format-matched support examples + structure-context views from a scanned repository.
 
     Modes:
       - `group_by="auto"` (default): uses file-level classes for repos up to `max_classes` code files,
-        and automatically switches to directory subsystem grouping for larger repos (covering 100% of
-        the repository instead of truncating to 32 files).
+        and automatically switches to adaptive recursive subsystem partitioning for larger repos
+        (covering 100% of files cleanly without dropping tail subsystems).
       - `group_by="file"`: indexes up to `max_classes` highest-signal source files.
       - `group_by="subsystem"`: groups all source files by directory prefix (up to `subsystem_depth`),
-        covering 100% of a large repository with up to `max_classes` subsystem classes.
-
-    Every view places the discriminative content cleanly to align with retrieval embedding encoders
-    and lexical BM25 tokenization.
+        rolling any overflow past `max_classes` into `other` so zero files are dropped.
     """
     code_files = [f for f in scan.files if f.language not in ("json", "markdown", "yaml", "toml")]
     candidates = code_files if len(code_files) >= 2 else list(scan.files)
@@ -428,32 +488,31 @@ def build_repo_training_examples(
         raise ValueError(f"No supported source files found under {scan.root_path}")
 
     resolved_group_by = group_by
-    split_dirs: Set[str] = set()
-    collapsed_prefixes: Set[str] = set()
-    eff_depth = subsystem_depth
     if group_by == "auto":
-        if len(candidates) > max_classes:
-            resolved_group_by = "subsystem"
-            eff_depth, split_dirs, collapsed_prefixes = _resolve_auto_subsystem_layout(candidates, max_classes)
-        else:
-            resolved_group_by = "file"
+        # File-level classes only for small repos (<= 64 files, unchanged from 0.1.1); larger repos use the
+        # directory-tree partition with up to `max_classes` (default 96) classes.
+        resolved_group_by = "subsystem" if len(candidates) > min(max_classes, AUTO_FILE_LEVEL_MAX_FILES) else "file"
 
     if resolved_group_by == "subsystem":
-        grouped: Dict[str, List[FileEntry]] = {}
-        for f in candidates:
-            key = _auto_subsystem_key(
-                f.rel_path,
-                depth=eff_depth,
-                split_dirs=split_dirs,
-                collapsed_prefixes=collapsed_prefixes,
-            )
-            grouped.setdefault(key, []).append(f)
-        ranked_groups = sorted(
-            grouped.items(),
-            key=lambda kv: (sum(x.sloc + len(x.symbols) * 12 for x in kv[1]), kv[0]),
-            reverse=True,
-        )[:max_classes]
-        selected_groups = sorted(ranked_groups, key=lambda kv: kv[0])
+        if group_by == "auto":
+            grouped = partition_auto_subsystems(candidates, max_classes=max_classes)
+        else:
+            raw_grouped: Dict[str, List[FileEntry]] = {}
+            for f in candidates:
+                key = _subsystem_key(f.rel_path, depth=subsystem_depth)
+                raw_grouped.setdefault(key, []).append(f)
+            if len(raw_grouped) > max_classes:
+                ranked = sorted(
+                    raw_grouped.items(),
+                    key=lambda kv: (sum(x.sloc + len(x.symbols) * 12 for x in kv[1]), kv[0]),
+                    reverse=True,
+                )
+                grouped = dict(ranked[: max_classes - 1])
+                grouped["other"] = [f for _, fl in ranked[max_classes - 1 :] for f in fl]
+            else:
+                grouped = raw_grouped
+
+        selected_groups = sorted(grouped.items(), key=lambda kv: kv[0])
         classes = [k for k, _ in selected_groups]
         support: List[Dict[str, str]] = []
         class_meta: Dict[str, Dict[str, object]] = {}
@@ -467,6 +526,8 @@ def build_repo_training_examples(
             all_cmts: List[Tuple[str, str]] = []
             seen_c: Set[str] = set()
             all_docs: List[str] = []
+            file_profiles: List[Tuple[str, str]] = []
+
             for f in flist:
                 file_label = f.rel_path
                 for s in f.symbols:
@@ -486,6 +547,17 @@ def build_repo_training_examples(
                         all_cmts.append((c, file_label))
                 if f.summary and f.summary not in all_docs:
                     all_docs.append(f.summary)
+                # Round 2 `e1` structure-context file profile: filename stem + top symbols + imports + summary
+                stem = Path(f.rel_path).stem
+                prof_parts = [stem]
+                if f.summary:
+                    prof_parts.append(f.summary[:90])
+                if f.symbols:
+                    prof_parts.append(" ".join(f.symbols[:6]))
+                if f.imports:
+                    prof_parts.append(" ".join(Path(imp).stem for imp in f.imports[:5]))
+                if len(prof_parts) >= 2:
+                    file_profiles.append((" ".join(prof_parts)[:220], file_label))
 
             class_meta[sub] = {
                 "file_count": len(flist),
@@ -493,17 +565,18 @@ def build_repo_training_examples(
                 "symbols": [s for s, _ in all_syms[:12]],
                 "routes": all_routes[:8],
                 "summary": all_docs[0] if all_docs else "",
+                "files": [f.rel_path for f in flist],
             }
 
-            # Keep clean symmetric views matching natural query forms (symbols, errmsgs, comments, stems).
-            # Attach source `file` metadata so `--train` can train a joint hierarchical file + subsystem head!
-            # Keep raw symbols unmodified so query & support distributions match cleanly!
+            # Keep clean symmetric views matching natural query forms + `e1` structure file profiles
             views: List[Tuple[str, str]] = [
                 (f"{sub} {_humanize_ident(sub)}", ""),
             ]
             for f in flist[: min(128, max(8, max_views_per_class // 24))]:
                 stem = Path(f.rel_path).stem
                 views.append((stem, f.rel_path))
+            for prof_txt, fp_p in file_profiles[: min(160, max(16, max_views_per_class // 16))]:
+                views.append((prof_txt, fp_p))
             for s, fp_s in all_syms:
                 views.append((s, fp_s))
             for r in all_routes[:32]:

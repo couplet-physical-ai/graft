@@ -20,6 +20,7 @@ from safetensors import safe_open
 from safetensors.numpy import load_file
 
 from graft.chop import DEFAULT_BACKBONE, ChopSpec, get_chop_spec, load_chopped_trunk
+from graft.fullsource import FullSourceWindowIndex
 from graft.lexical import LexicalBM25Index
 
 
@@ -44,8 +45,11 @@ class LoadedAdapter:
     prior_tau: float = 0.0
     knn_embeddings: Optional[np.ndarray] = None
     knn_labels: Optional[np.ndarray] = None
+    knn_texts: Optional[List[str]] = None
     bm25: Optional[LexicalBM25Index] = None
+    fswin: Optional[FullSourceWindowIndex] = None
     fusion_weights: Optional[Dict[str, float]] = None
+    escalate_threshold: float = 0.50
     # Tier-2 LoRA-trained specialist fields (optional)
     lora_model: Any = None
     lora_tokenizer: Any = None
@@ -66,12 +70,18 @@ class QueryResult:
     prompt_tokens_saved: int
     estimated_usd_saved: float
     meta: Dict[str, Any]
+    escalate: bool = False
+    escalate_threshold: float = 0.50
+    reranked: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "adapter_id": self.adapter_id,
             "verdict": self.verdict,
             "confidence": round(self.confidence, 4),
+            "escalate": bool(self.escalate),
+            "escalate_threshold": round(self.escalate_threshold, 4),
+            "reranked": bool(self.reranked),
             "top_k": [{"label": lbl, "score": round(sc, 4)} for lbl, sc in self.top_k],
             "latency_ms": round(self.latency_ms, 3),
             "prompt_tokens_saved": self.prompt_tokens_saved,
@@ -88,6 +98,84 @@ def _softmax(x: np.ndarray) -> np.ndarray:
 
 def _l2_normalize(x: np.ndarray, axis: int = -1, eps: float = 1e-8) -> np.ndarray:
     return x / np.maximum(np.linalg.norm(x, axis=axis, keepdims=True), eps)
+
+
+def build_rerank_inputs(
+    adapter: "LoadedAdapter",
+    batch_texts: Sequence[str],
+    probs: np.ndarray,
+    sims: Optional[np.ndarray] = None,
+    *,
+    exclude_literals: Optional[Sequence[Optional[str]]] = None,
+    forced_gold: Optional[Sequence[Optional[int]]] = None,
+) -> Tuple[List[List[int]], List[Dict[int, str]]]:
+    """Build top-10 candidate lists + per-candidate evidence strings for the listwise reranker.
+
+    Shared by `graft query --rerank` and per-repo reranker fine-tuning (`graft compile --train`) so the
+    training prompts are byte-identical in format to inference prompts. `exclude_literals` drops any
+    evidence containing the query literal (leave-one-out); `forced_gold` injects the gold class into the
+    candidate list during training only.
+    """
+    C = len(adapter.classes)
+    K = min(10, C)
+    cand_lists: List[List[int]] = []
+    ev_per_query: List[Dict[int, str]] = []
+
+    # Precompute per-class kNN doc index lists if dense support texts are stored
+    cls_doc_idxs: Optional[Dict[int, np.ndarray]] = None
+    if sims is not None and adapter.knn_labels is not None and adapter.knn_texts is not None:
+        cls_doc_idxs = {c: np.where(adapter.knn_labels == c)[0] for c in range(C)}
+
+    for qi, qtxt in enumerate(batch_texts):
+        cands = [int(c) for c in np.argsort(-probs[qi])[:K]]
+        if forced_gold is not None and forced_gold[qi] is not None and int(forced_gold[qi]) not in cands:
+            cands[-1] = int(forced_gold[qi])
+        cand_lists.append(cands)
+        excl = exclude_literals[qi] if exclude_literals is not None else None
+        fs_evs = (
+            adapter.fswin.retrieve_evidence(qtxt, cands, exclude_literal=excl, max_snippets=1, max_siblings=2)
+            if adapter.fswin is not None
+            else {}
+        )
+        ev_map: Dict[int, str] = {}
+        for c in cands:
+            parts: List[str] = []
+            fe = fs_evs.get(c, {})
+            if fe.get("siblings"):
+                parts.append("sib:" + ",".join(fe["siblings"][:2]))
+            if fe.get("snippets") and fe.get("win_score", 0.0) >= 2.5:
+                parts.append(f"src({fe['win_score']:.0f}){fe['snippets'][0][:135]}")
+
+            top_sim = 0.0
+            if cls_doc_idxs is not None and sims is not None and adapter.knn_texts is not None:
+                idxs = cls_doc_idxs[c]
+                if len(idxs) > 0:
+                    sc_c = sims[qi, idxs]
+                    tk = min(2, len(idxs))
+                    top_local = np.argpartition(-sc_c, tk - 1)[:tk]
+                    top_local = top_local[np.argsort(-sc_c[top_local])]
+                    for li in top_local:
+                        sv = float(sc_c[li])
+                        if top_sim == 0.0:
+                            top_sim = sv
+                        di = int(idxs[li])
+                        if di < len(adapter.knn_texts):
+                            kt = adapter.knn_texts[di]
+                            if excl and excl.lower() in kt.lower():
+                                continue
+                            parts.append(kt[:95])
+            elif adapter.class_meta:
+                cm = adapter.class_meta.get(adapter.classes[c]) or {}
+                syms = cm.get("symbols") or []
+                if syms:
+                    parts.append("syms:" + ",".join(str(s) for s in syms[:5]))
+
+            ev_map[c] = (
+                f"(sim={top_sim:.2f}) "
+                + (" | ".join(parts) if parts else "(no close evidence)")
+            )
+        ev_per_query.append(ev_map)
+    return cand_lists, ev_per_query
 
 
 class AdapterRuntime:
@@ -110,6 +198,8 @@ class AdapterRuntime:
         self.active_adapter_id: Optional[str] = None
         self.swap_count: int = 0
         self.query_count: int = 0
+        self._general_reranker: Any = None
+        self._general_reranker_key: Optional[Tuple[str, str]] = None
 
     def register_dir(self, directory: str | os.PathLike[str]) -> List[str]:
         """Discover and load all `.safetensors` specialists in a directory."""
@@ -162,8 +252,10 @@ class AdapterRuntime:
         tensors = load_file(str(path))
         C = len(classes)
         bm25 = LexicalBM25Index.from_tensors(tensors, num_classes=C)
+        fswin = FullSourceWindowIndex.from_tensors(tensors, num_classes=C)
         class_prior = tensors["head.class_prior"].astype(np.float32) if "head.class_prior" in tensors else None
         prior_tau = float(manifest.get("prior_tau", 0.0))
+        escalate_threshold = float(manifest.get("escalate_threshold", 0.50))
 
         if adapter_kind == "lora_trained":
             lora_dir = path.parent / str(manifest.get("lora_adapter_dir", f"{aid}.lora"))
@@ -203,6 +295,8 @@ class AdapterRuntime:
                 class_prior=class_prior,
                 prior_tau=prior_tau,
                 bm25=bm25,
+                fswin=fswin,
+                escalate_threshold=escalate_threshold,
                 fusion_weights={"lora": 1.0 - float(manifest.get("lexical_weight", 0.15)), "bm25": float(manifest.get("lexical_weight", 0.15))},
                 lora_model=lora_model,
                 lora_tokenizer=lora_tok,
@@ -235,7 +329,16 @@ class AdapterRuntime:
             else:
                 knn_emb = None
             knn_lbl = tensors["knn.labels"].astype(np.int64) if "knn.labels" in tensors else None
+            knn_texts: Optional[List[str]] = None
+            if "knn.texts_zlib" in tensors:
+                import zlib
+                raw_kt = zlib.decompress(tensors["knn.texts_zlib"].astype(np.uint8).tobytes()).decode("utf-8")
+                knn_texts = raw_kt.split("\n") if raw_kt else []
             fusion_weights = manifest.get("fusion_weights")
+            rr_name_t1 = manifest.get("reranker_dir")
+            rr_dir_t1 = (path.parent / str(rr_name_t1)) if rr_name_t1 else None
+            if rr_dir_t1 is not None and not (rr_dir_t1 / "adapter_config.json").exists():
+                rr_dir_t1 = None
             load_ms = (time.perf_counter() - t0) * 1000.0
 
             loaded = LoadedAdapter(
@@ -258,8 +361,12 @@ class AdapterRuntime:
                 prior_tau=prior_tau,
                 knn_embeddings=knn_emb,
                 knn_labels=knn_lbl,
+                knn_texts=knn_texts,
                 bm25=bm25,
+                fswin=fswin,
                 fusion_weights=dict(fusion_weights) if isinstance(fusion_weights, dict) else None,
+                escalate_threshold=escalate_threshold,
+                reranker_dir=rr_dir_t1,
             )
         self._paths[aid] = path
         self._cache[aid] = loaded
@@ -356,64 +463,7 @@ class AdapterRuntime:
             w_b = float(fw.get("bm25", 0.15))
             probs = w_l * probs + w_b * p_bm25.astype(np.float64)
         # Note: Menon Logit Adjustment was already applied during training; do NOT double-debias!
-
-        # Optional cross-encoder reranking if trained with `--rerank`
-        if adapter.reranker_dir is not None and adapter.reranker_model_id:
-            probs = self._apply_reranker(adapter, batch_texts, probs)
         return probs.astype(np.float32)
-
-    def _apply_reranker(self, adapter: LoadedAdapter, batch_texts: List[str], probs: np.ndarray) -> np.ndarray:
-        import torch  # type: ignore
-        import torch.nn.functional as F  # type: ignore
-        from peft import PeftModel  # type: ignore
-        from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
-
-        if adapter.reranker_state is None:
-            dev = next(adapter.lora_model.parameters()).device
-            dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
-            tok = AutoTokenizer.from_pretrained(adapter.reranker_model_id, padding_side="left")
-            if tok.pad_token is None:
-                tok.pad_token = tok.eos_token
-            yes_id = tok.encode("yes", add_special_tokens=False)[0]
-            no_id = tok.encode("no", add_special_tokens=False)[0]
-            base_lm = AutoModelForCausalLM.from_pretrained(adapter.reranker_model_id, dtype=dtype)
-            model = PeftModel.from_pretrained(base_lm, str(adapter.reranker_dir)).merge_and_unload().to(dev).eval()
-            w_yn = model.get_output_embeddings().weight[[yes_id, no_id]].detach()
-            ev_path = adapter.reranker_dir / "evidence.json"
-            ev_cache = json.loads(ev_path.read_text(encoding="utf-8")) if ev_path.exists() else {}
-            adapter.reranker_state = (model, tok, w_yn, ev_cache, dev, dtype)
-
-        model, tok, w_yn, ev_cache, dev, dtype = adapter.reranker_state
-        C = len(adapter.classes)
-        K = min(adapter.reranker_top_k, C)
-        prefix = (
-            '<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. '
-            'Note that the answer can only be "yes" or "no".<|im_end|>\n<|im_start|>user\n'
-        )
-        suffix = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
-        instruct = "Determine whether this codebase module is the exact location of the query item."
-
-        rr_probs = np.zeros_like(probs, dtype=np.float64)
-        with torch.inference_mode():
-            for qi, qtxt in enumerate(batch_texts):
-                cands = list(np.argsort(-probs[qi])[:K])
-                prompts = []
-                for c in cands:
-                    cname = adapter.classes[c]
-                    evs = ev_cache.get(cname, [])[:4]
-                    doc = f"Module: {cname}. Evidence: {' ; '.join(evs)}"
-                    prompts.append(f"{prefix}<Instruct>: {instruct}\n<Query>: {qtxt[:140]}\n<Document>: {doc}{suffix}")
-                enc = tok(prompts, padding=True, truncation=True, max_length=256, return_tensors="pt").to(dev)
-                with torch.amp.autocast("cuda", dtype=dtype, enabled=(dev.type == "cuda")):
-                    h_last = model.model(
-                        input_ids=enc["input_ids"], attention_mask=enc["attention_mask"], use_cache=False
-                    ).last_hidden_state[:, -1, :]
-                    yn = h_last @ w_yn.T
-                sc = yn[:, 0].float() - yn[:, 1].float()
-                pk = F.softmax(sc, dim=-1).cpu().numpy()
-                for j, c in enumerate(cands):
-                    rr_probs[qi, c] = float(pk[j])
-        return 0.60 * probs + 0.40 * rr_probs
 
     def swap(self, adapter_id: str) -> Tuple[LoadedAdapter, float]:
         """Hot-swap the active specialist adapter (reloads from disk if evicted from LRU)."""
@@ -445,6 +495,170 @@ class AdapterRuntime:
             })
         return out
 
+    def _get_general_reranker(
+        self,
+        *,
+        reranker_path: Optional[str | Path] = None,
+        quant: str = "none",
+        reranker_model: Optional[str] = None,
+    ):
+        from graft.reranker import ListwiseCodeReranker, ensure_general_reranker
+
+        # Fail fast (before a multi-hundred-MB download) when the LLM extras are missing
+        import importlib.util
+
+        missing = [m for m in ("torch", "transformers", "peft") if importlib.util.find_spec(m) is None]
+        if missing:
+            raise RuntimeError(
+                f"`--rerank` needs {', '.join(missing)}: `pip install 'graft-ml[train]'`. Run `graft doctor` to check."
+            )
+        resolved_dir = ensure_general_reranker(adapter_path=reranker_path, variant=reranker_model)
+        key = (str(resolved_dir), str(quant))
+        if self._general_reranker is None or self._general_reranker_key != key:
+            self._general_reranker = ListwiseCodeReranker(
+                resolved_dir,
+                device=self.device,
+                quant=quant,
+            )
+            self._general_reranker_key = key
+        return self._general_reranker
+
+    def _apply_general_listwise_reranker(
+        self,
+        adapter: LoadedAdapter,
+        batch_texts: List[str],
+        probs: np.ndarray,
+        *,
+        sims: Optional[np.ndarray] = None,
+        reranker_path: Optional[str | Path] = None,
+        quant: str = "none",
+        tta_perms: int = 1,
+        blend_weight: float = 0.50,
+        reranker_model: Optional[str] = None,
+    ) -> np.ndarray:
+        reranker = self._get_general_reranker(reranker_path=reranker_path, quant=quant, reranker_model=reranker_model)
+        C = len(adapter.classes)
+        cand_lists, ev_per_query = build_rerank_inputs(adapter, batch_texts, probs, sims)
+
+        p_rr = reranker.score_candidates(
+            batch_texts,
+            cand_lists,
+            adapter.classes,
+            ev_per_query,
+            num_classes=C,
+            tta_perms=tta_perms,
+        )
+        blended = (1.0 - blend_weight) * probs.astype(np.float64) + blend_weight * p_rr.astype(np.float64)
+        blended /= np.maximum(blended.sum(axis=1, keepdims=True), 1e-12)
+        return blended.astype(np.float32)
+
+    def _stage1_hybrid(self, adapter: "LoadedAdapter", weight_src: "LoadedAdapter", batch_texts: List[str]):
+        """Tier-1 zero-backprop 4-way hybrid scoring. Returns `(probs, knn_sims_or_None)`."""
+        C = len(adapter.classes)
+        sims_out: Optional[np.ndarray] = None
+        # Mirror scanner identifier humanization for single-identifier queries (e.g., `pgstat_update_dbstats`)
+        enc_texts = []
+        for q in batch_texts:
+            qs = q.strip()
+            if " " not in qs and ("_" in qs or any(ch.isupper() for ch in qs[1:])):
+                sp = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", qs)
+                sp = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", sp).replace("_", " ").lower().strip()
+                enc_texts.append(f"{qs} {sp}" if sp and sp != qs.lower() else qs)
+            else:
+                enc_texts.append(qs)
+        active_lora = weight_src.lora if weight_src.apply_svd_lora else None
+        H = self.trunk.encode_texts(enc_texts, lora_adapters=active_lora)
+        X = H - weight_src.mu
+        if weight_src.whiten is not None:
+            X = X @ weight_src.whiten
+        Z = _l2_normalize(X, axis=-1)
+
+        W = weight_src.W_ridge
+        P = weight_src.proto
+        if W.shape[1] != C:
+            if W.shape[1] > C:
+                W = W[:, :C]
+                P = P[:C, :]
+            else:
+                W = np.pad(W, ((0, 0), (0, C - W.shape[1])))
+                P = np.pad(P, ((0, C - P.shape[0]), (0, 0)))
+
+        # Calibrated Ridge + prototype logits (robust to large N where Ridge outputs shrink to ~0.1)
+        r_raw = Z @ W
+        p_raw = Z @ P.T
+        if C >= 3:
+            r_z = (r_raw - r_raw.mean(axis=1, keepdims=True)) / np.maximum(r_raw.std(axis=1, keepdims=True), 1e-5)
+            p_z = (p_raw - p_raw.mean(axis=1, keepdims=True)) / np.maximum(p_raw.std(axis=1, keepdims=True), 1e-5)
+            logits = 0.70 * r_z * 1.4 + 0.30 * p_z * 1.4
+        else:
+            logits = 0.70 * r_raw * 6.0 + 0.30 * p_raw * 6.0
+        p_ridge = _softmax(logits)
+
+        has_knn = (
+            weight_src.knn_embeddings is not None
+            and weight_src.knn_labels is not None
+            and weight_src.knn_embeddings.shape[0] > 0
+            and weight_src is adapter
+        )
+        has_bm25 = weight_src.bm25 is not None and weight_src is adapter
+        has_fswin = weight_src.fswin is not None and weight_src is adapter
+
+        p_knn = None
+        if has_knn:
+            sims = Z @ weight_src.knn_embeddings.T  # type: ignore[union-attr]
+            sims_out = sims
+            k_nn = min(50, sims.shape[1])
+            top_idx = np.argpartition(-sims, k_nn - 1, axis=1)[:, :k_nn]
+            p_knn = np.zeros((Z.shape[0], C), dtype=np.float32)
+            for r_i in range(Z.shape[0]):
+                s_v = sims[r_i, top_idx[r_i]]
+                w_v = _softmax(s_v / 0.06)
+                lbls_i = weight_src.knn_labels[top_idx[r_i]]  # type: ignore[index]
+                np.add.at(p_knn[r_i], lbls_i[lbls_i < C], w_v[lbls_i < C])
+
+        p_bm25 = None
+        if has_bm25:
+            p_bm25, _ = weight_src.bm25.score_batch(batch_texts)  # type: ignore[union-attr]
+
+        p_fswin = None
+        has_fs_hit = None
+        if has_fswin:
+            p_fswin, has_fs_hit = weight_src.fswin.score_batch(batch_texts)  # type: ignore[union-attr]
+
+        # Combine available branches with DEV-tuned fusion weights (normalized over active branches)
+        fw = weight_src.fusion_weights or {"ridge": 0.04, "knn": 0.45, "bm25": 0.18, "fullsource": 0.52}
+        w_r = float(fw.get("ridge", 0.04))
+        w_k = float(fw.get("knn", 0.45)) if p_knn is not None else 0.0
+        w_b = float(fw.get("bm25", 0.18)) if p_bm25 is not None else 0.0
+        w_f = float(fw.get("fullsource", 0.52)) if p_fswin is not None else 0.0
+
+        w_base_sum = max(w_r + w_k + w_b, 1e-8)
+        p_base = (w_r / w_base_sum) * p_ridge
+        if p_knn is not None:
+            p_base = p_base + (w_k / w_base_sum) * p_knn
+        if p_bm25 is not None:
+            p_base = p_base + (w_b / w_base_sum) * p_bm25
+
+        if p_fswin is not None and has_fs_hit is not None and w_f > 0.0:
+            w_tot = w_base_sum + w_f
+            p_comb = (w_base_sum / w_tot) * p_base + (w_f / w_tot) * p_fswin
+            probs = np.where(has_fs_hit[:, None] > 0.5, p_comb, p_base)
+        else:
+            probs = p_base
+
+        # Menon post-hoc prior debiasing when class distribution is imbalanced
+        if (
+            weight_src.class_prior is not None
+            and weight_src.prior_tau > 0.0
+            and len(weight_src.class_prior) == C
+            and weight_src is adapter
+        ):
+            pi = np.maximum(weight_src.class_prior.astype(np.float64), 1e-6)
+            if float(pi.max() / pi.min()) > 1.5:
+                probs = probs / (pi[None, :] ** weight_src.prior_tau)
+                probs = probs / np.maximum(probs.sum(axis=1, keepdims=True), 1e-12)
+        return probs, sims_out
+
     def query(
         self,
         text: str,
@@ -452,13 +666,25 @@ class AdapterRuntime:
         *,
         top_k: int = 3,
         override_weights_from: Optional[str] = None,
+        rerank: bool = False,
+        reranker_path: Optional[str | Path] = None,
+        quant: str = "none",
+        tta_perms: int = 1,
+        escalate_threshold: Optional[float] = None,
+        reranker_model: Optional[str] = None,
     ) -> QueryResult:
-        """Run single-query inference against the active or specified 3.5 MB specialist."""
+        """Run single-query inference against the active or specified specialist."""
         results = self.query_batch(
             [text],
             adapter_ids=[adapter_id] if adapter_id is not None else None,
             top_k=top_k,
             override_weights_from=override_weights_from,
+            rerank=rerank,
+            reranker_path=reranker_path,
+            quant=quant,
+            tta_perms=tta_perms,
+            escalate_threshold=escalate_threshold,
+            reranker_model=reranker_model,
         )
         return results[0]
 
@@ -469,6 +695,12 @@ class AdapterRuntime:
         *,
         top_k: int = 3,
         override_weights_from: Optional[str] = None,
+        rerank: bool = False,
+        reranker_path: Optional[str | Path] = None,
+        quant: str = "none",
+        tta_perms: int = 1,
+        escalate_threshold: Optional[float] = None,
+        reranker_model: Optional[str] = None,
     ) -> List[QueryResult]:
         """Segmented heterogeneous multi-adapter batch query.
 
@@ -500,99 +732,46 @@ class AdapterRuntime:
             batch_texts = [texts[i] for i in indices]
             t0 = time.perf_counter()
             C = len(adapter.classes)
+            sims_for_rr: Optional[np.ndarray] = None
+            did_rerank = False
 
             if weight_src.adapter_kind == "lora_trained" and weight_src is adapter:
                 probs = self._score_lora_trained(adapter, batch_texts)
+                if adapter.fswin is not None:
+                    p_fs, has_fs = adapter.fswin.score_batch(batch_texts)
+                    p_fs64 = p_fs.astype(np.float64)
+                    probs = np.where(
+                        has_fs[:, None] > 0.5,
+                        0.72 * probs.astype(np.float64) + 0.28 * p_fs64,
+                        probs.astype(np.float64),
+                    )
+                    probs = (probs / np.maximum(probs.sum(axis=1, keepdims=True), 1e-12)).astype(np.float32)
             else:
-                # Mirror scanner identifier humanization for single-identifier queries (e.g., `pgstat_update_dbstats`)
-                enc_texts = []
-                for q in batch_texts:
-                    qs = q.strip()
-                    if " " not in qs and ("_" in qs or any(ch.isupper() for ch in qs[1:])):
-                        sp = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", qs)
-                        sp = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", sp).replace("_", " ").lower().strip()
-                        enc_texts.append(f"{qs} {sp}" if sp and sp != qs.lower() else qs)
-                    else:
-                        enc_texts.append(qs)
-                active_lora = weight_src.lora if weight_src.apply_svd_lora else None
-                H = self.trunk.encode_texts(enc_texts, lora_adapters=active_lora)
-                X = H - weight_src.mu
-                if weight_src.whiten is not None:
-                    X = X @ weight_src.whiten
-                Z = _l2_normalize(X, axis=-1)
+                probs, sims_for_rr = self._stage1_hybrid(adapter, weight_src, batch_texts)
 
-                W = weight_src.W_ridge
-                P = weight_src.proto
-                if W.shape[1] != C:
-                    if W.shape[1] > C:
-                        W = W[:, :C]
-                        P = P[:C, :]
-                    else:
-                        W = np.pad(W, ((0, 0), (0, C - W.shape[1])))
-                        P = np.pad(P, ((0, C - P.shape[0]), (0, 0)))
-
-                # Calibrated Ridge + prototype logits (robust to large N where Ridge outputs shrink to ~0.1)
-                r_raw = Z @ W
-                p_raw = Z @ P.T
-                if C >= 3:
-                    r_z = (r_raw - r_raw.mean(axis=1, keepdims=True)) / np.maximum(r_raw.std(axis=1, keepdims=True), 1e-5)
-                    p_z = (p_raw - p_raw.mean(axis=1, keepdims=True)) / np.maximum(p_raw.std(axis=1, keepdims=True), 1e-5)
-                    logits = 0.70 * r_z * 1.4 + 0.30 * p_z * 1.4
-                else:
-                    logits = 0.70 * r_raw * 6.0 + 0.30 * p_raw * 6.0
-                p_ridge = _softmax(logits)
-
-                has_knn = (
-                    weight_src.knn_embeddings is not None
-                    and weight_src.knn_labels is not None
-                    and weight_src.knn_embeddings.shape[0] > 0
-                    and weight_src is adapter
+            # Adapters compiled with `graft compile --train` carry a per-repo reranker and rerank by default
+            use_rr = bool(rerank) or (
+                adapter.reranker_dir is not None and (adapter.reranker_dir / "adapter_config.json").exists()
+            )
+            if use_rr and weight_src is adapter and C >= 2:
+                probs = self._apply_general_listwise_reranker(
+                    adapter,
+                    batch_texts,
+                    probs,
+                    sims=sims_for_rr,
+                    reranker_path=reranker_path or adapter.reranker_dir,
+                    quant=quant,
+                    tta_perms=tta_perms,
+                    reranker_model=reranker_model,
                 )
-                has_bm25 = weight_src.bm25 is not None and weight_src is adapter
-
-                p_knn = None
-                if has_knn:
-                    sims = Z @ weight_src.knn_embeddings.T  # type: ignore[union-attr]
-                    k_nn = min(50, sims.shape[1])
-                    top_idx = np.argpartition(-sims, k_nn - 1, axis=1)[:, :k_nn]
-                    p_knn = np.zeros((Z.shape[0], C), dtype=np.float32)
-                    for r_i in range(Z.shape[0]):
-                        s_v = sims[r_i, top_idx[r_i]]
-                        w_v = _softmax(s_v / 0.06)
-                        lbls_i = weight_src.knn_labels[top_idx[r_i]]  # type: ignore[index]
-                        np.add.at(p_knn[r_i], lbls_i[lbls_i < C], w_v[lbls_i < C])
-
-                p_bm25 = None
-                if has_bm25:
-                    p_bm25, _ = weight_src.bm25.score_batch(batch_texts)  # type: ignore[union-attr]
-
-                # Combine available branches with DEV-tuned fusion weights (normalized over active branches)
-                fw = weight_src.fusion_weights or {"ridge": 0.05, "knn": 0.65, "bm25": 0.30}
-                w_r = float(fw.get("ridge", 0.05))
-                w_k = float(fw.get("knn", 0.65)) if p_knn is not None else 0.0
-                w_b = float(fw.get("bm25", 0.30)) if p_bm25 is not None else 0.0
-                w_sum = max(w_r + w_k + w_b, 1e-8)
-                probs = (w_r / w_sum) * p_ridge
-                if p_knn is not None:
-                    probs = probs + (w_k / w_sum) * p_knn
-                if p_bm25 is not None:
-                    probs = probs + (w_b / w_sum) * p_bm25
-
-                # Menon post-hoc prior debiasing when class distribution is imbalanced
-                if (
-                    weight_src.class_prior is not None
-                    and weight_src.prior_tau > 0.0
-                    and len(weight_src.class_prior) == C
-                    and weight_src is adapter
-                ):
-                    pi = np.maximum(weight_src.class_prior.astype(np.float64), 1e-6)
-                    if float(pi.max() / pi.min()) > 1.5:
-                        probs = probs / (pi[None, :] ** weight_src.prior_tau)
-                        probs = probs / np.maximum(probs.sum(axis=1, keepdims=True), 1e-12)
+                did_rerank = True
 
             elapsed_ms = (time.perf_counter() - t0) * 1000.0
             per_item_ms = elapsed_ms / max(1, len(indices))
 
+            eff_thresh = float(
+                escalate_threshold if escalate_threshold is not None else adapter.escalate_threshold
+            )
             k = min(max(1, top_k), C)
             for row_i, orig_idx in enumerate(indices):
                 p_row = probs[row_i]
@@ -611,6 +790,9 @@ class AdapterRuntime:
                     prompt_tokens_saved=tokens_saved,
                     estimated_usd_saved=usd_saved,
                     meta=adapter.class_meta.get(best_label, {}),
+                    escalate=bool(best_conf < eff_thresh),
+                    escalate_threshold=eff_thresh,
+                    reranked=did_rerank,
                 )
             self.query_count += len(indices)
 

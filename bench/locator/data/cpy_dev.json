@@ -1,0 +1,2402 @@
+[
+  {
+    "kind": "function",
+    "raw": "_Py_atomic_store_uintptr",
+    "source_file": "Include/cpython/pyatomic.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/cpython",
+    "label_file": "Include/cpython/pyatomic.h"
+  },
+  {
+    "kind": "function",
+    "raw": "last_command_is",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_reset_empty_waiter",
+    "source_file": "Lib/asyncio/proactor_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/proactor_events.py"
+  },
+  {
+    "kind": "function",
+    "raw": "namedtuple",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_adjust_thread_count",
+    "source_file": "Lib/concurrent/futures/thread.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/thread.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_inject",
+    "source_file": "Lib/ctypes/macholib/dyld.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/macholib/dyld.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_end_of_line",
+    "source_file": "Lib/curses/textpad.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/textpad.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_normalize_uri",
+    "source_file": "Lib/dbm/sqlite3.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/sqlite3.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_write_headers",
+    "source_file": "Lib/email/generator.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/generator.py"
+  },
+  {
+    "kind": "function",
+    "raw": "ToUnicode",
+    "source_file": "Lib/encodings/idna.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/idna.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_get_pip_whl_path_ctx",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "clear_cdata_mode",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "set_cookie_if_ok",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py"
+  },
+  {
+    "kind": "function",
+    "raw": "stop_the_debugger",
+    "source_file": "Lib/idlelib/run.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/run.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_path_importer_cache",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py"
+  },
+  {
+    "kind": "function",
+    "raw": "JSONArray",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py"
+  },
+  {
+    "kind": "function",
+    "raw": "getSubject",
+    "source_file": "Lib/logging/handlers.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/handlers.py"
+  },
+  {
+    "kind": "function",
+    "raw": "send_handle",
+    "source_file": "Lib/multiprocessing/reduction.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/reduction.py"
+  },
+  {
+    "kind": "function",
+    "raw": "is_junction",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_combine_flags",
+    "source_file": "Lib/re/_compiler.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_compiler.py"
+  },
+  {
+    "kind": "function",
+    "raw": "TimeFromTicks",
+    "source_file": "Lib/sqlite3/dbapi2.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/dbapi2.py"
+  },
+  {
+    "kind": "function",
+    "raw": "add_argument",
+    "source_file": "Lib/argparse.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/argparse.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_print_dict",
+    "source_file": "Lib/sysconfig/__main__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__main__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_report_exception",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "get_or_create_nest",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "datum",
+    "source_file": "Lib/turtledemo/clock.py",
+    "label_coarse": "Lib/turtledemo",
+    "label_fine": "Lib/turtledemo",
+    "label_file": "Lib/turtledemo/clock.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_get_iter",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py"
+  },
+  {
+    "kind": "function",
+    "raw": "http_error_default",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py"
+  },
+  {
+    "kind": "function",
+    "raw": "request_uri",
+    "source_file": "Lib/wsgiref/util.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/util.py"
+  },
+  {
+    "kind": "function",
+    "raw": "appendChild",
+    "source_file": "Lib/xml/dom/minidom.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/minidom.py"
+  },
+  {
+    "kind": "function",
+    "raw": "add_dispatcher",
+    "source_file": "Lib/xmlrpc/server.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/server.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_check_zipfile",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "reset_tzpath",
+    "source_file": "Lib/zoneinfo/_tzpath.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_tzpath.py"
+  },
+  {
+    "kind": "function",
+    "raw": "pkg_recipes",
+    "source_file": "Mac/BuildScript/build-installer.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/BuildScript/build-installer.py"
+  },
+  {
+    "kind": "function",
+    "raw": "array_array_clear",
+    "source_file": "Modules/clinic/arraymodule.c.h",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/clinic",
+    "label_file": "Modules/clinic/arraymodule.c.h"
+  },
+  {
+    "kind": "function",
+    "raw": "func_traverse",
+    "source_file": "Objects/funcobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/funcobject.c"
+  },
+  {
+    "kind": "function",
+    "raw": "winsound_Beep",
+    "source_file": "PC/clinic/winsound.c.h",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/clinic/winsound.c.h"
+  },
+  {
+    "kind": "function",
+    "raw": "fetch_zip",
+    "source_file": "PCbuild/get_external.py",
+    "label_coarse": "PCbuild",
+    "label_fine": "PCbuild",
+    "label_file": "PCbuild/get_external.py"
+  },
+  {
+    "kind": "function",
+    "raw": "isNumeric",
+    "source_file": "Parser/asdl_c.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl_c.py"
+  },
+  {
+    "kind": "function",
+    "raw": "compile_and_marshal",
+    "source_file": "Programs/_freeze_module.c",
+    "label_coarse": "Programs",
+    "label_fine": "Programs",
+    "label_file": "Programs/_freeze_module.c"
+  },
+  {
+    "kind": "function",
+    "raw": "clear_pending_handling_thread",
+    "source_file": "Python/ceval_gil.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/ceval_gil.c"
+  },
+  {
+    "kind": "function",
+    "raw": "more_alts",
+    "source_file": "Tools/peg_generator/pegen/grammar_parser.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/peg_generator",
+    "label_file": "Tools/peg_generator/pegen/grammar_parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "handleSlideshow",
+    "source_file": "Doc/includes/minidom-example.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/includes/minidom-example.py"
+  },
+  {
+    "kind": "function",
+    "raw": "mytype_dealloc",
+    "source_file": "Include/cpython/object.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/cpython",
+    "label_file": "Include/cpython/object.h"
+  },
+  {
+    "kind": "function",
+    "raw": "push_input_trans",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_call_set_state",
+    "source_file": "Lib/asyncio/futures.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/futures.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_count_elements",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_process_worker",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py"
+  },
+  {
+    "kind": "function",
+    "raw": "find_library",
+    "source_file": "Lib/ctypes/_aix.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/_aix.py"
+  },
+  {
+    "kind": "function",
+    "raw": "do_command",
+    "source_file": "Lib/curses/textpad.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/textpad.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_commit",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py"
+  },
+  {
+    "kind": "function",
+    "raw": "encode_q",
+    "source_file": "Lib/email/_encoded_words.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_encoded_words.py"
+  },
+  {
+    "kind": "function",
+    "raw": "quopri_decode",
+    "source_file": "Lib/encodings/quopri_codec.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/quopri_codec.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_disable_pip_configuration_settings",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "parse_endtag",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "set_cookie",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py"
+  },
+  {
+    "kind": "function",
+    "raw": "help_source_selected",
+    "source_file": "Lib/idlelib/configdialog.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/configdialog.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_deps_from_requires_text",
+    "source_file": "Lib/importlib/metadata/__init__.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/metadata/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_scan_once",
+    "source_file": "Lib/json/scanner.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/scanner.py"
+  },
+  {
+    "kind": "function",
+    "raw": "createLock",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "get_server",
+    "source_file": "Lib/multiprocessing/managers.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/managers.py"
+  },
+  {
+    "kind": "function",
+    "raw": "is_absolute",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py"
+  },
+  {
+    "kind": "function",
+    "raw": "addgroup",
+    "source_file": "Lib/re/_parser.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_quote_value",
+    "source_file": "Lib/sqlite3/dump.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/dump.py"
+  },
+  {
+    "kind": "function",
+    "raw": "ios_ver",
+    "source_file": "Lib/platform.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/platform.py"
+  },
+  {
+    "kind": "function",
+    "raw": "get_path_names",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "selection",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "make_safe_parse_float",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "display_date_time",
+    "source_file": "Lib/turtledemo/clock.py",
+    "label_coarse": "Lib/turtledemo",
+    "label_fine": "Lib/turtledemo",
+    "label_file": "Lib/turtledemo/clock.py"
+  },
+  {
+    "kind": "function",
+    "raw": "assert_has_awaits",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py"
+  },
+  {
+    "kind": "function",
+    "raw": "to_bytes",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_needs_transcode",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py"
+  },
+  {
+    "kind": "function",
+    "raw": "isElementContent",
+    "source_file": "Lib/xml/dom/expatbuilder.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/dom/expatbuilder.py"
+  },
+  {
+    "kind": "function",
+    "raw": "getparser",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py"
+  },
+  {
+    "kind": "function",
+    "raw": "is_zipfile",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_parse_tz_delta",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py"
+  },
+  {
+    "kind": "function",
+    "raw": "isclean",
+    "source_file": "Mac/Extras.install.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/Extras.install.py"
+  },
+  {
+    "kind": "function",
+    "raw": "q_getitem",
+    "source_file": "Modules/arraymodule.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/arraymodule.c"
+  },
+  {
+    "kind": "function",
+    "raw": "typealias_reduce_impl",
+    "source_file": "Objects/typevarobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/typevarobject.c"
+  },
+  {
+    "kind": "function",
+    "raw": "find_terminator",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c"
+  },
+  {
+    "kind": "function",
+    "raw": "deltree",
+    "source_file": "PCbuild/rmpyc.py",
+    "label_coarse": "PCbuild",
+    "label_fine": "PCbuild",
+    "label_file": "PCbuild/rmpyc.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_PyTokenizer_Free",
+    "source_file": "Parser/lexer/state.c",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/lexer/state.c"
+  },
+  {
+    "kind": "function",
+    "raw": "malloc_wrapper",
+    "source_file": "Programs/_testembed.c",
+    "label_coarse": "Programs",
+    "label_fine": "Programs",
+    "label_file": "Programs/_testembed.c"
+  },
+  {
+    "kind": "function",
+    "raw": "specialize_class_call",
+    "source_file": "Python/specialize.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/specialize.c"
+  },
+  {
+    "kind": "function",
+    "raw": "fix_filenames",
+    "source_file": "Tools/c-analyzer/c_analyzer/info.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/c-analyzer",
+    "label_file": "Tools/c-analyzer/c_analyzer/info.py"
+  },
+  {
+    "kind": "function",
+    "raw": "find_pid",
+    "source_file": "Android/android.py",
+    "label_coarse": "other",
+    "label_fine": "Android",
+    "label_file": "Android/android.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_PyLocals_GetKind",
+    "source_file": "Include/internal/pycore_code.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/internal",
+    "label_file": "Include/internal/pycore_code.h"
+  },
+  {
+    "kind": "function",
+    "raw": "as_list",
+    "source_file": "Lib/_pyrepl/fancy_termios.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/fancy_termios.py"
+  },
+  {
+    "kind": "function",
+    "raw": "create_datagram_endpoint",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py"
+  },
+  {
+    "kind": "function",
+    "raw": "isdecimal",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_launch_processes",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py"
+  },
+  {
+    "kind": "function",
+    "raw": "get_shared",
+    "source_file": "Lib/ctypes/_aix.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/_aix.py"
+  },
+  {
+    "kind": "function",
+    "raw": "isxdigit",
+    "source_file": "Lib/curses/ascii.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/ascii.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_setval",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py"
+  },
+  {
+    "kind": "function",
+    "raw": "value_parser",
+    "source_file": "Lib/email/headerregistry.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/headerregistry.py"
+  },
+  {
+    "kind": "function",
+    "raw": "punycode_decode",
+    "source_file": "Lib/encodings/punycode.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/punycode.py"
+  },
+  {
+    "kind": "function",
+    "raw": "_get_pip_version",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py"
+  },
+  {
+    "kind": "function",
+    "raw": "set_cdata_mode",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "function",
+    "raw": "set_blocked_domains",
+    "source_file": "Lib/http/cookiejar.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookiejar.py"
+  },
+  {
+    "kind": "function",
+    "raw": "fix_win_hidpi",
+    "source_file": "Lib/idlelib/util.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/util.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "avail_out is non-zero in _BlocksOutputBuffer_Grow().",
+    "source_file": "Include/internal/pycore_blocks_output_buffer.h",
+    "label_coarse": "Include",
+    "label_fine": "Include/internal",
+    "label_file": "Include/internal/pycore_blocks_output_buffer.h"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unrecognised keyname `%s",
+    "source_file": "Lib/_pyrepl/keymap.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/keymap.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ssl_shutdown_timeout is only meaningful with ssl",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Field names cannot start with an underscore:",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "max_workers must be greater than 0",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "dylib %s could not be found",
+    "source_file": "Lib/ctypes/macholib/dyld.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/macholib/dyld.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "keys must be bytes or strings",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected ttext but found",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Truncated input data",
+    "source_file": "Lib/encodings/uu_codec.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/uu_codec.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot use altinstall and default_pip together",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "we should not get here!",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid header name %r",
+    "source_file": "Lib/http/client.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/client.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Failed getting geometry of maximized windows, because",
+    "source_file": "Lib/idlelib/zoomheight.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/zoomheight.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Module globals is missing a __spec__.loader",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unterminated string starting at",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "emit must be implemented",
+    "source_file": "Lib/logging/__init__.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "buffer length < offset",
+    "source_file": "Lib/multiprocessing/connection.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/connection.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "data must be str, not %s",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unknown group name %r",
+    "source_file": "Lib/re/_parser.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "One or more source or delivery addresses require",
+    "source_file": "Lib/smtplib.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/smtplib.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "tcl.h version (%s) doesn",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "parse_float must not return dicts or lists",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Mock object has no attribute",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Port out of range 0-65535",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Headers already set!",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unknown parse type in xi:include tag (%r)",
+    "source_file": "Lib/xml/etree/ElementInclude.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementInclude.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "dictionary key must be string",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "open() requires mode",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot pickle a ZoneInfo file created from a file stream.",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot find full version??",
+    "source_file": "Mac/BuildScript/build-installer.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/BuildScript/build-installer.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "argument must be a signal dict",
+    "source_file": "Modules/_decimal/_decimal.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_decimal",
+    "label_file": "Modules/_decimal/_decimal.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "No dict watcher set for ID %d",
+    "source_file": "Objects/dictobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/dictobject.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "type must be winreg.REG_SZ",
+    "source_file": "PC/winreg.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/winreg.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unrecognized platform: %s",
+    "source_file": "PCbuild/prepare_ssl.py",
+    "label_coarse": "PCbuild",
+    "label_fine": "PCbuild",
+    "label_file": "PCbuild/prepare_ssl.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Parser stack overflowed - Python source too complex to parse",
+    "source_file": "Parser/pegen_errors.c",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/pegen_errors.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Sign not allowed in string format specifier",
+    "source_file": "Python/formatter_unicode.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/formatter_unicode.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "this should not have been hit",
+    "source_file": "Tools/c-analyzer/c_parser/parser/_common.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/c-analyzer",
+    "label_file": "Tools/c-analyzer/c_parser/parser/_common.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Add the magic needed",
+    "source_file": "Doc/includes/email-read-alternative.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/includes/email-read-alternative.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "key definitions for %s clash",
+    "source_file": "Lib/_pyrepl/keymap.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/keymap.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "getaddrinfo() returned empty list",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Type names and field names must be strings",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Future in unexpected state",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Version number mismatch",
+    "source_file": "Lib/ctypes/__init__.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "no dbm clone found; tried %s",
+    "source_file": "Lib/dbm/__init__.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected atext but found",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unsupported error handling: {errors}",
+    "source_file": "Lib/encodings/idna.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/idna.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid attribute %r",
+    "source_file": "Lib/http/cookies.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/cookies.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "setrecursionlimit() takes no keyword arguments",
+    "source_file": "Lib/idlelib/run.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/run.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "attempted relative import with no known parent",
+    "source_file": "Lib/importlib/_bootstrap.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Out of range float values are not JSON compliant:",
+    "source_file": "Lib/json/encoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/encoder.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "context parameter only makes sense",
+    "source_file": "Lib/logging/handlers.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/handlers.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unable to start server",
+    "source_file": "Lib/multiprocessing/managers.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/managers.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unacceptable pattern: {!r}",
+    "source_file": "Lib/pathlib/_local.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_local.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "sub() takes from 3 to 5 positional arguments",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "astuple() should be called on dataclass instances",
+    "source_file": "Lib/dataclasses.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/dataclasses.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "tk.h version (%s) doesn",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "There is no nest behind this key",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "subtests cannot be run directly",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "local file error: not on local host",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "write() before start_response()",
+    "source_file": "Lib/wsgiref/handlers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/handlers.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "No module named expat; use SimpleXMLTreeBuilder instead",
+    "source_file": "Lib/xml/etree/ElementTree.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementTree.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "max gzipped payload length exceeded",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "read from closed file.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid TZif file: magic not found",
+    "source_file": "Lib/zoneinfo/_common.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_common.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Cannot find variable %s",
+    "source_file": "Mac/BuildScript/build-installer.py",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/BuildScript/build-installer.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected a type for 'send'",
+    "source_file": "Modules/_interpchannelsmodule.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/_interpchannelsmodule.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "character mapping must be in range(256)",
+    "source_file": "Objects/unicodeobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/unicodeobject.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "'sound' must be str, os.PathLike, or None, not %S",
+    "source_file": "PC/winsound.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/winsound.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Unmatched {} (found {})",
+    "source_file": "Parser/asdl.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid CFG, inconsistent stackdepth",
+    "source_file": "Python/flowgraph.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/flowgraph.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Bad mode, must be 0 <= mode <= 2",
+    "source_file": "Tools/peg_generator/peg_extension/peg_extension.c",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/peg_generator",
+    "label_file": "Tools/peg_generator/peg_extension/peg_extension.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "The last attribute value must be a string",
+    "source_file": "Doc/includes/newtypes/custom3.c",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/includes/newtypes/custom3.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "insufficient terminal (horizontal)",
+    "source_file": "Lib/_pyrepl/unix_console.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/unix_console.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "reuse_port not supported by socket module",
+    "source_file": "Lib/asyncio/base_events.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/base_events.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Counter.fromkeys() is undefined.  Use Counter(iterable) instead.",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot schedule new futures after",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected keyword argument(s) %s",
+    "source_file": "Lib/ctypes/__init__.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "values must be bytes or strings",
+    "source_file": "Lib/dbm/dumb.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/dumb.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid application MIME subtype",
+    "source_file": "Lib/email/mime/application.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/mime/application.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "incompatible codecs in module",
+    "source_file": "Lib/encodings/__init__.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unreasonable length http version",
+    "source_file": "Lib/http/server.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/server.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Index %s precedes the analyzed statement",
+    "source_file": "Lib/idlelib/hyperparser.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/hyperparser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "no built-in module named",
+    "source_file": "Lib/importlib/_bootstrap.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Expecting property name enclosed in double quotes",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Invalid listener specifier %r",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "did not receive acknowledgement of fd",
+    "source_file": "Lib/multiprocessing/reduction.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/reduction.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "argument should be a str or an os.PathLike",
+    "source_file": "Lib/pathlib/_local.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_local.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ASCII and UNICODE flags are incompatible",
+    "source_file": "Lib/re/_parser.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Non-Ascii85 digit found: %c",
+    "source_file": "Lib/base64.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/base64.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "wm_attribute() options have been specified as",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "File must be opened in binary mode, e.g. use `open(",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Must supply at least one keyword argument with patch.multiple",
+    "source_file": "Lib/unittest/mock.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/mock.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "AbstractDigestAuthHandler does not support",
+    "source_file": "Lib/urllib/request.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/request.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Header names/values must be",
+    "source_file": "Lib/wsgiref/headers.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/headers.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "xi:fallback tag must be child of xi:include (%r)",
+    "source_file": "Lib/xml/etree/ElementInclude.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/etree/ElementInclude.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot marshal %s objects",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "tell on closed file.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "read() didn't return enough bytes",
+    "source_file": "Modules/arraymodule.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules",
+    "label_file": "Modules/arraymodule.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "PyBuffer_ToContiguous: len != view->len",
+    "source_file": "Objects/memoryobject.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/memoryobject.c"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Query returns more than %zd characters",
+    "source_file": "PC/_wmimodule.cpp",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/_wmimodule.cpp"
+  },
+  {
+    "kind": "comment",
+    "raw": "Macro for implementing rich comparisons",
+    "source_file": "Include/object.h",
+    "label_coarse": "Include",
+    "label_fine": "Include",
+    "label_file": "Include/object.h"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return what should be in the left-hand margin for line",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Raised when the Queue.put_nowait() method is called on a full Queue.",
+    "source_file": "Lib/asyncio/queues.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/queues.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a new subclass of tuple with named fields.",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sets the result of the future as being the given exception.",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "This class represents the Python library itself.  It allows",
+    "source_file": "Lib/ctypes/__init__.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Draw a rectangle with corners at the provided upper-left",
+    "source_file": "Lib/curses/textpad.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/textpad.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Guess which db package to use to open a db file.",
+    "source_file": "Lib/dbm/__init__.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "If input token contains ASCII non-printables, register a defect.",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the length of str, considering only characters below max.",
+    "source_file": "Lib/encodings/punycode.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/punycode.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Helper to support a clean default uninstall process on Windows",
+    "source_file": "Lib/ensurepip/__init__.py",
+    "label_coarse": "Lib/ensurepip",
+    "label_fine": "Lib/ensurepip",
+    "label_file": "Lib/ensurepip/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return full source of start tag: '<...>'.",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the server software version string.",
+    "source_file": "Lib/http/server.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/server.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "A call-tip widget for tkinter text widgets.",
+    "source_file": "Lib/idlelib/calltip_w.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/calltip_w.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the path to the *resource* as an actual file system path.",
+    "source_file": "Lib/importlib/resources/_functional.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/resources/_functional.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the Python representation of ``s`` (a ``str`` instance",
+    "source_file": "Lib/json/decoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/decoder.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Resolve a dotted name to a global object.",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Requests that the underlying shared memory block be destroyed.",
+    "source_file": "Lib/multiprocessing/shared_memory.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/shared_memory.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Path subclass for Windows systems.",
+    "source_file": "Lib/pathlib/_local.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_local.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Try to apply the pattern to all of the string, returning",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Helper that wraps execution of SQL code.",
+    "source_file": "Lib/sqlite3/__main__.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/__main__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Closely emulate the interactive Python console.",
+    "source_file": "Lib/code.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/code.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Initialize the module as appropriate for POSIX systems.",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create window with coordinates x1,y1,x2,y2.",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Flags that map to parsed keys/namespaces.",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Fail if the two objects are equal as determined by the '!='",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Join a base URL and a possibly relative URL to form an absolute",
+    "source_file": "Lib/urllib/parse.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/parse.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Wrapper to convert file-like objects to iterables",
+    "source_file": "Lib/wsgiref/util.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/util.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Report the start of the DTD declarations, if the document",
+    "source_file": "Lib/xml/sax/handler.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/sax/handler.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Registers the XML-RPC multicall method in the system",
+    "source_file": "Lib/xmlrpc/server.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/server.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Open the ZIP file with mode read 'r', write 'w', exclusive create 'x',",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Generate number of seconds since 1970 *in the local time*.",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "This wrapper program executes a python executable hidden inside an",
+    "source_file": "Mac/Tools/pythonw.c",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/Tools/pythonw.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "The number closest to the first operand that is in the direction towards",
+    "source_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_decimal",
+    "label_file": "Modules/_decimal/libmpdec/mpdecimal.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "There is a used pool for this size class.",
+    "source_file": "Objects/obmalloc.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/obmalloc.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Installations from the Microsoft Store will set the same registry keys,",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Tokenize the given buffer. Yield Token objects.",
+    "source_file": "Parser/asdl.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Lock support. It has to be implemented as semaphores.",
+    "source_file": "Python/thread_nt.h",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/thread_nt.h"
+  },
+  {
+    "kind": "comment",
+    "raw": "Source writing bytecode: small",
+    "source_file": "Tools/importbench/importbench.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/importbench",
+    "label_file": "Tools/importbench/importbench.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Transform a monitoring event signature into RST nodes.",
+    "source_file": "Doc/tools/extensions/pyspecific.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/extensions/pyspecific.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Garbage Collection Support",
+    "source_file": "Include/objimpl.h",
+    "label_coarse": "Include",
+    "label_fine": "Include",
+    "label_file": "Include/objimpl.h"
+  },
+  {
+    "kind": "comment",
+    "raw": "Wait for an event. The return value is True if an event is",
+    "source_file": "Lib/_pyrepl/console.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/console.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Start a socket server, call back for each client connected.",
+    "source_file": "Lib/asyncio/streams.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/streams.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "A more or less complete user-defined wrapper around list objects.",
+    "source_file": "Lib/collections/__init__.py",
+    "label_coarse": "Lib/collections",
+    "label_fine": "Lib/collections",
+    "label_file": "Lib/collections/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Sets the return value of work associated with the future.",
+    "source_file": "Lib/concurrent/futures/_base.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/_base.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Structure with big endian byte order",
+    "source_file": "Lib/ctypes/_endian.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/_endian.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Editing widget using the interior of a window object.",
+    "source_file": "Lib/curses/textpad.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/textpad.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Open or create database at path given by *file*.",
+    "source_file": "Lib/dbm/__init__.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Fold TokenList 'part' into the 'lines' list as mime parameters.",
+    "source_file": "Lib/email/_header_value_parser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/_header_value_parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return a pair (index, pos), indicating the next occurrence of",
+    "source_file": "Lib/encodings/punycode.py",
+    "label_coarse": "Lib/encodings",
+    "label_fine": "Lib/encodings",
+    "label_file": "Lib/encodings/punycode.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Reset this instance.  Loses all unprocessed data.",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Indicate that the last header line has been sent to the server.",
+    "source_file": "Lib/http/client.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/client.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create search dialog for finding and replacing text.",
+    "source_file": "Lib/idlelib/replace.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/replace.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Get all ``Distribution`` instances in the current environment.",
+    "source_file": "Lib/importlib/metadata/__init__.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/metadata/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance",
+    "source_file": "Lib/json/__init__.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Configure a handler from a dictionary.",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Close each file descriptor given as an argument",
+    "source_file": "Lib/multiprocessing/util.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/util.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns whether the path is absolute, i.e. unaffected by the",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the string obtained by replacing the leftmost",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Override runsource, the core of the InteractiveConsole REPL.",
+    "source_file": "Lib/sqlite3/__main__.py",
+    "label_coarse": "Lib/sqlite3",
+    "label_fine": "Lib/sqlite3",
+    "label_file": "Lib/sqlite3/__main__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Allow simple extension commands",
+    "source_file": "Lib/imaplib.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/imaplib.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return a path corresponding to the scheme.",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return true if this widget is mapped.",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return a `TOMLDecodeError` where error message is suffixed with",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Just like self.assertTrue(a is not b), but with a nicer default message.",
+    "source_file": "Lib/unittest/case.py",
+    "label_coarse": "Lib/unittest",
+    "label_fine": "Lib/unittest",
+    "label_file": "Lib/unittest/case.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "class to add info() and geturl() methods to an open file.",
+    "source_file": "Lib/urllib/response.py",
+    "label_coarse": "Lib/urllib",
+    "label_fine": "Lib/urllib",
+    "label_file": "Lib/urllib/response.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "WSGI file wrapper as defined in PEP 3333",
+    "source_file": "Lib/wsgiref/types.py",
+    "label_coarse": "Lib/wsgiref",
+    "label_fine": "Lib/wsgiref",
+    "label_file": "Lib/wsgiref/types.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Receive notification of a skipped entity.",
+    "source_file": "Lib/xml/sax/handler.py",
+    "label_coarse": "Lib/xml",
+    "label_fine": "Lib/xml",
+    "label_file": "Lib/xml/sax/handler.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Indicates an XML-RPC fault package.",
+    "source_file": "Lib/xmlrpc/client.py",
+    "label_coarse": "Lib/xmlrpc",
+    "label_fine": "Lib/xmlrpc",
+    "label_file": "Lib/xmlrpc/client.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return file-like object for 'name'.",
+    "source_file": "Lib/zipfile/__init__.py",
+    "label_coarse": "Lib/zipfile",
+    "label_fine": "Lib/zipfile",
+    "label_file": "Lib/zipfile/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Convert from datetime in UTC to datetime in local time",
+    "source_file": "Lib/zoneinfo/_zoneinfo.py",
+    "label_coarse": "Lib/zoneinfo",
+    "label_fine": "Lib/zoneinfo",
+    "label_file": "Lib/zoneinfo/_zoneinfo.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Note: don't call 'realpath', that will",
+    "source_file": "Mac/Tools/pythonw.c",
+    "label_coarse": "Mac",
+    "label_fine": "Mac",
+    "label_file": "Mac/Tools/pythonw.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Detect cases of certain overflow/underflow in the power function.",
+    "source_file": "Modules/_decimal/libmpdec/mpdecimal.c",
+    "label_coarse": "Modules",
+    "label_fine": "Modules/_decimal",
+    "label_file": "Modules/_decimal/libmpdec/mpdecimal.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "UnicodeError extends ValueError",
+    "source_file": "Objects/exceptions.c",
+    "label_coarse": "Objects",
+    "label_fine": "Objects",
+    "label_file": "Objects/exceptions.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Not found in builtins - look in customized commands.",
+    "source_file": "PC/launcher.c",
+    "label_coarse": "PC",
+    "label_fine": "PC",
+    "label_file": "PC/launcher.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return list of C argument info, one for each field.",
+    "source_file": "Parser/asdl_c.py",
+    "label_coarse": "Parser",
+    "label_fine": "Parser",
+    "label_file": "Parser/asdl_c.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "All of the code in this function must only use async-signal-safe functions,",
+    "source_file": "Python/pylifecycle.c",
+    "label_coarse": "Python",
+    "label_fine": "Python",
+    "label_file": "Python/pylifecycle.c"
+  },
+  {
+    "kind": "comment",
+    "raw": "Generate C pre-processor options (-D, -U, -I) as used by at least",
+    "source_file": "Tools/c-analyzer/distutils/ccompiler.py",
+    "label_coarse": "Tools",
+    "label_fine": "Tools/c-analyzer",
+    "label_file": "Tools/c-analyzer/distutils/ccompiler.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Parse platform information from arguments",
+    "source_file": "Doc/tools/extensions/availability.py",
+    "label_coarse": "other",
+    "label_fine": "Doc",
+    "label_file": "Doc/tools/extensions/availability.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Hide GCC attributes from compilers that don't support them.",
+    "source_file": "Include/pyport.h",
+    "label_coarse": "Include",
+    "label_fine": "Include",
+    "label_file": "Include/pyport.h"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the 0-based index of the word break following p most",
+    "source_file": "Lib/_pyrepl/reader.py",
+    "label_coarse": "Lib/_pyrepl",
+    "label_fine": "Lib/_pyrepl",
+    "label_file": "Lib/_pyrepl/reader.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return True if obj is a coroutine object.",
+    "source_file": "Lib/asyncio/coroutines.py",
+    "label_coarse": "Lib/asyncio",
+    "label_fine": "Lib/asyncio",
+    "label_file": "Lib/asyncio/coroutines.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Implements ProcessPoolExecutor.",
+    "source_file": "Lib/concurrent/futures/process.py",
+    "label_coarse": "Lib/concurrent",
+    "label_fine": "Lib/concurrent",
+    "label_file": "Lib/concurrent/futures/process.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "For a potential path iterator, add DYLD_IMAGE_SUFFIX semantics",
+    "source_file": "Lib/ctypes/macholib/dyld.py",
+    "label_coarse": "Lib/ctypes",
+    "label_fine": "Lib/ctypes",
+    "label_file": "Lib/ctypes/macholib/dyld.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Wrapper function that initializes curses and calls another function,",
+    "source_file": "Lib/curses/__init__.py",
+    "label_coarse": "Lib/curses",
+    "label_fine": "Lib/curses",
+    "label_file": "Lib/curses/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Open a dbm.sqlite3 database and return the dbm object.",
+    "source_file": "Lib/dbm/sqlite3.py",
+    "label_coarse": "Lib/dbm",
+    "label_fine": "Lib/dbm",
+    "label_file": "Lib/dbm/sqlite3.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Parse all remaining data and return the root message object.",
+    "source_file": "Lib/email/feedparser.py",
+    "label_coarse": "Lib/email",
+    "label_fine": "Lib/email",
+    "label_file": "Lib/email/feedparser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Initialize and reset this instance.",
+    "source_file": "Lib/html/parser.py",
+    "label_coarse": "Lib/html",
+    "label_fine": "Lib/html",
+    "label_file": "Lib/html/parser.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Connect to the host and port specified in __init__.",
+    "source_file": "Lib/http/client.py",
+    "label_coarse": "Lib/http",
+    "label_fine": "Lib/http",
+    "label_file": "Lib/http/client.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Mimic Text auto-scrolling when dragging outside of it.",
+    "source_file": "Lib/idlelib/sidebar.py",
+    "label_coarse": "Lib/idlelib",
+    "label_fine": "Lib/idlelib",
+    "label_file": "Lib/idlelib/sidebar.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Returns a tuple of (parent-module-name, parent-path-attr-name)",
+    "source_file": "Lib/importlib/_bootstrap_external.py",
+    "label_coarse": "Lib/importlib",
+    "label_fine": "Lib/importlib",
+    "label_file": "Lib/importlib/_bootstrap_external.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Constructor for JSONEncoder, with sensible defaults.",
+    "source_file": "Lib/json/encoder.py",
+    "label_coarse": "Lib/json",
+    "label_fine": "Lib/json",
+    "label_file": "Lib/json/encoder.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "For ConvertingXXX's, this mixin class provides common functions",
+    "source_file": "Lib/logging/config.py",
+    "label_coarse": "Lib/logging",
+    "label_fine": "Lib/logging",
+    "label_file": "Lib/logging/config.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Whether there is any input available to be read",
+    "source_file": "Lib/multiprocessing/connection.py",
+    "label_coarse": "Lib/multiprocessing",
+    "label_fine": "Lib/multiprocessing",
+    "label_file": "Lib/multiprocessing/connection.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Normalize the case of the path.",
+    "source_file": "Lib/pathlib/_abc.py",
+    "label_coarse": "Lib/pathlib",
+    "label_fine": "Lib/pathlib",
+    "label_file": "Lib/pathlib/_abc.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return an iterator over all non-overlapping matches in the",
+    "source_file": "Lib/re/__init__.py",
+    "label_coarse": "Lib/re",
+    "label_fine": "Lib/re",
+    "label_file": "Lib/re/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "new(name, data=b'', **kwargs) - Return a new hashing object using the",
+    "source_file": "Lib/hashlib.py",
+    "label_coarse": "Lib/stdlib_root",
+    "label_fine": "Lib",
+    "label_file": "Lib/hashlib.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Return the value of a single variable using the dictionary returned by",
+    "source_file": "Lib/sysconfig/__init__.py",
+    "label_coarse": "Lib/sysconfig",
+    "label_fine": "Lib/sysconfig",
+    "label_file": "Lib/sysconfig/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Add tag NEWTAG to all items with TAGORID.",
+    "source_file": "Lib/tkinter/__init__.py",
+    "label_coarse": "Lib/tkinter",
+    "label_fine": "Lib/tkinter",
+    "label_file": "Lib/tkinter/__init__.py"
+  },
+  {
+    "kind": "comment",
+    "raw": "Parse TOML from a binary file object.",
+    "source_file": "Lib/tomllib/_parser.py",
+    "label_coarse": "Lib/tomllib",
+    "label_fine": "Lib/tomllib",
+    "label_file": "Lib/tomllib/_parser.py"
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "datasets": {
     "postgres": {
       "repo": "postgres/postgres",
@@ -30,9 +30,18 @@
       "top5_pct": 87.83,
       "mrr": 0.7575,
       "by_kind": {
-        "function": {"top1_pct": 73.0, "top5_pct": 89.0},
-        "errmsg": {"top1_pct": 73.0, "top5_pct": 92.0},
-        "comment": {"top1_pct": 53.0, "top5_pct": 82.5}
+        "function": {
+          "top1_pct": 73.0,
+          "top5_pct": 89.0
+        },
+        "errmsg": {
+          "top1_pct": 73.0,
+          "top5_pct": 92.0
+        },
+        "comment": {
+          "top1_pct": 53.0,
+          "top5_pct": 82.5
+        }
       }
     },
     "pg_test29_default_repo": {
@@ -41,9 +50,18 @@
       "top5_pct": 88.0,
       "mrr": 0.7581,
       "by_kind": {
-        "function": {"top1_pct": 74.0, "top5_pct": 90.0},
-        "errmsg": {"top1_pct": 66.0, "top5_pct": 91.0},
-        "comment": {"top1_pct": 59.0, "top5_pct": 83.0}
+        "function": {
+          "top1_pct": 74.0,
+          "top5_pct": 90.0
+        },
+        "errmsg": {
+          "top1_pct": 66.0,
+          "top5_pct": 91.0
+        },
+        "comment": {
+          "top1_pct": 59.0,
+          "top5_pct": 83.0
+        }
       }
     },
     "pg_dev_examples_t1": {
@@ -55,9 +73,18 @@
       "top5_pct": 88.33,
       "mrr": 0.7699,
       "by_kind": {
-        "function": {"top1_pct": 77.0, "top5_pct": 93.5},
-        "errmsg": {"top1_pct": 72.0, "top5_pct": 91.5},
-        "comment": {"top1_pct": 55.0, "top5_pct": 80.0}
+        "function": {
+          "top1_pct": 77.0,
+          "top5_pct": 93.5
+        },
+        "errmsg": {
+          "top1_pct": 72.0,
+          "top5_pct": 91.5
+        },
+        "comment": {
+          "top1_pct": 55.0,
+          "top5_pct": 80.0
+        }
       }
     },
     "pg_test29_examples_t1": {
@@ -66,9 +93,18 @@
       "top5_pct": 87.67,
       "mrr": 0.7816,
       "by_kind": {
-        "function": {"top1_pct": 81.0, "top5_pct": 91.0},
-        "errmsg": {"top1_pct": 68.0, "top5_pct": 91.0},
-        "comment": {"top1_pct": 63.0, "top5_pct": 81.0}
+        "function": {
+          "top1_pct": 81.0,
+          "top5_pct": 91.0
+        },
+        "errmsg": {
+          "top1_pct": 68.0,
+          "top5_pct": 91.0
+        },
+        "comment": {
+          "top1_pct": 63.0,
+          "top5_pct": 81.0
+        }
       }
     },
     "pg_dev_train_repo": {
@@ -80,9 +116,18 @@
       "top5_pct": 91.83,
       "mrr": 0.7843,
       "by_kind": {
-        "function": {"top1_pct": 76.0, "top5_pct": 94.0},
-        "errmsg": {"top1_pct": 76.5, "top5_pct": 96.5},
-        "comment": {"top1_pct": 54.0, "top5_pct": 85.0}
+        "function": {
+          "top1_pct": 76.0,
+          "top5_pct": 94.0
+        },
+        "errmsg": {
+          "top1_pct": 76.5,
+          "top5_pct": 96.5
+        },
+        "comment": {
+          "top1_pct": 54.0,
+          "top5_pct": 85.0
+        }
       }
     },
     "pg_test29_train_repo": {
@@ -91,9 +136,18 @@
       "top5_pct": 89.33,
       "mrr": 0.7709,
       "by_kind": {
-        "function": {"top1_pct": 79.0, "top5_pct": 88.0},
-        "errmsg": {"top1_pct": 67.0, "top5_pct": 95.0},
-        "comment": {"top1_pct": 58.0, "top5_pct": 85.0}
+        "function": {
+          "top1_pct": 79.0,
+          "top5_pct": 88.0
+        },
+        "errmsg": {
+          "top1_pct": 67.0,
+          "top5_pct": 95.0
+        },
+        "comment": {
+          "top1_pct": 58.0,
+          "top5_pct": 85.0
+        }
       }
     },
     "pg_test29_examples_train": {
@@ -103,9 +157,18 @@
       "top5_pct": 91.67,
       "mrr": 0.7717,
       "by_kind": {
-        "function": {"top1_pct": 79.0, "top5_pct": 91.0},
-        "errmsg": {"top1_pct": 64.0, "top5_pct": 95.0},
-        "comment": {"top1_pct": 59.0, "top5_pct": 89.0}
+        "function": {
+          "top1_pct": 79.0,
+          "top5_pct": 91.0
+        },
+        "errmsg": {
+          "top1_pct": 64.0,
+          "top5_pct": 95.0
+        },
+        "comment": {
+          "top1_pct": 59.0,
+          "top5_pct": 89.0
+        }
       }
     },
     "pg_test29_train_rerank_repo": {
@@ -126,9 +189,18 @@
       "top5_pct": 83.67,
       "mrr": 0.7349,
       "by_kind": {
-        "function": {"top1_pct": 67.0, "top5_pct": 86.0},
-        "errmsg": {"top1_pct": 60.0, "top5_pct": 78.0},
-        "comment": {"top1_pct": 71.0, "top5_pct": 87.0}
+        "function": {
+          "top1_pct": 67.0,
+          "top5_pct": 86.0
+        },
+        "errmsg": {
+          "top1_pct": 60.0,
+          "top5_pct": 78.0
+        },
+        "comment": {
+          "top1_pct": 71.0,
+          "top5_pct": 87.0
+        }
       }
     },
     "cpython_test45_default_repo_auto64": {
@@ -159,23 +231,447 @@
     }
   },
   "research_round1_results": {
-    "stock_0_1_0_cli_test29": {"top1_pct": 4.6, "top5_pct": 21.0},
-    "baseline_qwen3_06b_l14_test29": {"top1_pct": 27.33, "top5_pct": 55.67, "mrr": 0.402},
-    "tier1_frozen_hybrid_06b_test29": {"top1_pct": 70.0, "top5_pct": 89.0, "mrr": 0.784},
-    "tier2a_lora_06b_ens_test29": {"top1_pct": 76.0, "top5_pct": 89.67, "mrr": 0.8229},
-    "tier2b_lora_06b_plus_ce06b_test29": {"top1_pct": 77.67, "top5_pct": 92.0, "mrr": 0.8407},
-    "tier3_7lora_super_ens_test29": {"top1_pct": 78.33, "top5_pct": 91.33, "mrr": 0.8466},
+    "stock_0_1_0_cli_test29": {
+      "top1_pct": 4.6,
+      "top5_pct": 21.0
+    },
+    "baseline_qwen3_06b_l14_test29": {
+      "top1_pct": 27.33,
+      "top5_pct": 55.67,
+      "mrr": 0.402
+    },
+    "tier1_frozen_hybrid_06b_test29": {
+      "top1_pct": 70.0,
+      "top5_pct": 89.0,
+      "mrr": 0.784
+    },
+    "tier2a_lora_06b_ens_test29": {
+      "top1_pct": 76.0,
+      "top5_pct": 89.67,
+      "mrr": 0.8229
+    },
+    "tier2b_lora_06b_plus_ce06b_test29": {
+      "top1_pct": 77.67,
+      "top5_pct": 92.0,
+      "mrr": 0.8407
+    },
+    "tier3_7lora_super_ens_test29": {
+      "top1_pct": 78.33,
+      "top5_pct": 91.33,
+      "mrr": 0.8466
+    },
     "tier4_super_ens_plus_ce06b_4b_test29": {
       "top1_pct": 78.0,
       "top5_pct": 95.0,
       "mrr": 0.8513,
       "by_kind": {
-        "function": {"top1_pct": 89.0, "top5_pct": 98.0},
-        "errmsg": {"top1_pct": 72.0, "top5_pct": 97.0},
-        "comment": {"top1_pct": 73.0, "top5_pct": 90.0}
+        "function": {
+          "top1_pct": 89.0,
+          "top5_pct": 98.0
+        },
+        "errmsg": {
+          "top1_pct": 72.0,
+          "top5_pct": 97.0
+        },
+        "comment": {
+          "top1_pct": 73.0,
+          "top5_pct": 90.0
+        }
       }
     },
-    "tier4_realistic_nl_300": {"top1_pct": 80.33, "top5_pct": 96.67, "mrr": 0.8732},
+    "tier4_realistic_nl_300": {
+      "top1_pct": 80.33,
+      "top5_pct": 96.67,
+      "mrr": 0.8732
+    },
     "escalation_90pct_accuracy_coverage": 0.78
+  },
+  "cli_v0_1_2_results": {
+    "grouping": "directory-tree partition, --max-classes 96 (shipped default)",
+    "hardware": "1x NVIDIA L40S",
+    "runs": [
+      {
+        "repo": "postgres",
+        "split": "dev",
+        "config": "graft compile",
+        "modules": 78,
+        "frozen": {
+          "top1": 69.0,
+          "top5": 90.33,
+          "mrr": 0.7783,
+          "accepted_cov_pct": 43.17,
+          "accepted_top1_pct": 89.96
+        },
+        "native": {
+          "top1": 67.17,
+          "top5": 88.5,
+          "mrr": 0.761
+        }
+      },
+      {
+        "repo": "postgres",
+        "split": "dev",
+        "config": "graft query --rerank (3b)",
+        "modules": 78,
+        "frozen": {
+          "top1": 69.0,
+          "top5": 91.33,
+          "mrr": 0.7852,
+          "accepted_cov_pct": 49.67,
+          "accepted_top1_pct": 89.6
+        },
+        "native": {
+          "top1": 67.67,
+          "top5": 89.83,
+          "mrr": 0.771
+        }
+      },
+      {
+        "repo": "postgres",
+        "split": "dev",
+        "config": "graft compile --train",
+        "modules": 78,
+        "frozen": {
+          "top1": 70.67,
+          "top5": 91.17,
+          "mrr": 0.7939,
+          "accepted_cov_pct": 66.0,
+          "accepted_top1_pct": 85.86
+        },
+        "native": {
+          "top1": 69.5,
+          "top5": 89.17,
+          "mrr": 0.7795
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "dev",
+        "config": "graft compile",
+        "modules": 96,
+        "frozen": {
+          "top1": 66.67,
+          "top5": 84.0,
+          "mrr": 0.7365,
+          "accepted_cov_pct": 37.33,
+          "accepted_top1_pct": 91.96
+        },
+        "native": {
+          "top1": 64.67,
+          "top5": 82.67,
+          "mrr": 0.7211
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "dev",
+        "config": "graft query --rerank (3b)",
+        "modules": 96,
+        "frozen": {
+          "top1": 67.33,
+          "top5": 85.0,
+          "mrr": 0.7486,
+          "accepted_cov_pct": 48.0,
+          "accepted_top1_pct": 93.06
+        },
+        "native": {
+          "top1": 65.0,
+          "top5": 84.0,
+          "mrr": 0.7342
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "dev",
+        "config": "graft compile --train",
+        "modules": 96,
+        "frozen": {
+          "top1": 70.33,
+          "top5": 86.33,
+          "mrr": 0.7721,
+          "accepted_cov_pct": 58.0,
+          "accepted_top1_pct": 92.53
+        },
+        "native": {
+          "top1": 68.67,
+          "top5": 86.33,
+          "mrr": 0.7615
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "dev",
+        "config": "graft compile",
+        "modules": 71,
+        "frozen": {
+          "top1": 69.33,
+          "top5": 89.67,
+          "mrr": 0.7799,
+          "accepted_cov_pct": 46.67,
+          "accepted_top1_pct": 90.71
+        },
+        "native": {
+          "top1": 67.33,
+          "top5": 88.33,
+          "mrr": 0.7613
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "dev",
+        "config": "graft query --rerank (3b)",
+        "modules": 71,
+        "frozen": {
+          "top1": 72.33,
+          "top5": 91.0,
+          "mrr": 0.798,
+          "accepted_cov_pct": 62.33,
+          "accepted_top1_pct": 89.3
+        },
+        "native": {
+          "top1": 70.0,
+          "top5": 89.33,
+          "mrr": 0.7777
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "dev",
+        "config": "graft compile --train",
+        "modules": 71,
+        "frozen": {
+          "top1": 71.33,
+          "top5": 91.67,
+          "mrr": 0.7955,
+          "accepted_cov_pct": 71.33,
+          "accepted_top1_pct": 86.45
+        },
+        "native": {
+          "top1": 68.67,
+          "top5": 89.67,
+          "mrr": 0.7749
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "dev",
+        "config": "graft compile",
+        "modules": 58,
+        "frozen": {
+          "top1": 58.33,
+          "top5": 87.0,
+          "mrr": 0.7087,
+          "accepted_cov_pct": 37.0,
+          "accepted_top1_pct": 80.18
+        },
+        "native": {
+          "top1": 55.0,
+          "top5": 85.67,
+          "mrr": 0.6815
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "dev",
+        "config": "graft query --rerank (3b)",
+        "modules": 58,
+        "frozen": {
+          "top1": 67.33,
+          "top5": 89.0,
+          "mrr": 0.7709,
+          "accepted_cov_pct": 47.0,
+          "accepted_top1_pct": 79.43
+        },
+        "native": {
+          "top1": 64.33,
+          "top5": 87.33,
+          "mrr": 0.7458
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "dev",
+        "config": "graft compile --train",
+        "modules": 58,
+        "frozen": {
+          "top1": 65.67,
+          "top5": 89.33,
+          "mrr": 0.7593,
+          "accepted_cov_pct": 39.0,
+          "accepted_top1_pct": 82.91
+        },
+        "native": {
+          "top1": 61.33,
+          "top5": 87.33,
+          "mrr": 0.7239
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "test",
+        "config": "graft compile",
+        "modules": 96,
+        "frozen": {
+          "top1": 63.67,
+          "top5": 89.0,
+          "mrr": 0.7394,
+          "accepted_cov_pct": 41.0,
+          "accepted_top1_pct": 89.43
+        },
+        "native": {
+          "top1": 62.0,
+          "top5": 86.0,
+          "mrr": 0.7225
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "test",
+        "config": "graft query --rerank (3b)",
+        "modules": 96,
+        "frozen": {
+          "top1": 68.0,
+          "top5": 91.0,
+          "mrr": 0.7763,
+          "accepted_cov_pct": 51.67,
+          "accepted_top1_pct": 89.03
+        },
+        "native": {
+          "top1": 66.67,
+          "top5": 90.67,
+          "mrr": 0.7642
+        }
+      },
+      {
+        "repo": "cpython",
+        "split": "test",
+        "config": "graft compile --train",
+        "modules": 96,
+        "frozen": {
+          "top1": 70.33,
+          "top5": 91.33,
+          "mrr": 0.7893,
+          "accepted_cov_pct": 46.67,
+          "accepted_top1_pct": 92.14
+        },
+        "native": {
+          "top1": 68.33,
+          "top5": 90.0,
+          "mrr": 0.771
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "test",
+        "config": "graft compile",
+        "modules": 71,
+        "frozen": {
+          "top1": 71.0,
+          "top5": 90.67,
+          "mrr": 0.7883,
+          "accepted_cov_pct": 51.67,
+          "accepted_top1_pct": 93.55
+        },
+        "native": {
+          "top1": 69.67,
+          "top5": 89.0,
+          "mrr": 0.7745
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "test",
+        "config": "graft query --rerank (3b)",
+        "modules": 71,
+        "frozen": {
+          "top1": 71.33,
+          "top5": 91.33,
+          "mrr": 0.7934,
+          "accepted_cov_pct": 64.33,
+          "accepted_top1_pct": 91.71
+        },
+        "native": {
+          "top1": 69.67,
+          "top5": 90.0,
+          "mrr": 0.7777
+        }
+      },
+      {
+        "repo": "prometheus",
+        "split": "test",
+        "config": "graft compile --train",
+        "modules": 71,
+        "frozen": {
+          "top1": 73.0,
+          "top5": 92.0,
+          "mrr": 0.8024,
+          "accepted_cov_pct": 62.33,
+          "accepted_top1_pct": 92.51
+        },
+        "native": {
+          "top1": 71.33,
+          "top5": 91.0,
+          "mrr": 0.79
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "test",
+        "config": "graft compile",
+        "modules": 58,
+        "frozen": {
+          "top1": 65.33,
+          "top5": 83.33,
+          "mrr": 0.7291,
+          "accepted_cov_pct": 40.67,
+          "accepted_top1_pct": 91.8
+        },
+        "native": {
+          "top1": 64.67,
+          "top5": 81.33,
+          "mrr": 0.7196
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "test",
+        "config": "graft query --rerank (3b)",
+        "modules": 58,
+        "frozen": {
+          "top1": 63.0,
+          "top5": 84.67,
+          "mrr": 0.722,
+          "accepted_cov_pct": 46.67,
+          "accepted_top1_pct": 92.14
+        },
+        "native": {
+          "top1": 62.33,
+          "top5": 84.0,
+          "mrr": 0.713
+        }
+      },
+      {
+        "repo": "tokio",
+        "split": "test",
+        "config": "graft compile --train",
+        "modules": 58,
+        "frozen": {
+          "top1": 64.0,
+          "top5": 84.0,
+          "mrr": 0.721,
+          "accepted_cov_pct": 43.67,
+          "accepted_top1_pct": 92.37
+        },
+        "native": {
+          "top1": 63.0,
+          "top5": 83.0,
+          "mrr": 0.7109
+        }
+      }
+    ],
+    "notes": [
+      "PostgreSQL TEST29 closed; not re-run with this grouping (first-cut TEST29: Tier 1 71.00/89.67, --train 75.67/92.33).",
+      "0.1.1 default same harness frozen Top-1: CPython 50.67, Prometheus 50.00, Tokio 35.33, PostgreSQL DEV 66.83 (earlier round CPython 46.67)."
+    ]
   }
 }

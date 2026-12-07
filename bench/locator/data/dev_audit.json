@@ -1,0 +1,41 @@
+{
+  "prometheus": {
+    "n_dev": 300,
+    "sha256": "708607aad9349798d22cb48798edba3f9987fcae0ee9d9ceecd2418a34494ae9",
+    "raw_overlap_with_test": 0,
+    "redaction": {
+      "files_copied": 805,
+      "scrubbed_files": 379,
+      "fn_hits": 6926,
+      "str_hits": 470,
+      "fn_leaks": 0,
+      "str_leaks": 0
+    }
+  },
+  "tokio": {
+    "n_dev": 300,
+    "sha256": "f5acbc0015a145599755b5f2e93fc605fb321788a539060d6e3c7ff3f3c9bf87",
+    "raw_overlap_with_test": 0,
+    "redaction": {
+      "files_copied": 728,
+      "scrubbed_files": 402,
+      "fn_hits": 2194,
+      "str_hits": 543,
+      "fn_leaks": 0,
+      "str_leaks": 0
+    }
+  },
+  "cpython": {
+    "n_dev": 300,
+    "sha256": "19d4013ae1e6350cb17a68be9ca135efb11606e07a635d1f17245e9e2d7bbe12",
+    "raw_overlap_with_test": 0,
+    "redaction": {
+      "files_copied": 3031,
+      "scrubbed_files": 562,
+      "fn_hits": 2770,
+      "str_hits": 505,
+      "fn_leaks": 0,
+      "str_leaks": 0
+    }
+  }
+}

@@ -324,6 +324,18 @@ class TorchChoppedTrunk:
                 resolved_device = "cpu"
         else:
             resolved_device = device
+        if resolved_device == "cuda" and not torch.cuda.is_available():
+            raise RuntimeError(
+                "Requested `--device cuda`, but no CUDA GPU is available in this PyTorch environment. "
+                "Run `graft doctor` to check accelerators, or use `--device auto` / `--device cpu`."
+            )
+        if resolved_device == "mps" and not (
+            getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available()
+        ):
+            raise RuntimeError(
+                "Requested `--device mps`, but Apple MPS is not available on this machine. "
+                "Run `graft doctor` to check accelerators, or use `--device auto` / `--device cpu`."
+            )
         self.device = torch.device(resolved_device)
         if self.device.type == "cuda":
             self.dtype = torch.float16 if use_cuda_graph else torch.bfloat16
@@ -431,7 +443,8 @@ class TorchChoppedTrunk:
 
         # CUDA Graph fast path for batch=1 static-padded inference (both plain and LoRA-adapted!)
         if self.use_cuda_graph and len(texts) == 1:
-            bucket_len = 32 if len(texts[0]) < 120 else 64
+            q_len = len(texts[0])
+            bucket_len = 32 if q_len < 120 else (64 if q_len < 240 else 128)
             lora_sig = (
                 tuple(
                     (l_idx, int(A.ctypes.data), int(B.ctypes.data))

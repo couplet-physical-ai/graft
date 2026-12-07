@@ -1,0 +1,1802 @@
+[
+  {
+    "kind": "function",
+    "raw": "openDBWithMetrics",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "indentLines",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/unittest.go"
+  },
+  {
+    "kind": "function",
+    "raw": "validateHeaders",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "function",
+    "raw": "getServicesLabelsAndPorts",
+    "label": "discovery",
+    "source_file": "discovery/moby/services.go"
+  },
+  {
+    "kind": "function",
+    "raw": "parseServiceNodes",
+    "label": "documentation",
+    "source_file": "documentation/examples/custom-sd/adapter-usage/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "CopyTo",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "containsInOrder",
+    "label": "model/labels",
+    "source_file": "model/labels/regexp.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewRegexp",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "function",
+    "raw": "parseMetricSuffix",
+    "label": "model/textparse",
+    "source_file": "model/textparse/promparse.go"
+  },
+  {
+    "kind": "function",
+    "raw": "relabelAlerts",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "function",
+    "raw": "GetNegativeSpan",
+    "label": "prompb",
+    "source_file": "prompb/io/prometheus/client/metrics.pb.go"
+  },
+  {
+    "kind": "function",
+    "raw": "indent",
+    "label": "promql",
+    "source_file": "promql/parser/prettier.go"
+  },
+  {
+    "kind": "function",
+    "raw": "EvalTimestamp",
+    "label": "rules",
+    "source_file": "rules/group.go"
+  },
+  {
+    "kind": "function",
+    "raw": "acceptHeader",
+    "label": "scrape",
+    "source_file": "scrape/scrape.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewListSeriesIterator",
+    "label": "storage",
+    "source_file": "storage/series.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Batch",
+    "label": "storage/remote",
+    "source_file": "storage/remote/queue_manager.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewTemplateExpander",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "function",
+    "raw": "buildTracerProvider",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "function",
+    "raw": "putExemplarBuffer",
+    "label": "tsdb",
+    "source_file": "tsdb/head_append.go"
+  },
+  {
+    "kind": "function",
+    "raw": "writeSumDelta",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewHeadChunkRef",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/chunks.go"
+  },
+  {
+    "kind": "function",
+    "raw": "CopyDirs",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/fileutil.go"
+  },
+  {
+    "kind": "function",
+    "raw": "writeMeta",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "function",
+    "raw": "LastSegmentAndOffset",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/wlog.go"
+  },
+  {
+    "kind": "function",
+    "raw": "header",
+    "label": "util",
+    "source_file": "util/documentcli/documentcli.go"
+  },
+  {
+    "kind": "function",
+    "raw": "instrumentHandler",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "function",
+    "raw": "serveTSDBStatus",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "function",
+    "raw": "ToAgentOptions",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "getBucketCountsAtTime",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/analyze.go"
+  },
+  {
+    "kind": "function",
+    "raw": "GetScrapeConfigs",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "function",
+    "raw": "updateGroup",
+    "label": "discovery",
+    "source_file": "discovery/manager.go"
+  },
+  {
+    "kind": "function",
+    "raw": "printV1",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/example_write_adapter/server.go"
+  },
+  {
+    "kind": "function",
+    "raw": "UsesCustomBuckets",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "labelsSize",
+    "label": "model/labels",
+    "source_file": "model/labels/labels_stringlabels.go"
+  },
+  {
+    "kind": "function",
+    "raw": "MustNewRegexp",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "function",
+    "raw": "compareLabels",
+    "label": "model/textparse",
+    "source_file": "model/textparse/nhcbparse.go"
+  },
+  {
+    "kind": "function",
+    "raw": "alertsToOpenAPIAlerts",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "function",
+    "raw": "skipTypes",
+    "label": "prompb",
+    "source_file": "prompb/types.pb.go"
+  },
+  {
+    "kind": "function",
+    "raw": "lexStatements",
+    "label": "promql",
+    "source_file": "promql/parser/lex.go"
+  },
+  {
+    "kind": "function",
+    "raw": "EngineQueryFunc",
+    "label": "rules",
+    "source_file": "rules/manager.go"
+  },
+  {
+    "kind": "function",
+    "raw": "zeroConfig",
+    "label": "scrape",
+    "source_file": "scrape/scrape.go"
+  },
+  {
+    "kind": "function",
+    "raw": "EmptyChunkSeriesSet",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "function",
+    "raw": "newDialContextWithRoundRobinDNS",
+    "label": "storage/remote",
+    "source_file": "storage/remote/dial_context.go"
+  },
+  {
+    "kind": "function",
+    "raw": "floatToTime",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "function",
+    "raw": "getClient",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Be32int",
+    "label": "tsdb",
+    "source_file": "tsdb/encoding/encoding.go"
+  },
+  {
+    "kind": "function",
+    "raw": "FromData",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/chunk.go"
+  },
+  {
+    "kind": "function",
+    "raw": "toNewFile",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks.go"
+  },
+  {
+    "kind": "function",
+    "raw": "preallocExtendTrunc",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/preallocate.go"
+  },
+  {
+    "kind": "function",
+    "raw": "addPadding",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "function",
+    "raw": "buildRecord",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/live_reader.go"
+  },
+  {
+    "kind": "function",
+    "raw": "GetHistogramMetricBaseName",
+    "label": "util",
+    "source_file": "util/convertnhcb/convertnhcb.go"
+  },
+  {
+    "kind": "function",
+    "raw": "consolesPath",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "function",
+    "raw": "serveBuildInfo",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "function",
+    "raw": "startsOrEndsWithQuote",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "debugWrite",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/debug.go"
+  },
+  {
+    "kind": "function",
+    "raw": "checkStaticTargets",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "function",
+    "raw": "watchService",
+    "label": "discovery",
+    "source_file": "discovery/consul/consul.go"
+  },
+  {
+    "kind": "function",
+    "raw": "mergeSamples",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/influxdb/client.go"
+  },
+  {
+    "kind": "function",
+    "raw": "CumulativeBucketIterator",
+    "label": "model",
+    "source_file": "model/histogram/histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "FromStrings",
+    "label": "model/labels",
+    "source_file": "model/labels/labels.go"
+  },
+  {
+    "kind": "function",
+    "raw": "varInRegexTemplate",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewPromParser",
+    "label": "model/textparse",
+    "source_file": "model/textparse/promparse.go"
+  },
+  {
+    "kind": "function",
+    "raw": "newAlertMetrics",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "function",
+    "raw": "FromLabels",
+    "label": "prompb",
+    "source_file": "prompb/codec.go"
+  },
+  {
+    "kind": "function",
+    "raw": "funcHistogramAvg",
+    "label": "promql",
+    "source_file": "promql/functions.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Limit",
+    "label": "rules",
+    "source_file": "rules/group.go"
+  },
+  {
+    "kind": "function",
+    "raw": "getCache",
+    "label": "scrape",
+    "source_file": "scrape/scrape.go"
+  },
+  {
+    "kind": "function",
+    "raw": "ChainedSeriesMerge",
+    "label": "storage",
+    "source_file": "storage/merge.go"
+  },
+  {
+    "kind": "function",
+    "raw": "sendV2Samples",
+    "label": "storage/remote",
+    "source_file": "storage/remote/queue_manager.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Funcs",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "function",
+    "raw": "waitingForCompactionDelay",
+    "label": "tsdb",
+    "source_file": "tsdb/db.go"
+  },
+  {
+    "kind": "function",
+    "raw": "isWholeWhenMultiplied",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/histogram_meta.go"
+  },
+  {
+    "kind": "function",
+    "raw": "segmentFile",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/chunks.go"
+  },
+  {
+    "kind": "function",
+    "raw": "newLock",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/flock_js.go"
+  },
+  {
+    "kind": "function",
+    "raw": "writeLabelIndices",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "function",
+    "raw": "getSegmentSize",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/watcher.go"
+  },
+  {
+    "kind": "function",
+    "raw": "SetBucketCount",
+    "label": "util",
+    "source_file": "util/convertnhcb/convertnhcb.go"
+  },
+  {
+    "kind": "function",
+    "raw": "newMetrics",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "function",
+    "raw": "series",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "function",
+    "raw": "compileCORSRegexString",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "checkTLSConfig",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/main.go"
+  },
+  {
+    "kind": "function",
+    "raw": "LoadFile",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "function",
+    "raw": "newAuthTokenRoundTripper",
+    "label": "discovery",
+    "source_file": "discovery/marathon/marathon.go"
+  },
+  {
+    "kind": "function",
+    "raw": "tagsToLabelPairs",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/influxdb/client.go"
+  },
+  {
+    "kind": "function",
+    "raw": "PositiveReverseBucketIterator",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "toNormalisedLowerSlow",
+    "label": "model/labels",
+    "source_file": "model/labels/regexp.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Process",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "function",
+    "raw": "normalizeFloatsInLabelValues",
+    "label": "model/textparse",
+    "source_file": "model/textparse/openmetricsparse.go"
+  },
+  {
+    "kind": "function",
+    "raw": "configHash",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "function",
+    "raw": "GetExemplars",
+    "label": "prompb",
+    "source_file": "prompb/types.pb.go"
+  },
+  {
+    "kind": "function",
+    "raw": "Matrix",
+    "label": "promql",
+    "source_file": "promql/value.go"
+  },
+  {
+    "kind": "function",
+    "raw": "SetHealth",
+    "label": "rules",
+    "source_file": "rules/alerting.go"
+  },
+  {
+    "kind": "function",
+    "raw": "LastScrape",
+    "label": "scrape",
+    "source_file": "scrape/target.go"
+  },
+  {
+    "kind": "function",
+    "raw": "NewMergeQuerier",
+    "label": "storage",
+    "source_file": "storage/merge.go"
+  },
+  {
+    "kind": "function",
+    "raw": "calculateDesiredShards",
+    "label": "storage/remote",
+    "source_file": "storage/remote/queue_manager.go"
+  },
+  {
+    "kind": "function",
+    "raw": "ExpandHTML",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "function",
+    "raw": "LastWBLFile",
+    "label": "tsdb",
+    "source_file": "tsdb/ooo_head_read.go"
+  },
+  {
+    "kind": "function",
+    "raw": "CounterResetHintToHeader",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/histogram.go"
+  },
+  {
+    "kind": "function",
+    "raw": "shouldCutNewFile",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "couldn't load configuration (--config.file=%q): %w",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected timestamp for series got none",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/backfill.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error writing YAML file to hash: %w",
+    "label": "config",
+    "source_file": "config/reload.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "object is not an endpointslice",
+    "label": "discovery",
+    "source_file": "discovery/kubernetes/kubernetes.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "missing Content-Type header",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/example_write_adapter/server.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "index %d out of bounds for custom bounds of length %d",
+    "label": "model",
+    "source_file": "model/histogram/generic.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "relabel configuration for hashmod requires non-zero modulus",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "protobufparse: insufficient length of buffer, expected at least %d bytes, got %d bytes",
+    "label": "model/textparse",
+    "source_file": "model/textparse/protobufparse.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "bad response status %s",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "proto: wrong wireType = %d for field PositiveDeltas",
+    "label": "prompb",
+    "source_file": "prompb/types.pb.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "promql.Engine.exec: unexpected expression type %q",
+    "label": "promql",
+    "source_file": "promql/engine.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "vector contains metrics with the same labelset after applying rule labels",
+    "label": "rules",
+    "source_file": "rules/recording.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "missing metric name (%s label)",
+    "label": "scrape",
+    "source_file": "scrape/scrape.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "CT is newer or the same as sample's timestamp, ignoring",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unrecognized value type: %s",
+    "label": "storage/remote",
+    "source_file": "storage/remote/codec.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error parsing template %v: %w",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to shut down the tracer provider: %w",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "found value type %v in float chunk",
+    "label": "tsdb",
+    "source_file": "tsdb/querier.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "float histogram schema change",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/float_histogram.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "found unsequential head chunk files %s (index: %d) and %s (index: %d)",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "lookup label value: %w",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "read remaining header: %w",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/reader.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "opening test storage: %w",
+    "label": "util",
+    "source_file": "util/teststorage/storage.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error parsing form values: %v",
+    "label": "web",
+    "source_file": "web/federate.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "remote write receiver needs to be enabled with --web.enable-remote-write-receiver",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error loading config from %q: %w",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error loading scrape configs: %w",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected tracing client type to be to be %s or %s, but got %s",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "could not describe instances: %w",
+    "label": "discovery",
+    "source_file": "discovery/aws/ec2.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unable to convert sample value to float64: %v",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/influxdb/client.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot reduce resolution from schema %d to %d",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "relabel: unknown relabel action type %q",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "help text %q is not a valid utf8 string",
+    "label": "model/textparse",
+    "source_file": "model/textparse/openmetricsparse.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "proto: LabelPair: wiretype end group for non-group",
+    "label": "prompb",
+    "source_file": "prompb/io/prometheus/client/metrics.pb.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error in eval %s (line %v):",
+    "label": "promql",
+    "source_file": "promql/promqltest/test.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "vector contains metrics with the same labelset after applying alert labels",
+    "label": "rules",
+    "source_file": "rules/alerting.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error parsing interval label %q: %w",
+    "label": "scrape",
+    "source_file": "scrape/target.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "out of order sample",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "duplicate label with name: %v",
+    "label": "storage/remote",
+    "source_file": "storage/remote/codec.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error executing template %v: %w",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to install a new tracer provider: %w",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "flush exemplars at the end: %w",
+    "label": "tsdb",
+    "source_file": "tsdb/head_wal.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "gauge histogram schema change",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/histogram.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "ChunkDiskMapper write buffer size should be a multiple of 1024 (actual: %d)",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "series offset %d exceeds 4 bytes",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unexpected middle record, dropping buffer",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/live_reader.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "opening test directory: %w",
+    "label": "util",
+    "source_file": "util/teststorage/storage.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to reload config: %s",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error converting exclude_alerts: %w",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "duplicated %v flag value, got %v already",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error reading the response body: %w",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/debug.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "invalid compression type %s provided, valid options: %s",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unable to get the systems network information: %w",
+    "label": "discovery",
+    "source_file": "discovery/uyuni/uyuni.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "non-equal or regex-non-equal matchers are not supported on the metric name yet",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/influxdb/client.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "braces present in the recording rule name; should it be in expr?: %s",
+    "label": "model",
+    "source_file": "model/rulefmt/rulefmt.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unknown relabel action %q",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "metric name not set while parsing: %q",
+    "label": "model/textparse",
+    "source_file": "model/textparse/openmetricsparse.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "proto: ReadRequest: illegal tag %d (wire type %d)",
+    "label": "prompb",
+    "source_file": "prompb/remote.pb.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "unhandled expression of type: %T",
+    "label": "promql",
+    "source_file": "promql/engine.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "exceeded limit of %d with %d alerts",
+    "label": "rules",
+    "source_file": "rules/alerting.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to create scrape manager due to error: %w",
+    "label": "scrape",
+    "source_file": "scrape/manager.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "exemplar storage is disabled or max exemplars is less than or equal to 0",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "must provide an Azure OAuth client_secret in the Azure AD config",
+    "label": "storage/remote",
+    "source_file": "storage/remote/azuread/azuread.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "first() called on vector with no elements",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "close temporary dir: %w",
+    "label": "tsdb",
+    "source_file": "tsdb/compact.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "float gauge histogram layout change with %d positive and %d negative forwards inserts",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/float_histogram.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "checksum mismatch expected:%x, actual:%x",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/chunks.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "label values for: %w",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "create new segment file: %w",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/wlog.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "opening test exemplar storage: %w",
+    "label": "util",
+    "source_file": "util/teststorage/storage.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Error getting hostname: %w",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "group_limit needs to be greater than 0",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error retrieving rule files for %s: %w",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expected 1 value, got %d",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/unittest.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "field remote_read is not allowed in agent mode",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "cannot use 'kubeconfig_file' and 'api_server' simultaneously",
+    "label": "discovery",
+    "source_file": "discovery/kubernetes/kubernetes.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to write %d samples to OpenTSDB, %d succeeded",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/opentsdb/client.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "custom buckets: must not have negative spans",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "relabel configuration for %s action requires 'target_label' value",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "non-compliant scrape target sending blank Content-Type, using fallback_scrape_protocol %q",
+    "label": "model/textparse",
+    "source_file": "model/textparse/interface.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "proto: Bucket: illegal tag %d (wire type %d)",
+    "label": "prompb",
+    "source_file": "prompb/io/prometheus/client/metrics.pb.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error evaluating query %q (line %d) in range mode: %w",
+    "label": "promql",
+    "source_file": "promql/promqltest/test.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error loading rules, previous rule set restored",
+    "label": "rules",
+    "source_file": "rules/manager.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "failed to apply the new configuration",
+    "label": "scrape",
+    "source_file": "scrape/manager.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "duplicate exemplar",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "StreamChunkedReadResponses: found not populated chunk returned by SeriesSet at ref: %v",
+    "label": "storage/remote",
+    "source_file": "storage/remote/codec.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "panic expanding template %v: %v",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "compactor write: %w",
+    "label": "tsdb",
+    "source_file": "tsdb/blockwriter.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "invalid chunk encoding %q",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/chunk.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "segment doesn't include enough bytes to read the chunk size data field - required:%v, available:%v",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/chunks.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "chunk minT %d is not higher than previous chunk maxT %d",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "decode deletes: %w",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/checkpoint.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "can't create json log file: %w",
+    "label": "util",
+    "source_file": "util/logging/file.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "error encoding JSON: %s",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "admin APIs disabled",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "parse external URL %q: %w",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "expr: %q, time: %s, err: %w",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/unittest.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "empty promoted OTel resource attribute",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "EC2 SD configuration filter values cannot be empty",
+    "label": "discovery",
+    "source_file": "discovery/aws/ec2.go"
+  },
+  {
+    "kind": "errmsg",
+    "raw": "Error parsing commandline arguments: %w",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Write redirects klogv1 calls to klogv2.",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CheckMetrics performs a linting pass on input metrics.",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Validate returns error if the given reference for the protobuf message is not supported.",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Create a new azureResource object from an ID string.",
+    "label": "discovery",
+    "source_file": "discovery/azure/azure.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "This encoding allows to save arbitrary Go strings in OpenTSDB. That's",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/opentsdb/tagvalue.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "AllReverseBucketIterator returns a BucketIterator to iterate over all negative,",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Keep removes all labels from the base except those with the given names.",
+    "label": "model/labels",
+    "source_file": "model/labels/labels_common.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Metadata stores a series' metadata information.",
+    "label": "model/metadata",
+    "source_file": "model/metadata/metadata.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "NewRegexp creates a new anchored Regexp and returns an error if the",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Series returns the bytes of a series with a simple float64 as a",
+    "label": "model/textparse",
+    "source_file": "model/textparse/protobufparse.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ApplyConfig updates the status state as the new config requires.",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Package tools tracks dependencies for tools that are required to generate the protobuf code.",
+    "label": "other",
+    "source_file": "scripts/tools.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "XXX_OneofWrappers is for the internal use of the proto package.",
+    "label": "prompb",
+    "source_file": "prompb/types.pb.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "As a somewhat hacky solution, we first silently ignore any numerically",
+    "label": "promql",
+    "source_file": "promql/quantile.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "SetEvaluationTimestamp updates evaluationTimestamp to the timestamp of when the rule was last evaluated.",
+    "label": "rules",
+    "source_file": "rules/alerting.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "A scraper retrieves samples and accepts a status report at the end.",
+    "label": "scrape",
+    "source_file": "scrape/scrape.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "It has to handle time-overlapped series as well.",
+    "label": "storage",
+    "source_file": "storage/merge.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Append the timeSeries to the buffered batch. Returns false if it",
+    "label": "storage/remote",
+    "source_file": "storage/remote/queue_manager.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "QueryFunc executes a PromQL query at the given time.",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Run starts the tracing manager. It registers the global text map propagator and error handler.",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "PostingsForMatchers assembles a single postings iterator against the index reader",
+    "label": "tsdb",
+    "source_file": "tsdb/querier.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Bytes returns the underlying byte slice of the chunk.",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/float_histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ChunkRef is a generic reference for reading chunk data. In prometheus it",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/chunks.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Rename safely renames a file.",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/fileutil.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "LabelNames returns all the unique label names.",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/postings.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CompressionType returns if compression is enabled on this WAL.",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/wlog.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Notification represents an individual notification message.",
+    "label": "util",
+    "source_file": "util/notifications/notifications.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Reload returns the receive-only channel that signals configuration reload requests.",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "AlertmanagerTarget has info on one AM.",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ReadyScrapeManager allows a scrape manager to be retrieved. Even if it's set at a later point in time.",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "PushMetrics to a prometheus remote write (for testing purpose only).",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/metrics.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "StorageConfig configures runtime reloadable configuration options.",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "DefaultSDConfig is the default IONOS Cloud service discovery configuration.",
+    "label": "discovery",
+    "source_file": "discovery/ionos/ionos.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Adapter already knows about, or new target groups, we Marshal to JSON and write to file.",
+    "label": "documentation",
+    "source_file": "documentation/examples/custom-sd/adapter/adapter.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ReduceResolution reduces the histogram's spans, buckets into target schema.",
+    "label": "model",
+    "source_file": "model/histogram/histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "If left and right are not nil, it's a contains operation where left and right must match.",
+    "label": "model/labels",
+    "source_file": "model/labels/regexp.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "If a label set is dropped, EmptyLabels and false is returned.",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CreatedTimestamp returns nil as it's not implemented yet.",
+    "label": "model/textparse",
+    "source_file": "model/textparse/promparse.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Run will return once the notification manager has successfully shut down.",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Chunk represents a TSDB chunk.",
+    "label": "prompb",
+    "source_file": "prompb/types.pb.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Expr is a generic interface for all expression types.",
+    "label": "promql",
+    "source_file": "promql/parser/ast.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "If you want to run on a copy of alerts then don't use this, get the alerts from 'ActiveAlerts()'.",
+    "label": "rules",
+    "source_file": "rules/alerting.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "MetadataMetricsCollector is a Custom Collector for the metadata cache metrics.",
+    "label": "scrape",
+    "source_file": "scrape/metrics.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ReduceDelta lowers the buffered time delta, for the current SeriesIterator only.",
+    "label": "storage",
+    "source_file": "storage/buffer.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Close the background processing of the storage queues.",
+    "label": "storage/remote",
+    "source_file": "storage/remote/storage.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ParseTest parses the templates and returns the error if any.",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "NewManager creates a new tracing manager.",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "SetWriteNotified allows to set an instance to notify when a write happens.",
+    "label": "tsdb",
+    "source_file": "tsdb/agent/db.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Appender adds sample pairs to a chunk.",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/chunk.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "It is not longer safe to access chunks from this struct after calling Close.",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Flock locks the file with the provided name. If the file does not exist, it is",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/flock.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "IsEmptyPostingsType returns true if the postings are an empty postings list.",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/postings.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Multiple records can be passed at once to reduce writes and increase throughput.",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/wlog.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Annotations is also fully usable, but using this method is often more",
+    "label": "util",
+    "source_file": "util/annotations/annotations.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "It is needed because the go-kit log package doesn't manage properly the",
+    "label": "web",
+    "source_file": "web/web.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "TSDBStat holds the information about individual cardinality.",
+    "label": "web/api",
+    "source_file": "web/api/v1/api.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Stats implements the api_v1.TSDBAdminStats interface.",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CheckSD performs service discovery for the given job name and reports the results.",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/sd.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "RemoteWriteConfig is the configuration for writing to remote storage.",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "UnmarshalYAML implements the yaml.Unmarshaler interface for the EC2 Config.",
+    "label": "discovery",
+    "source_file": "discovery/aws/ec2.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Client allows sending batches of Prometheus samples to OpenTSDB.",
+    "label": "documentation",
+    "source_file": "documentation/examples/remote_storage/remote_storage_adapter/opentsdb/client.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "TestExpression returns the string representation of this histogram as it is used in the internal PromQL testing",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Assign is for when you already have a Labels which you want this ScratchBuilder to return.",
+    "label": "model/labels",
+    "source_file": "model/labels/labels.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Action is the action to be performed on relabeling.",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Comment returns the text of the current comment.",
+    "label": "model/textparse",
+    "source_file": "model/textparse/openmetricsparse.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Alert is a generic representation of an alert in the Prometheus eco-system.",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Reference imports to suppress errors if they are not otherwise used.",
+    "label": "prompb",
+    "source_file": "prompb/remote.pb.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "NewTestEngine creates a promql.Engine with enablePerStepStats, lookbackDelta and maxSamples, and returns it.",
+    "label": "promql",
+    "source_file": "promql/promqltest/test.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Limit returns the group's limit.",
+    "label": "rules",
+    "source_file": "rules/group.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "TargetHealth describes the health state of a target.",
+    "label": "scrape",
+    "source_file": "scrape/target.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "MockQuerier is used for test purposes to mock the selected series that is returned.",
+    "label": "storage",
+    "source_file": "storage/interface.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "WriteResponseStats represents the response write statistics specified in https://github.com/prometheus/docs/pull/2486",
+    "label": "storage/remote",
+    "source_file": "storage/remote/stats.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "NewTemplateExpander returns a template expander ready to use.",
+    "label": "template",
+    "source_file": "template/template.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Manager is capable of building, (re)installing and shutting down",
+    "label": "tracing",
+    "source_file": "tracing/tracing.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "HeadStats are the statistics for the head component of the DB.",
+    "label": "tsdb",
+    "source_file": "tsdb/head.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "HistogramAppender is an Appender implementation for sparse histograms.",
+    "label": "tsdb/chunkenc",
+    "source_file": "tsdb/chunkenc/histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "This small allocation for non-Windows OSes removes the flake.",
+    "label": "tsdb/chunks",
+    "source_file": "tsdb/chunks/head_chunks_other.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Otherwise, the error encountered will be returned.",
+    "label": "tsdb/fileutil",
+    "source_file": "tsdb/fileutil/preallocate.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "StringIter iterates over a sorted list of strings.",
+    "label": "tsdb/index",
+    "source_file": "tsdb/index/index.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Records bigger than the page size are split and flushed separately.",
+    "label": "tsdb/wlog",
+    "source_file": "tsdb/wlog/wlog.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "A Gate controls the maximum number of concurrently running and waiting queries.",
+    "label": "util",
+    "source_file": "util/gate/gate.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Assets contains the project's assets.",
+    "label": "web",
+    "source_file": "web/ui/ui.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "JSONCodec is a Codec that encodes API responses as JSON.",
+    "label": "web/api",
+    "source_file": "web/api/v1/json_codec.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CleanTombstones implements the api_v1.TSDBAdminStats and api_v2.TSDBAdmin interfaces.",
+    "label": "cmd/prometheus",
+    "source_file": "cmd/prometheus/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "CheckConfig validates configuration files.",
+    "label": "cmd/promtool",
+    "source_file": "cmd/promtool/main.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "TSDBConfig configures runtime reloadable configuration options.",
+    "label": "config",
+    "source_file": "config/config.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "This may be used tu register and unregister the metrics.",
+    "label": "discovery",
+    "source_file": "discovery/metrics_k8s_client.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Adapter runs an unknown service discovery implementation and converts its target groups",
+    "label": "documentation",
+    "source_file": "documentation/examples/custom-sd/adapter/adapter.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "This method will shortcut to true if a CounterReset is detected, and shortcut",
+    "label": "model",
+    "source_file": "model/histogram/float_histogram.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Note this function is not efficient; should not be used in performance-critical places.",
+    "label": "model/labels",
+    "source_file": "model/labels/labels_dedupelabels.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Process returns a relabeled version of the given label set. The relabel configurations",
+    "label": "model/relabel",
+    "source_file": "model/relabel/relabel.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Series returns the bytes of the series, the timestamp if set, and the value",
+    "label": "model/textparse",
+    "source_file": "model/textparse/openmetricsparse.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "NewManager is the manager constructor.",
+    "label": "notifier",
+    "source_file": "notifier/notifier.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Metadata represents the metadata associated with the given series' samples.",
+    "label": "prompb",
+    "source_file": "prompb/io/prometheus/write/v2/types.pb.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "As this function has a matrix as argument, it does not get all the Series.",
+    "label": "promql",
+    "source_file": "promql/functions.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ManagerOptions bundles options for the Manager.",
+    "label": "rules",
+    "source_file": "rules/manager.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "ScrapePools returns the list of all scrape pool names.",
+    "label": "scrape",
+    "source_file": "scrape/manager.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "This means that an error on any method returned by Querier except Close will be returned as a warning,",
+    "label": "storage",
+    "source_file": "storage/secondary.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "Normalizes the specified label to follow Prometheus label names standard.",
+    "label": "storage/remote",
+    "source_file": "storage/remote/otlptranslator/prometheus/normalize_label.go"
+  },
+  {
+    "kind": "comment",
+    "raw": "AlertTemplateData returns the interface to be used in expanding the template.",
+    "label": "template",
+    "source_file": "template/template.go"
+  }
+]
